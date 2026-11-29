@@ -1,0 +1,11 @@
+hit_id,event_id,stage
+10,100,prompt
+2,100,prompt
+8,100,delayed
+4,100,delayed
+1,10,prompt
+9,10,prompt
+7,11,delayed
+0,11,delayed
+5,200,prompt
+3,200,prompt

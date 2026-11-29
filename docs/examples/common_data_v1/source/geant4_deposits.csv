@@ -1,0 +1,10 @@
+deposit_id,source_event_id,detector_id,time_rel_us,edep_mev,stage
+0,0,T0:L,0.125,0.125,prompt
+1,0,T0:L,0.25,0.125,prompt
+2,0,T0:R,0.375,0.375,prompt
+3,0,T0:L,4.0,2.5,delayed
+4,0,T0:R,4.125,2.5,delayed
+5,1,T0:L,0.125,0.25,prompt
+6,1,T0:R,0.25,0.375,prompt
+7,1,T0:L,2.0,2.5,delayed
+8,1,T0:R,2.125,2.5,delayed

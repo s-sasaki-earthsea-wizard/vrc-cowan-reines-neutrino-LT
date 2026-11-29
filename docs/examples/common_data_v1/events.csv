@@ -1,0 +1,6 @@
+event_id,observation_id,origin,event_time_us,background_stage,generated_delay_us,source_event_id,capture_status,capture_time_rel_us
+100,0,signal,2.0,,,0,captured,4.0
+200,0,signal,18.0,,,1,captured,2.0
+300,0,signal,10.0,,,2,not_captured,
+10,0,background,9.125,prompt,,,not_applicable,
+11,0,background,11.25,delayed,,,not_applicable,
