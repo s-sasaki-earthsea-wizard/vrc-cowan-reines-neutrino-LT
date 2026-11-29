@@ -7,7 +7,7 @@
 | [metadata.json](metadata.json) | 版、実行条件、件数、観測区間・選別設定 |
 | [source/geant4_events.csv](source/geant4_events.csv) | 架空の輸送イベント台帳 |
 | [source/geant4_deposits.csv](source/geant4_deposits.csv) | 架空のイベント内相対時刻・付与エネルギー |
-| [source/background_candidates.csv](source/background_candidates.csv) | 手製の合成背景候補（例の変換元、共通観測形式ではない） |
+| [source/background_candidates.csv](source/background_candidates.csv) | 手製の合成背景候補（例の変換元、共通観測形式ではない）。`event_id` で [events.csv](events.csv) の `background_stage` を参照し、真値の prompt / delayed を対応づける |
 | [observations.csv](observations.csv)、[hits.csv](hits.csv) | 選別器への唯一の観測データ入力 |
 | [events.csv](events.csv)、[hit_truth.csv](hit_truth.csv) | 生成母数と由来の対応（評価専用） |
 | [candidates.csv](candidates.csv)、[pairs.csv](selections/w4/pairs.csv) | 真値を使わない観測分類と受理ペア |
@@ -39,5 +39,7 @@
 | 真のペア受理率 | 1/3 |
 | 純度 | 1/2 |
 | 誤ペア率（20 µs の連続観測） | 約 50,000 Hz |
+
+この例では `observable_true_delay` の標本数は 1 であり、`generated_signal_events` の 3 とは異なる。また、誤ペア率は設計書 §7 に従って `1 / total_observation_time_s`（`1 / 0.00002`）で計算するため、`summary.json` の記録値は `49999.99999999999` Hz となる。数学的に等価な `1e6 / 20.0` の計算結果 `50000.0` Hz との差は binary64 の丸めによる 1 ULP であり、計数や観測時間の差ではない。独立検算での実数比較は設計書 §8 の許容差の方針に従う。
 
 この値は契約の確認用であり、統計的な判定・物理的な発生率の推定には用いない。実行シードやソフトウェア版は適用外とし、メタデータの `run_kind` を `fixture` とした。
