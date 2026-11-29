@@ -10,6 +10,11 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 
 実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
 
+## ドキュメントと Wiki の運用
+
+調査結果・設計メモ・ADR の詳細は `docs/` を正本とし、変更は PR でレビューする。[Wiki](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/wiki) は出典付きの要点と正本へのリンクを掲載する索引として運用する。
+Wiki に全文を複製せず、レビュー中の内容を紹介する場合は対応する PR とその版を明示する。正式な更新は PR マージ後の `main` の内容に基づく。
+
 ## 概要
 
 TODO — 発表の切り口、聞きどころを議論してから書く。
