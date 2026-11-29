@@ -1,0 +1,40 @@
+# DS_Store
+.DS_Store
+
+# .vscode
+.vscode
+
+# Node modules
+node_modules/
+
+# Media files
+media
+
+# Python cache
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Generated PDF
+slides-jp/*.pdf
+
+# Geant4 / CMake build artifacts
+simulation/geant4/build/
+simulation/geant4/CMakeFiles/
+simulation/geant4/CMakeCache.txt
+*.o
+*.so
+*.dylib
+
+# Raw simulation output (large files; keep only summarized data/ outputs)
+simulation/geant4/output/
+*.root
+
+# Claude Code local settings
+.claude/
+.claude-notes/
+
+# Other agent tooling local settings
+.agent/
+.codex/

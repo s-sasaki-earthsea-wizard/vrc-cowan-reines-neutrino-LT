@@ -1,0 +1,7 @@
+# Host-side toolchain versions. Geant4 itself is built/run in Docker
+# (simulation/geant4/Dockerfile) — too heavy to pin here.
+[tools]
+python = "3.12"
+node = "18"
+cmake = "latest"
+uv = "latest"

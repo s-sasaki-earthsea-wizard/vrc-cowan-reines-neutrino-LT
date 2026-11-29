@@ -1,0 +1,57 @@
+# vrc-cowan-reines-neutrino-LT
+
+VRChat 物理学集会 LT 用スライド資料 — **ライネス＝コーワンの実験（逆ベータ崩壊の遅延同時計測）を、
+Python の理想化ロジックと Geant4 の検出器応答シミュレーションの両方で追ってみる話** の発表用プロジェクト。
+
+スライド本体は [reveal.js](https://github.com/hakimel/reveal.js) で構成し、
+[lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) をベースにしている。
+
+**現状: ディレクトリ構造のモックのみ。中身は未実装。**
+
+実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
+
+## 概要
+
+TODO — 発表の切り口、聞きどころを議論してから書く。
+
+## ディレクトリ構成
+
+```text
+.
+├── simulation/
+│   ├── pylogic/            # 遅延同時計測ロジック（Python、uv）
+│   └── geant4/              # 検出器応答シミュレーション（C++/CMake、Docker）
+├── scripts/                  # data/ の生成・スライド用図の生成（Python）
+├── data/                     # シミュレーション結果の要約データ
+├── docs/                     # 構成メモ、物理メモ
+└── slides-jp/                # reveal.js スライド
+```
+
+## 開発環境
+
+- Python 3.12（[uv](https://github.com/astral-sh/uv) で管理）
+- Node.js 18 以上（reveal.js 5.x の要求）
+- Geant4（`simulation/geant4/Dockerfile` でビルド。バージョン未確定）
+- [mise](https://mise.jdx.dev/) でツールチェーンのバージョンを管理（`.mise.toml`）
+
+## セットアップ（予定・TODO）
+
+```bash
+mise install          # Python / Node.js / cmake のバージョンを揃える
+uv sync               # Python 依存関係のインストール（ルート + simulation/pylogic）
+cd slides-jp && npm install
+```
+
+Geant4 のビルドは Docker で行う想定（詳細未確定）:
+
+```bash
+docker build -t cowan-reines-sim simulation/geant4
+```
+
+## 使い方
+
+TODO — 実装が進んだら書く。
+
+## その他
+
+本プロジェクトは [reveal.js](https://github.com/hakimel/reveal.js)（MIT License）を利用している。

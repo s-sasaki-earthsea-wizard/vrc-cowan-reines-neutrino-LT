@@ -1,0 +1,23 @@
+[project]
+name = "vrc-cowan-reines-neutrino-lt"
+version = "0.1.0"
+description = "VRChat physics meetup LT: Cowan-Reines delayed coincidence, Python logic + Geant4 detector response"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["simulation/pylogic"]
+
+[tool.uv.sources]
+cowan-reines = { workspace = true }
