@@ -1,0 +1,4 @@
+source_event_id,capture_status,capture_time_rel_us
+0,captured,4.0
+1,captured,2.0
+2,not_captured,

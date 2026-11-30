@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "fixture-m0-03",
+  "experiment_id": "M0-03-example",
+  "run_kind": "fixture",
+  "model": {
+    "kind": "geant4_response",
+    "version": "example-v1",
+    "energy_definition": "deposited_proxy",
+    "background_energy_definition": "synthetic_observed"
+  },
+  "observation_mode": "continuous",
+  "total_observation_time_s": 0.00002,
+  "triad_ids": ["T0"],
+  "counts": {
+    "observation_count": 1,
+    "generated_signal_events": 3,
+    "generated_background_prompt_candidates": 1,
+    "generated_background_delayed_candidates": 1,
+    "generated_calibration_events": 0,
+    "observed_hits": 10
+  },
+  "parameters": {
+    "generation": {
+      "method": "handcrafted",
+      "event_count_method": "fixed",
+      "event_placement": "handcrafted",
+      "signal_rate_hz": null,
+      "transport_event_count": 3
+    },
+    "response": {
+      "aggregation": "fixed_time_bin",
+      "bin_width_us": 0.5,
+      "time_origin": "observation_start",
+      "deposit_time": "step_end",
+      "energy_sum_method": "exact_sum_of_example_values",
+      "extra_response": "none"
+    },
+    "background": {
+      "method": "handcrafted",
+      "prompt_rate_hz": null,
+      "delayed_rate_hz": null,
+      "energy_distribution": null,
+      "placement": "handcrafted",
+      "overlay_level": "observed_hits",
+      "time_quantization": "shared_fixed_time_bin"
+    },
+    "hit_id_assignment": {
+      "method": "handcrafted_fixed_ids",
+      "stream": null
+    }
+  },
+  "random": {
+    "seed": null,
+    "streams": []
+  },
+  "provenance": {
+    "command": [],
+    "git_commit": null,
+    "git_dirty": null,
+    "software": {},
+    "input_artifacts": [
+      {
+        "path": "source/geant4_events.csv",
+        "sha256": "faeeb535fe90734e8a42b1f9b4484b1992691b0dba80dfe7b668dca2b6703c1f"
+      },
+      {
+        "path": "source/geant4_deposits.csv",
+        "sha256": "0718de8889c0e6c872f5e0c72463dbceff2d548fcbf286b1b8543e700a51f133"
+      },
+      {
+        "path": "source/background_candidates.csv",
+        "sha256": "b02f1167b73be24e1a9e50e37da06b2c907cfdb6fdfb4282d838b264d29e6a01"
+      }
+    ]
+  },
+  "truth_status": "complete",
+  "selection_settings": [
+    {
+      "selection_id": "w4",
+      "window_us": 4.0,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    }
+  ]
+}

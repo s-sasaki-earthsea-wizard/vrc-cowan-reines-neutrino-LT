@@ -12,6 +12,8 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 
 Python の信号・背景生成、遅延同時計測、数値実験の事前検証条件は [M0-02 のモデル設計書](docs/python_coincidence_model.md) と [ADR-0002](docs/adr/0002-python-delayed-coincidence-model.md) を参照。
 
+Python / Geant4 の共通データ形式、時刻・付与エネルギーの変換、真値・実行条件の保存は [M0-03 のデータ契約](docs/data_format.md) と [ADR-0003](docs/adr/0003-common-data-format.md) を参照。[手製のサンプルデータ](docs/examples/common_data_v1/README.md) でファイル間の対応を確認できる。
+
 ## ドキュメントと Wiki の運用
 
 調査結果・設計メモ・ADR の詳細は `docs/` を正本とし、変更は PR でレビューする。[Wiki](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/wiki) は出典付きの要点と正本へのリンクを掲載する索引として運用する。

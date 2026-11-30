@@ -28,6 +28,7 @@ simulation/geant4/CMakeCache.txt
 *.dylib
 
 # Raw simulation output (large files; keep only summarized data/ outputs)
+/data/raw/
 simulation/geant4/output/
 *.root
 

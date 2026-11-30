@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "fixture-m0-03",
+  "generation_statistics": null,
+  "selections": [
+    {
+      "selection_id": "w4",
+      "counts": {
+        "prompt_candidates": 3,
+        "delayed_candidates": 2,
+        "rejected_candidates": 0,
+        "eligible_pairs": 2,
+        "conflicts": 0,
+        "accepted_pairs": 2,
+        "true_pairs": 1,
+        "false_pairs": 1,
+        "missed_signal_events": 2,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 1,
+          "signal_background": 0,
+          "different_signal_events": 0
+        }
+      },
+      "metrics": {
+        "true_acceptance": {"numerator": 1, "denominator": 3, "value": 0.3333333333333333, "unit": "1"},
+        "purity": {"numerator": 1, "denominator": 2, "value": 0.5, "unit": "1"},
+        "false_pair_rate_hz": {"numerator": 1, "denominator": 0.00002, "value": 49999.99999999999, "unit": "Hz"}
+      },
+      "validation": null
+    }
+  ]
+}
