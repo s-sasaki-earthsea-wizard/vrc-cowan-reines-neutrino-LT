@@ -6,7 +6,7 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 スライド本体は [reveal.js](https://github.com/hakimel/reveal.js) で構成し、
 [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) をベースにしている。
 
-**現状: ディレクトリ構造のモックのみ。中身は未実装。**
+**現状: 物理・数値モデルと共通データ契約を設計済み。シミュレーション本体は未実装。**
 
 実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
 
@@ -39,16 +39,18 @@ TODO — 発表の切り口、聞きどころを議論してから書く。
 ## 開発環境
 
 - Python 3.12（[uv](https://github.com/astral-sh/uv) で管理）
-- Node.js 18 以上（reveal.js 5.x の要求）
-- Geant4（`simulation/geant4/Dockerfile` でビルド。バージョン未確定）
+- Node.js 24.23.0（M0-04 のスライド preview 検証版）
+- Geant4（`simulation/geant4/Dockerfile` でビルド予定。11.4.3 を候補とし M3-01 で固定）
 - [mise](https://mise.jdx.dev/) でツールチェーンのバージョンを管理（`.mise.toml`）
 
-## セットアップ（予定・TODO）
+環境調査・スモークテスト結果と未検証事項は [M0-04 の開発環境調査](docs/development_environment.md) と [ADR-0004](docs/adr/0004-development-environment.md) を参照。
+
+## セットアップ（M1-01 で確定予定）
 
 ```bash
 mise install          # Python / Node.js / cmake のバージョンを揃える
-uv sync               # Python 依存関係のインストール（ルート + simulation/pylogic）
-cd slides-jp && npm install
+mise exec -- uv sync --all-packages --python 3.12 # Python workspace の同期
+cd slides-jp && mise exec -- npm ci --ignore-scripts
 ```
 
 Geant4 のビルドは Docker で行う想定（詳細未確定）:
