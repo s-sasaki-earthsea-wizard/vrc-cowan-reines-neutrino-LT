@@ -1,50 +1,29 @@
-# Emoji prefix: English title
+<!-- Title: Emoji prefix: Imperative English summary -->
 
-## 概要
-このPull Requestの概要を書いてください。
-- アピールポイントを書くとより効果的な場合もあります。必要に応じてスクリーンショットも使いましょう。
+## Summary
 
-## 変更内容
-変更内容を書いてください。
+<!-- Describe the purpose and scope. -->
 
-## チェックリスト
-Pull Requestを出す前のチェック事項です。
-プロジェクトによって使い分けるといいでしょう。
-以下はチェックリストの一例です。
+## Changes
 
-- [ ] テストをした
-  - テスト内容1
-  - テスト内容2
-- [ ] コードをlintした
-- [ ] READMEを更新した
+<!-- List changes. -->
 
-## レビュー依頼事項
-レビュワーに見てほしいところを伝えましょう。
+## Verification
 
-## その他
-他に何かあればここに書いてください
-___________
+- [ ] Relevant tests or document checks performed
+- [ ] Unverified items and limitations recorded
+- [ ] Documentation and related ADRs updated if needed
 
-##  Summary
-Please write a summary of this Pull Request.
-- It may be more effective to write appeal points. Use screenshots if necessary.
+<!-- Describe commands/results; do not mark unperformed checks as passed. -->
 
-## Details of changes
-Please write down the changes.
+## Review points
 
-## Checklist
-A checklist before making a Pull Request.
-We can use different checklists for different projects.
-The following is an example of a checklist.
+<!-- List decisions or specific concerns for reviewers. -->
 
-- [ ] Test
-  - Test detail 1
-  - Test detail 2
-- [ ] Linted codes
-- [ ] Updated README
+## Related issue
 
-## Review request issues
-Explain what you want the reviewers to see.
+<!-- Use Closes #N only when the PR satisfies the issue's acceptance criteria.
+     Otherwise use Refs #N. -->
 
-## Others
-Anything else, please write here.
+<!-- For AI-assisted PRs, include the following final line; omit if not applicable. -->
+This PR was developed with AI assistance.
