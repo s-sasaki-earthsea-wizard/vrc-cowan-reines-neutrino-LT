@@ -4,7 +4,7 @@
 - 状態: 方針合意・実装・レビュー済み（PR #17 マージ）
 - 根拠: [Python モデル](python_coincidence_model.md) §4・§8.3、[共通データ契約](data_format.md) §2–4・§6・§8
 - 判断記録: [ADR-0006](adr/0006-common-models-config-rng.md)
-- 関連: [M1-05 / Draft PR #16](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/16)
+- 関連: [M1-04 / M1-05 / PR #16](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/16)
 
 ## 合意した設計判断
 
