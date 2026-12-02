@@ -95,8 +95,8 @@ Python のイベント生成と Geant4 の出力を、そのまま比較する�
 | M1-01 | P0 | uv workspace のセットアップを検証し、ルートのスクリプトから `cowan_reines` を import できるようにする | M0-04 | `pyproject.toml`、`Makefile`、ロックファイル。`make test` が実際にテストを収集する |
 | M1-02 | P0 | ヒットと設定の型・入力検証・乱数生成器を定義する | M0-03, M1-01 | `simulation/pylogic/src/cowan_reines/`。単位とシードが一貫（[PR #17](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/17)） |
 | M1-03 | P0 | 対になる信号と独立した背景候補に対応する観測ヒットを生成する | M1-02 | `decay_model.py`。非負の遅延・再現性をテスト（[PR #17](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/17)） |
-| M1-04 | P0 | エネルギー・検出器・時間窓による候補選別とペアリングを実装する | M1-02 | `coincidence.py`。正解ラベルを利用しない |
-| M1-05 | P0 | 選別の単体テストを追加する | M1-03, M1-04 | 窓境界、順序逆転、空入力、重複候補、背景のみ、欠測、複数イベントをカバー |
+| M1-04 | P0 | エネルギー・検出器・時間窓による候補選別とペアリングを実装する | M1-02 | `coincidence.py`。正解ラベルを利用しない（[実装記録](m1_04_coincidence.md)、[PR #16](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/16)） |
+| M1-05 | P0 | 選別の単体テストを追加する | M1-03, M1-04 | 窓境界、順序逆転、空入力、重複候補、背景のみ、欠測、複数イベントをカバー（[検証記録](m1_05_selection_tests.md)、[PR #16](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/16)） |
 | M1-06 | P0 | 模式的なパルス波形を描けるようにする | M1-02 | `pulse_shape.py`。波形表示とヒット選別を分離 |
 
 ### M2: Python 数値実験と最初の図
