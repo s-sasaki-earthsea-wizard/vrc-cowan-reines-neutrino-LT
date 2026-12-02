@@ -13,3 +13,4 @@ do not add a separate Claude-specific commit signature.
 - [Project overview](docs/project_overview.md) and [talk outline](docs/talk_outline.md): presentation goals.
 
 Use the current Issue/PR and these documents rather than stale progress snapshots.
+Local session notes are stored in `.claude-notes/` (excluded from version control by `.gitignore`).

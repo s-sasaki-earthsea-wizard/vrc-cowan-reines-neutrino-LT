@@ -21,7 +21,7 @@ Tool-specific guides (such as `CLAUDE.md`) supplement, but do not duplicate, the
 ## Git and review
 
 - Use `feature/*`, `fix/*`, `refactor/*`; target `main` with PRs. Keep one major change per commit.
-- Title: emoji + prefix + imperative English summary. Body: English bullets describing changes.
+- Commit subject: emoji + prefix + imperative English summary. Separate the subject from the body with a blank line, then describe changes in English bullets.
 - Prefixes: ✨ feat, 🐞 fix, 📚 docs, 🎨 style, 🛠️ refactor, ⚡ perf, ✅ test, 🏗️ chore, 🚀 deploy, 🔒 security, 📝 update, 🗑️ remove.
 - For AI-assisted commits, include the trailer `Assisted-by: AI`. Do not impersonate an AI as a human co-author or rewrite reviewed commit history to add trailers.
 
@@ -29,13 +29,14 @@ Example:
 
 ```text
 📚 docs: Clarify simulation output contract
+
 - Define the observation boundary
 - Document validation requirements
 
 Assisted-by: AI
 ```
 
-- PR title follows the same prefix convention; write the PR body in English. Include the scope, changes, verification (including what was not run), review points and the related Issue. Use `Closes #N` only when merging would satisfy that issue's acceptance criteria.
+- PR title follows the same prefix convention. For this repository, write the PR body in English, without a required duplicate Japanese summary; review discussion remains in Japanese. Include the scope, changes, verification (including what was not run), review points and the related Issue. Use `Closes #N` only when merging would satisfy that issue's acceptance criteria.
 - AI-assisted PRs end with: `This PR was developed with AI assistance.`
 - Keep acceptance checkboxes open until the associated work has been verified; a discussion draft does not close an Issue.
 
