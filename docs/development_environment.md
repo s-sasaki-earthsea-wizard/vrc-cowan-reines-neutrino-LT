@@ -95,3 +95,24 @@ mise exec -- npm start
 | M2-05 / M5-05 | Node 24 LTS でスライド preview・ブラウザ表示・発表環境/PDF を確認 |
 
 Geant4 ビルドを Python 実装開始の条件にしない。Docker の調査結果をもって M3 の完了とはしない。
+
+## 6. M1-01 環境整備の検証記録
+
+2026-12-02（JST）、M0-04 の調査結果に基づきルートの workspace を整備した。上記 §2 は調査時の構成・結果であり、現行のセットアップ手順は [README](../README.md#セットアップ) を参照。
+
+- ルートの依存に `cowan-reines` を追加し、通常の `uv sync --locked` で workspace member もインストールされる構成にした。両プロジェクトの Python 要件は `>=3.12,<3.13`、uv は 0.9.18、Node.js は 24.23.0。解決した依存とハッシュは `uv.lock` で管理する。
+- `mise exec -- uv sync --locked` だけでは uv 管理の Python 3.12.12 が選ばれたため、Makefile では mise の PATH 上の Python を `--python` に明示した。
+- スライドは既存の `package-lock.json` を `npm ci --ignore-scripts` で使用する。HTTP preview はループバックに限定する。
+
+| 実行した検証 | 結果 |
+| --- | --- |
+| `mise install` | Apple Silicon Mac 上で Python 3.12.16 / uv 0.9.18 / Node.js 24.23.0 / npm 11.21.3 / CMake 4.5.1 を導入 |
+| `make install` | mise の Python 3.12.16 で workspace を同期、npm 803 パッケージ導入 |
+| `make test` | 2 件収集・2 件合格（workspace import、Agg による PNG 生成）。NumPy 2.5.5 / Matplotlib 3.11.2 / pytest 9.2.0 |
+| ルートからの `import cowan_reines` | 成功。member の `src/cowan_reines/__init__.py` を読み込む |
+| `mise exec -- uv lock --check` | 成功 |
+| `make serve` | `127.0.0.1:8000/index.html` と `/dist/reveal.js` が HTTP 200。確認後停止 |
+
+通常の sandbox では外部キャッシュ、ネットワーク、Git の書き込みが制限されるため、許可を得た環境で実行した。`npm ci` の監査出力には 41 件の指摘（low 1、moderate 9、high 28、critical 3）があり、非推奨・循環依存の警告も残る。依存更新・指摘の詳細調査は別タスクとし、外部への公開は行わない。
+
+この段階は環境 smoke test のみであり、信号生成・選別器、E01〜E04、Geant4、ブラウザでの表示・PDF、通常の install script を含むスライドのテスト、他 OS 上の実行は未検証。

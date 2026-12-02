@@ -2,8 +2,9 @@
 name = "vrc-cowan-reines-neutrino-lt"
 version = "0.1.0"
 description = "VRChat physics meetup LT: Cowan-Reines delayed coincidence, Python logic + Geant4 detector response"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
+    "cowan-reines",
     "numpy>=2.0",
     "matplotlib>=3.9",
 ]
