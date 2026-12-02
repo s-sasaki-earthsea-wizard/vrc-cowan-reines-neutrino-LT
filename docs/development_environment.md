@@ -44,6 +44,8 @@ uv run --all-packages --locked pytest simulation/pylogic/tests
 
 reveal.js 5.1.0 の既存 `package-lock.json` で一時コピーに `npm ci --ignore-scripts --no-audit --no-fund` を実施し、803 パッケージを取得した。
 
+`--ignore-scripts` は preview に不要な依存パッケージの install/postinstall スクリプト（例: `node-qunit-puppeteer` 関連のセットアップ）を実行しないための安全策。テスト実行時には必要なスクリプトとセットアップを改めて確認する。
+
 - Node 26.12.1: Gulp タスク読込み時に yargs の ES module scope エラー（`require is not defined`）。
 - Node 24.23.0: [公式配布物](https://nodejs.org/dist/v24.23.0/)の SHA-256 を公式チェックサムと照合。Gulp のタスク一覧を取得でき、`gulp serve --host 127.0.0.1 --port 18743` で `/index.html` と `/dist/reveal.js` の HTTP 200 を確認した。古い依存関係に関する警告は残る。
 - Node 18 は [EOL](https://nodejs.org/en/about/eol) のため、検証できた Node 24.23.0 を `.mise.toml` に設定する。通常のシェルの Node とは区別して起動する。
@@ -64,6 +66,8 @@ mise exec -- npm start
 
 第一候補は 2026-10-01 公開の [Geant4 11.4.3](https://geant4.web.cern.ch/download/)（ソースタグ [v11.4.3](https://github.com/Geant4/geant4/releases/tag/v11.4.3)）。採用版は M3-01 で固定し、その版の公式文書を使用する。
 
+以下の公式ガイド 3 件の `/documentation/dev/` URL は調査時点（2026-12-02）で doc Rev11.4 を指していたが、最新版に追随する可変 URL である。M3-01 で採用版に対応する固定版の参照先へ差し替える。
+
 - Ubuntu 24.04 + GCC 13 + CMake、Linux arm64 を第一候補とする。Ubuntu ARM64 コンテナ自体の起動は検証済みだが、Geant4 の Linux arm64 ビルド成功を意味しない。公式の [前提条件](https://geant4.web.cern.ch/documentation/dev/ig_html/InstallationGuide/gettingstarted.html) には Ubuntu 24.04/GCC 13 の試験実績と macOS ARM 対応が記載されている。Linux arm64 の実ビルドで確認する。
 - GUI/可視化なしのバッチ実行を優先する。Qt/OpenGL/X11/GDML 等の追加依存は標準版では不要な限り導入しない。公式 B1 example を M3-02 の smoke test に用いる。
 - Geant4 のコンテナとホスト側 Python は分離し、共通 CSV/JSON で接続する。ベースイメージの digest、ソースタグ/チェックサム、コンパイラ、CMake 設定、アーキテクチャとデータセットの版を M3-01 の実装で記録する。
@@ -77,7 +81,7 @@ mise exec -- npm start
 
 ### 容量・所要時間
 
-公式 11.4 ガイドの例では標準データの取得に約 0.5 GB が必要とされる。展開後の容量・コンパイル用中間ファイル・コンテナ層は別途必要。現在のコンテナのメモリ約 3.8 GiB を考慮して、初回は 2 並列程度から開始し、必要に応じて調整する。
+公式 11.4 ガイドの例では標準データの取得に約 0.5 GB が必要とされるが、採用版の実際の取得容量を保証する値ではない。M3-01 で G4NDL を含む利用予定データセットのアーカイブ合計容量と展開後の容量を実測・記録する。コンパイル用中間ファイル・コンテナ層の容量も別途必要。現在のコンテナのメモリ約 3.8 GiB を考慮して、初回は 2 並列程度から開始し、必要に応じて調整する。
 
 計画用の暫定枠: 初回ビルド＋データ取得に 1–3 時間、ディスクに 10–20 GiB 程度の余裕を確保する（実測ではない。ネットワーク・メモリ・ビルド構成で変動する）。実行時ディスク使用量とビルド時間を M3-01 で測定し更新する。Docker Desktop のディスク上限・空き容量は未確認なので構築前に確認する。
 
@@ -85,8 +89,8 @@ mise exec -- npm start
 
 | 対象 | 次の完了条件 |
 | --- | --- |
-| M1-01 | Python 3.12、ルートから import、lockfile、少なくとも 1 件の実際のテストを `make test` で収集・実行 |
-| M3-01 | ベース digest・Geant4 版・データセットを固定、ARM64 headless ビルド、データの確認、計算資源と所要時間を記録 |
+| M1-01 | Python 3.12、ルートから import、lockfile を整備。`Makefile` の `install` / `serve` / `test` を更新し、workspace の同期・実行方法（`--all-packages` またはルート依存宣言）、`mise exec` によるツール選択、ロック済みの依存導入を整合させる。少なくとも 1 件の実際のテストを `make test` で収集・実行 |
+| M3-01 | ベース digest・Geant4 版・データセットと公式文書の参照版を固定、ARM64 headless ビルド、データの確認、データ取得・展開容量の実測、計算資源と所要時間を記録 |
 | M3-02 | 最小 example/application を数イベントで実行して正常終了 |
 | M2-05 / M5-05 | Node 24 LTS でスライド preview・ブラウザ表示・発表環境/PDF を確認 |
 
