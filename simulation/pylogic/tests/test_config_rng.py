@@ -49,6 +49,20 @@ def test_non_overlapping_alternative_cuts():
     assert cuts.delayed_sum_min_mev == 1.3
 
 
+def test_cuts_touching_at_twice_prompt_min_overlap():
+    with pytest.raises(ValueError, match="overlap"):
+        EnergyCuts(delayed_sum_min_mev=0.2, delayed_sum_max_mev=0.3)
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"prompt_min_mev": 0, "prompt_max_mev": 0, "delayed_sum_min_mev": 0},
+    {"prompt_min_mev": 0, "delayed_sum_min_mev": 0, "delayed_sum_max_mev": 0},
+])
+def test_zero_energy_ranges_do_not_overlap_positive_delayed(kwargs):
+    # Delayed candidates require positive energy in both detectors.
+    EnergyCuts(**kwargs)
+
+
 def test_generation_settings_are_independent_of_cuts():
     config = GenerationConfig()
     assert config.tau_us == 4.0
@@ -114,6 +128,32 @@ def test_stream_ids_unique_and_fixed():
 def test_invalid_rng_parameters(seed, experiment, stream):
     with pytest.raises((TypeError, ValueError)):
         make_rng(seed, experiment, stream)
+
+
+@pytest.mark.parametrize("seed, experiment", [
+    (2**32 + 5, 1),
+    (5, 2**32 + 1),
+    (2**32, 1),
+    (0, 2**32),
+])
+def test_seed_material_rejects_multiword_values(seed, experiment):
+    # The first two would both encode as [5, 1, 1, 3] in SeedSequence.
+    with pytest.raises(ValueError, match="32 bits"):
+        seed_material(seed, experiment, StreamId.SIGNAL_DELAY)
+    with pytest.raises(ValueError, match="32 bits"):
+        make_rng(seed, experiment, StreamId.SIGNAL_DELAY)
+
+
+@pytest.mark.parametrize("seed, experiment", [(0, 1), (2**32 - 1, 2**32 - 1)])
+def test_seed_material_accepts_32_bit_limits(seed, experiment):
+    stream = StreamId.SIGNAL_DELAY
+    assert seed_material(seed, experiment, stream) == [seed, experiment, 3]
+    expected = np.random.Generator(
+        np.random.PCG64(np.random.SeedSequence([seed, experiment, 3]))
+    )
+    assert np.array_equal(
+        make_rng(seed, experiment, stream).random(4), expected.random(4)
+    )
 
 
 def test_numpy_permutation_integrates_with_run_wide_validation():

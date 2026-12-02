@@ -6,6 +6,8 @@ import numpy as np
 
 from .models import validate_id
 
+MAX_SEED_WORD = 2**32 - 1
+
 
 class StreamId(IntEnum):
     """Stable stream IDs; never renumber existing streams."""
@@ -30,6 +32,10 @@ def seed_material(seed: int, experiment_id: int, stream_id: StreamId) -> list[in
     validate_id(experiment_id, "experiment_id")
     if experiment_id == 0:
         raise ValueError("experiment_id must be positive")
+    # SeedSequence expands larger integers into multiple 32-bit words.
+    # Restrict each field to one word to avoid ambiguous entropy encoding.
+    if seed > MAX_SEED_WORD or experiment_id > MAX_SEED_WORD:
+        raise ValueError("seed and experiment_id must fit in 32 bits")
     if not isinstance(stream_id, StreamId):
         raise TypeError("stream_id must be a StreamId")
     return [seed, experiment_id, int(stream_id)]

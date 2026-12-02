@@ -190,6 +190,37 @@ def test_truth_event_constraints(observed, events):
         EventTruth(9, 0, "signal", 0, capture_status="captured")
 
 
+@pytest.mark.parametrize("kwargs, message", [
+    ({"origin": "signal", "background_stage": "prompt"},
+     "Non-background event cannot have a background stage"),
+    ({"origin": "background", "background_stage": "prompt",
+      "generated_delay_us": 1},
+     "Generated delay is only applicable to signal events"),
+])
+def test_event_truth_rejects_inapplicable_fields(kwargs, message):
+    with pytest.raises(ValueError, match=message):
+        EventTruth(9, 0, event_time_us=0, **kwargs)
+
+
+def test_candidate_rejects_unknown_classification():
+    with pytest.raises(ValueError, match="Invalid candidate classification"):
+        Candidate((2, 1), "T0", 0, 0.3, 0.3, "signal")
+
+
+def test_triad_ids_reject_single_string():
+    with pytest.raises(TypeError, match="collection of triad IDs"):
+        ObservationDataset((), triad_ids="T0", observation_mode="truth_only")
+
+
+def test_duplicate_source_event_id(observed):
+    events = (
+        EventTruth(1, 0, "calibration", 0, source_event_id=7),
+        EventTruth(2, 1, "calibration", 0, source_event_id=7),
+    )
+    with pytest.raises(ValueError, match="Duplicate source_event_id"):
+        validate_truth(observed, TruthDataset(events, (), "incomplete"))
+
+
 def test_truth_only_data_has_no_observation():
     observed = ObservationDataset((), observation_mode="truth_only")
     event = EventTruth(0, None, "signal", None, generated_delay_us=4)

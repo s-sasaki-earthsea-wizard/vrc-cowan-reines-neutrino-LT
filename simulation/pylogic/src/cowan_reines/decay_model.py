@@ -28,7 +28,7 @@ from .models import (
 from .rng import StreamId, make_rng, seed_material
 
 MICROSECONDS_PER_SECOND = 1_000_000
-Stage = Literal["prompt", "delayed"]
+GeneratedStage = Literal["prompt", "delayed"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,7 +37,7 @@ class _PendingHit:
 
     observation_id: int
     event_id: int
-    stage: Stage
+    stage: GeneratedStage
     time_us: float
     side: str
     energy_mev: float
@@ -124,7 +124,7 @@ def _append_candidate(
     pending: list[_PendingHit],
     observation_id: int,
     event_id: int,
-    stage: Stage,
+    stage: GeneratedStage,
     time_us: float,
     left_energy: float,
     right_energy: float,
@@ -196,7 +196,7 @@ def _append_background(
     seed: int,
     experiment_id: int,
     *,
-    stage: Stage,
+    stage: GeneratedStage,
 ) -> None:
     if stage == "prompt":
         rate = config.prompt_rate_hz
@@ -282,8 +282,8 @@ def generate_continuous(
     Args:
         config: Synthetic generation parameters, with rates in Hz.
         duration_s: Non-negative observation duration in seconds.
-        seed: Non-negative run seed.
-        experiment_id: Positive experiment identifier for RNG separation.
+        seed: Non-negative 32-bit run seed.
+        experiment_id: Positive 32-bit identifier for RNG separation.
         triad_id: Identifier of the single detector triad.
 
     Returns:
@@ -334,8 +334,8 @@ def generate_independent(
         config: Synthetic generation parameters; all rates must be zero.
         signal_count: Positive number of independent intervals.
         duration_us: Positive duration of each interval in microseconds.
-        seed: Non-negative run seed.
-        experiment_id: Positive experiment identifier for RNG separation.
+        seed: Non-negative 32-bit run seed.
+        experiment_id: Positive 32-bit identifier for RNG separation.
         triad_id: Identifier of the single detector triad.
 
     Returns:
@@ -373,8 +373,8 @@ def generate_truth_only(
     Args:
         config: Synthetic generation parameters; all rates must be zero.
         signal_count: Non-negative number of signal events.
-        seed: Non-negative run seed.
-        experiment_id: Positive experiment identifier for RNG separation.
+        seed: Non-negative 32-bit run seed.
+        experiment_id: Positive 32-bit identifier for RNG separation.
         triad_id: Identifier of the registered detector triad.
 
     Returns:
