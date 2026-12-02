@@ -85,7 +85,7 @@ Python のイベント生成と Geant4 の出力を、そのまま比較する�
 | M0-01 | P0 | 1956 年原論文と先行実験を区別し、用語・信号・配置・歴史的数値を調べる | — | `docs/physics_notes.md` に根拠、単位、出典、モデルの限界を記録 |
 | M0-02 | P0 | Python の生成分布、仮定値、背景率、時間窓、選別規則、評価指標を決める | M0-01 | [設計書](python_coincidence_model.md) に解析式と検証条件を結果を見る前に記録 |
 | M0-03 | P0 | 共通データスキーマと入出力の境界を決める | M0-02 | [データ契約](data_format.md)、[小さなサンプルデータ](examples/common_data_v1/README.md) |
-| M0-04 | P0 | Python / uv / Node / Docker の動作と Geant4 の ARM64 対応、データセットの入手方法を調査 | — | 利用可能な版、アーキテクチャ、再現条件、ビルド見通しを記録 |
+| M0-04 | P0 | Python / uv / Node / Docker の動作と Geant4 の ARM64 対応、データセットの入手方法を調査 | — | [開発環境調査](development_environment.md) に利用可能な版、アーキテクチャ、再現条件、ビルド見通しを記録 |
 | M0-05 | P0 | LT の目標、対象聴衆、尺（仮）、必須の図と構成案を決める | M0-01 | `docs/project_overview.md`、`docs/talk_outline.md` |
 
 ### M1: Python の最小シミュレーション
