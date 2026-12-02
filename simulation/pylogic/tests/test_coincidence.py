@@ -453,11 +453,11 @@ def test_nonfinite_candidate_energy_sum(selection_api):
 
 def test_candidate_order_across_triads_and_times(selection_api):
     rows = (
-        hit_rows((8, 1), 1, triad="T0")
+        hit_rows((10, 1), 1, triad="T0")
         + hit_rows((2, 9), 1, triad="T1")
         + hit_rows((15, 16), 0, triad="T1")
     )
-    expected = [(15, 16), (2, 9), (8, 1)]
+    expected = [(15, 16), (2, 9), (10, 1)]
     for ordered in (rows, list(reversed(rows))):
         formed = candidates(selection_api, ordered)
         assert [c.candidate_id for c in formed] == expected
@@ -522,3 +522,72 @@ def test_pairing_accepts_unsorted_candidates_without_mutating(selection_api):
         ((3, 4), (5, 6), 1.0)
     ]
     assert formed == snapshot
+
+
+def test_simultaneous_hit_pairing_sorts_sides_independently(selection_api):
+    """Sort L and R by numeric ID when they arrive in opposite orders."""
+    rows = [
+        (10, 0.0, "T0:L", 2.5),
+        (3, 0.0, "T0:R", 2.5),
+        (2, 0.0, "T0:L", 0.3),
+        (8, 0.0, "T0:R", 0.3),
+    ]
+    result = candidates(selection_api, rows)
+    assert [(c.candidate_id, c.classification) for c in result] == [
+        ((2, 3), "rejected"),
+        ((10, 8), "rejected"),
+    ]
+
+
+def test_custom_energy_cuts_reject_outside_custom_bounds(selection_api):
+    from cowan_reines.config import EnergyCuts
+
+    hit, build_candidates, _ = selection_api
+    rows = (
+        hit_rows((1, 2), 0.0, (0.3, 0.7))
+        + hit_rows((3, 4), 1.0, (0.7, 0.3))
+        + hit_rows((5, 6), 2.0, (2.0, 3.0))
+        + hit_rows((7, 8), 3.0, (3.0, 4.0))
+    )
+    formed = build_candidates(
+        (hit(*row) for row in rows),
+        duration_us=4,
+        triad_ids=("T0",),
+        energy_cuts=EnergyCuts(
+            prompt_min_mev=0.6, prompt_max_mev=0.8,
+            delayed_sum_min_mev=6, delayed_sum_max_mev=6,
+        ),
+    )
+    assert [c.classification for c in formed] == [
+        "rejected", "rejected", "rejected", "rejected"
+    ]
+
+
+def test_candidate_hit_reuse_across_triads_is_invalid(selection_api):
+    from cowan_reines.models import Candidate
+
+    _, _, pair_candidates = selection_api
+    first = Candidate((1, 2), "T0", 0.0, 0.3, 0.3, "prompt")
+    other = Candidate((1, 3), "T1", 1.0, 2.5, 2.5, "delayed")
+    with pytest.raises(ValueError):
+        pair_candidates([first, other], window_us=3.0)
+
+
+def test_unsorted_simultaneous_candidates_break_ties_by_left_id_numerically(
+    selection_api,
+):
+    """Use numeric (left, right) IDs for unsorted simultaneous inputs."""
+    from cowan_reines.models import Candidate
+
+    _, _, pair_candidates = selection_api
+    # Prompt and delayed ties both oppose right-first and string ordering.
+    unsorted = [
+        Candidate((10, 1), "T0", 0.0, 0.3, 0.3, "prompt"),
+        Candidate((2, 9), "T0", 0.0, 0.3, 0.3, "prompt"),
+        Candidate((11, 4), "T0", 1.0, 2.5, 2.5, "delayed"),
+        Candidate((3, 20), "T0", 1.0, 2.5, 2.5, "delayed"),
+    ]
+    assert pair_keys(pair_candidates(unsorted, window_us=2.0)) == [
+        ((2, 9), (3, 20), 1.0),
+        ((10, 1), (11, 4), 1.0),
+    ]
