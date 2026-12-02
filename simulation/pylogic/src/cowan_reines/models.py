@@ -2,6 +2,7 @@
 
 import math
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Literal
 
@@ -43,7 +44,7 @@ def validate_triad_id(triad_id: str) -> str:
     return triad_id
 
 
-def validate_triad_ids(triad_ids: tuple[str, ...]) -> tuple[str, ...]:
+def validate_triad_ids(triad_ids: Iterable[str]) -> tuple[str, ...]:
     """Validate the registered detector configuration."""
     if isinstance(triad_ids, str):
         raise TypeError("triad_ids must be a collection of triad IDs")
