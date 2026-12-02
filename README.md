@@ -45,13 +45,25 @@ TODO — 発表の切り口、聞きどころを議論してから書く。
 
 環境調査・スモークテスト結果と未検証事項は [M0-04 の開発環境調査](docs/development_environment.md) と [ADR-0004](docs/adr/0004-development-environment.md) を参照。
 
-## セットアップ（M1-01 で確定予定）
+## セットアップ
 
 ```bash
-mise install          # Python / Node.js / cmake のバージョンを揃える
-mise exec -- uv sync --all-packages --python 3.12 # Python workspace の同期
-cd slides-jp && mise exec -- npm ci --ignore-scripts
+mise install          # Python / Node.js / CMake / uv
+make install          # uv.lock と package-lock.json に従って依存関係を導入
+make test             # Python のテストを実行
+make serve            # http://127.0.0.1:8000 でスライドを preview
 ```
+
+Python のみ作業する場合は、ルートで以下を実行する。通常のシェルの Python や uv 管理の別の Python ではなく、mise が選択した Python 3.12 を明示して使用する。
+
+```bash
+mise exec -- sh -c 'uv sync --locked --python "$(command -v python)"'
+mise exec -- sh -c 'uv run --locked --python "$(command -v python)" python -c "import cowan_reines"'
+make test
+```
+
+ルートプロジェクトは workspace member `cowan-reines` に依存するため、`--all-packages` は不要。依存関係を変更するときだけ `uv lock` でロックを更新してレビューする。
+Node.js の install script は preview のために無効化している。既存のスライド依存には npm audit の指摘が残っているため、preview はローカルに限定する（[環境整備の検証記録](docs/development_environment.md#6-m1-01-環境整備の検証記録)）。
 
 Geant4 のビルドは Docker で行う想定（詳細未確定）:
 
