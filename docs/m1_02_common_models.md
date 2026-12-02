@@ -56,4 +56,5 @@
 
 - Python 3.12.16、pytest 9.2.0、ロック済み環境。`make test` は既定の uv キャッシュに対するサンドボックス制限で失敗したため、既存 venv の `python -m pytest simulation/pylogic/tests` と、`UV_CACHE_DIR=$(mktemp -d) UV_NO_SYNC=1 MPLCONFIGDIR=$(mktemp -d) make test` で実行した。
 - 82 件合格（環境 smoke 2 件、M1-02 追加 80 件）。型変換・境界値・重複・区間・登録 detector・真値参照・設定不変性・乱数系列の再現性と独立性を検証した。生成器の代わりに小規模な NumPy 順列を共通型に接続している。
-- M1-03 の実生成器との接続、M1-04 の実選別器、PR #16 の先行テスト 77 件、CSV / JSON 読取・保存の往復、Geant4 変換、E01〜E04 の実行は未検証。M1-05 で統合し、M2 で保存と統計実験を検証する。
+- M1-02 単独の検証時点では、M1-03 の実生成器との接続は未検証。その後の接続結果は [M1-03 の実装・検証記録](m1_03_generation.md) を参照。
+- M1-04 の実選別器、PR #16 の先行テスト 77 件、CSV / JSON 読取・保存の往復、Geant4 変換、E01〜E04 の正式試行は未検証。M1-05 で統合し、M2 で保存と統計実験を検証する。

@@ -6,13 +6,17 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 スライド本体は [reveal.js](https://github.com/hakimel/reveal.js) で構成し、
 [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) をベースにしている。
 
-**現状: 物理・数値モデルと共通データ契約を設計済み。シミュレーション本体は未実装。**
+**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器を実装済み。選別器・数値実験・Geant4 の検出器応答は未実装。**
 
 実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
 
 Python の信号・背景生成、遅延同時計測、数値実験の事前検証条件は [M0-02 のモデル設計書](docs/python_coincidence_model.md) と [ADR-0002](docs/adr/0002-python-delayed-coincidence-model.md) を参照。
 
 Python / Geant4 の共通データ形式、時刻・付与エネルギーの変換、真値・実行条件の保存は [M0-03 のデータ契約](docs/data_format.md) と [ADR-0003](docs/adr/0003-common-data-format.md) を参照。[手製のサンプルデータ](docs/examples/common_data_v1/README.md) でファイル間の対応を確認できる。
+
+Python の共通型、設定、入力検証、乱数系列の実装方針は [M1-02 の設計書](docs/m1_02_common_models.md) と [ADR-0006](docs/adr/0006-common-models-config-rng.md) を参照。
+
+信号・背景生成器の API、乱数の抽出順、検証結果は [M1-03 の実装・検証記録](docs/m1_03_generation.md) を参照。
 
 ## ドキュメントと Wiki の運用
 
