@@ -392,3 +392,133 @@ def test_maximum_id_and_last_observable_time(selection_api):
     )
     assert candidate.candidate_id == (2**53 - 1, 0)
     assert candidate.time_us == time_us
+
+
+def test_custom_energy_cuts(selection_api):
+    from cowan_reines.config import EnergyCuts
+
+    hit, build_candidates, pair_candidates = selection_api
+    rows = (
+        hit_rows((1, 2), 0.0, (0.6, 0.8))
+        + hit_rows((3, 4), 1.0, (2.0, 4.0))
+        + hit_rows((5, 6), 2.0, (0.0, 6.0))
+        + hit_rows((7, 8), 3.0, (0.3, 0.3))
+    )
+    formed = build_candidates(
+        (hit(*row) for row in rows),
+        duration_us=4,
+        triad_ids=iter(("T0",)),
+        energy_cuts=EnergyCuts(
+            prompt_min_mev=0.6, prompt_max_mev=0.8,
+            delayed_sum_min_mev=6, delayed_sum_max_mev=6,
+        ),
+    )
+    assert [c.classification for c in formed] == [
+        "prompt", "delayed", "rejected", "rejected"
+    ]
+    assert pair_keys(pair_candidates(iter(formed), window_us=1)) == [
+        ((1, 2), (3, 4), 1.0)
+    ]
+
+
+@pytest.mark.parametrize("cuts", [None, {}, "default"])
+def test_invalid_energy_cuts_with_empty_hits(selection_api, cuts):
+    _, build_candidates, _ = selection_api
+    with pytest.raises(TypeError):
+        build_candidates([], duration_us=0, triad_ids=("T0",), energy_cuts=cuts)
+
+
+@pytest.mark.parametrize("triad_ids", ["T0", ("T0", "T0"), ("bad:triad",)])
+def test_invalid_detector_registration_with_empty_hits(selection_api, triad_ids):
+    with pytest.raises((TypeError, ValueError)):
+        candidates(selection_api, [], triad_ids=triad_ids)
+
+
+def test_unregistered_one_sided_hit(selection_api):
+    with pytest.raises(ValueError):
+        candidates(selection_api, [(1, 0.0, "T2:L", 0.3)])
+
+
+def test_invalid_hit_record(selection_api):
+    _, build_candidates, _ = selection_api
+    with pytest.raises(TypeError):
+        build_candidates([object()], duration_us=16, triad_ids=("T0",))
+
+
+def test_nonfinite_candidate_energy_sum(selection_api):
+    rows = hit_rows((1, 2), 0.0, (1e308, 1e308))
+    with pytest.raises(ValueError):
+        candidates(selection_api, rows)
+
+
+def test_candidate_order_across_triads_and_times(selection_api):
+    rows = (
+        hit_rows((8, 1), 1, triad="T0")
+        + hit_rows((2, 9), 1, triad="T1")
+        + hit_rows((15, 16), 0, triad="T1")
+    )
+    expected = [(15, 16), (2, 9), (8, 1)]
+    for ordered in (rows, list(reversed(rows))):
+        formed = candidates(selection_api, ordered)
+        assert [c.candidate_id for c in formed] == expected
+
+
+@pytest.mark.parametrize("window_us", [0, 3])
+@pytest.mark.parametrize(
+    "other_id, classification",
+    [
+        ((1, 2), "prompt"),
+        ((1, 3), "delayed"),
+        ((4, 2), "rejected"),
+        ((3, 1), "prompt"),
+        ((2, 4), "delayed"),
+    ],
+)
+def test_candidate_hit_reuse_is_invalid(
+    selection_api, window_us, other_id, classification
+):
+    from cowan_reines.models import Candidate
+
+    _, _, pair_candidates = selection_api
+    first = Candidate((1, 2), "T0", 0, 0.3, 0.3, "prompt")
+    energies = {
+        "prompt": (0.3, 0.3),
+        "delayed": (2.5, 2.5),
+        "rejected": (0.0, 0.0),
+    }[classification]
+    other = Candidate(other_id, "T0", 1, *energies, classification)
+    with pytest.raises(ValueError):
+        pair_candidates([first, other], window_us=window_us)
+
+
+def test_identical_rejected_candidate_is_invalid(selection_api):
+    _, _, pair_candidates = selection_api
+    (candidate,) = candidates(
+        selection_api, hit_rows((1, 2), 0, (0, 0))
+    )
+    with pytest.raises(ValueError):
+        pair_candidates([candidate, candidate], window_us=0)
+
+
+@pytest.mark.parametrize("window_us", [0, 3])
+def test_invalid_candidate_record(selection_api, window_us):
+    _, _, pair_candidates = selection_api
+    with pytest.raises(TypeError):
+        pair_candidates([object()], window_us=window_us)
+
+
+def test_pairing_accepts_unsorted_candidates_without_mutating(selection_api):
+    rows = (
+        delayed_rows((7, 8), 0)
+        + hit_rows((1, 2), 1)
+        + hit_rows((3, 4), 4)
+        + delayed_rows((5, 6), 5)
+        + delayed_rows((9, 10), 6)
+    )
+    _, _, pair_candidates = selection_api
+    formed = list(reversed(candidates(selection_api, rows)))
+    snapshot = formed.copy()
+    assert pair_keys(pair_candidates(formed, window_us=1)) == [
+        ((3, 4), (5, 6), 1.0)
+    ]
+    assert formed == snapshot
