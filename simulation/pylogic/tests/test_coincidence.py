@@ -127,6 +127,29 @@ def test_time_window_boundaries(
 
 
 @pytest.mark.parametrize(
+    "prompt_time, delayed_time, window_us, accepted",
+    [
+        # 0.1 + 0.2 rounds up to 0.30000000000000004, but the recorded
+        # difference is 0.20000000000000004 > W.
+        (0.1, 0.1 + 0.2, 0.2, False),
+        # 0.18 + 0.81 rounds down to 0.99, but the recorded difference
+        # 0.9900000000000001 - 0.18 equals W exactly.
+        (0.18, 0.9900000000000001, 0.81, True),
+    ],
+    ids=["sum-rounds-up", "sum-rounds-down"],
+)
+def test_window_uses_recorded_difference(
+    selection_api, prompt_time, delayed_time, window_us, accepted
+):
+    """Compare t_d - t_p with W, not t_d with the rounded t_p + W."""
+    rows = hit_rows((1, 2), prompt_time) + delayed_rows((3, 4), delayed_time)
+    expected = (
+        [((1, 2), (3, 4), delayed_time - prompt_time)] if accepted else []
+    )
+    assert selected(selection_api, rows, window_us) == expected
+
+
+@pytest.mark.parametrize(
     "window_us", [-1.0, math.nan, math.inf, -math.inf, "3"]
 )
 def test_invalid_window(selection_api, window_us):
@@ -215,6 +238,28 @@ def test_pairing_requires_same_triad(selection_api):
     assert selected(selection_api, rows) == [((1, 2), (5, 6), 2.0)]
 
 
+def test_pairs_follow_global_prompt_order_across_triads(selection_api):
+    """Return pairs in global (time_us, candidate_id) prompt order.
+
+    The T1 prompt at 0.0 precedes all T0 prompts, so grouping the output
+    by triad changes the order. At 1.0, (2, 10) < (3, 1) only when
+    candidate IDs compare the left hit ID first.
+    """
+    rows = (
+        hit_rows((7, 8), 0.0, triad="T1")
+        + delayed_rows((40, 41), 0.5, triad="T1")
+        + hit_rows((2, 10), 1.0, triad="T0")
+        + delayed_rows((20, 21), 2.0, triad="T0")
+        + hit_rows((3, 1), 1.0, triad="T1")
+        + delayed_rows((30, 31), 2.0, triad="T1")
+    )
+    assert selected(selection_api, rows) == [
+        ((7, 8), (40, 41), 0.5),
+        ((2, 10), (20, 21), 1.0),
+        ((3, 1), (30, 31), 1.0),
+    ]
+
+
 def test_energy_rejected_candidates_are_not_paired(selection_api):
     rows = (
         hit_rows((1, 2), 0.0, (0.6, 0.3))
@@ -259,6 +304,11 @@ def test_independent_observations_are_selected_separately(selection_api):
     delayed_observation = delayed_rows((3, 4), 2.0)
     assert selected(selection_api, prompt_observation) == []
     assert selected(selection_api, delayed_observation) == []
+    # The selector cannot tell observations apart; the caller must split
+    # them, because the same hits in one call would form a pair.
+    assert selected(
+        selection_api, prompt_observation + delayed_observation
+    ) == [((1, 2), (3, 4), 2.0)]
 
 
 def test_background_only_pair_needs_no_truth(selection_api):
@@ -271,8 +321,16 @@ def test_background_only_pair_needs_no_truth(selection_api):
     assert selected(selection_api, rows) == [((19, 7), (29, 8), 1.0)]
 
 
-def test_duplicate_hit_id_is_invalid(selection_api):
-    rows = hit_rows((1, 2), 0.0) + delayed_rows((1, 3), 2.0)
+@pytest.mark.parametrize(
+    "rows",
+    [
+        hit_rows((1, 2), 0.0) + delayed_rows((1, 3), 2.0),
+        # An identical row must not be silently deduplicated.
+        hit_rows((1, 2), 0.0) + hit_rows((1, 2), 0.0)[:1],
+    ],
+    ids=["different-content", "identical-row"],
+)
+def test_duplicate_hit_id_is_invalid(selection_api, rows):
     with pytest.raises((TypeError, ValueError)):
         candidates(selection_api, rows)
 
@@ -283,6 +341,7 @@ def test_duplicate_hit_id_is_invalid(selection_api):
         (-1, 1.0, "T0:L", 0.3),
         (2**53, 1.0, "T0:L", 0.3),
         (1.5, 1.0, "T0:L", 0.3),
+        (1.0, 1.0, "T0:L", 0.3),
         (True, 1.0, "T0:L", 0.3),
         ("1", 1.0, "T0:L", 0.3),
         (1, -1.0, "T0:L", 0.3),
@@ -303,6 +362,15 @@ def test_duplicate_hit_id_is_invalid(selection_api):
 def test_invalid_hit(selection_api, row):
     with pytest.raises((TypeError, ValueError)):
         candidates(selection_api, [row])
+
+
+def test_negative_zero_is_zero(selection_api):
+    """Treat -0.0 time and energy as valid values equal to 0.0."""
+    rows = [(1, -0.0, "T0:L", -0.0), (2, 0.0, "T0:R", 4.0)]
+    (candidate,) = candidates(selection_api, rows)
+    assert candidate.time_us == 0.0
+    # A zero-energy side fails the delayed `> 0` condition.
+    assert candidate.classification == "rejected"
 
 
 @pytest.mark.parametrize("duration_us", [-1.0, math.nan, math.inf])
