@@ -1,6 +1,6 @@
 # ライネス＝コーワン実験の実装・数値実験計画
 
-策定日: 2026-11-29 / 状態: 方針案（実装前）
+策定日: 2026-11-29 / 状態: 継続更新中（進捗は §4 と README を参照）
 
 ## 1. 到達目標とスコープ
 
@@ -97,7 +97,7 @@ Python のイベント生成と Geant4 の出力を、そのまま比較する�
 | M1-03 | P0 | 対になる信号と独立した背景候補に対応する観測ヒットを生成する | M1-02 | `decay_model.py`。非負の遅延・再現性をテスト（[PR #17](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/17)） |
 | M1-04 | P0 | エネルギー・検出器・時間窓による候補選別とペアリングを実装する | M1-02 | `coincidence.py`。正解ラベルを利用しない（[実装記録](m1_04_coincidence.md)、[PR #16](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/16)） |
 | M1-05 | P0 | 選別の単体テストを追加する | M1-03, M1-04 | 窓境界、順序逆転、空入力、重複候補、背景のみ、欠測、複数イベントをカバー（[検証記録](m1_05_selection_tests.md)、[PR #16](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/pull/16)） |
-| M1-06 | P0 | 模式的なパルス波形を描けるようにする | M1-02 | `pulse_shape.py`。波形表示とヒット選別を分離 |
+| M1-06 | P0 | 模式的なパルス波形を描けるようにする | M1-02 | `pulse_shape.py`。波形表示とヒット選別を分離（[設計・検証記録](m1_06_pulse_shape.md)、[Issue #18](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/issues/18)） |
 
 ### M2: Python 数値実験と最初の図
 
@@ -207,7 +207,7 @@ Python のイベント生成と Geant4 の出力を、そのまま比較する�
 | 検出器の詳細化に工数を使いすぎる | 標準版はエネルギー付与と時間応答まで。光学光子の個別追跡は P2 |
 | LT の期限が先に来る | M2 で Python の結果を使う発表案を確保し、M3〜M5 の進捗に合わせて Geant4 の内容を追加する。未実施の結果を発表に混ぜない |
 
-## 8. 次の作業セッション
+## 8. 初期着手時の計画（2026-11-29）
 
 1. M0-01 → M0-02: 物理メモとモデル設計を確定し、原論文の数値と教育モデルの仮定を分ける。
 2. M0-03: Python と Geant4 のデータ契約を作る。
@@ -215,7 +215,9 @@ Python のイベント生成と Geant4 の出力を、そのまま比較する�
 4. M0-05: LT の尺と発表の問いを確認する。
 5. M1-01 から順に実装着手。M2 までの結果を最初のレビュー対象にする。
 
-現時点では `simulation/` と `scripts/` は TODO プレースホルダ、`slides-jp/` は旧題材のテンプレート。mise、uv、Docker CLI 等のコマンドが存在することは確認済みだが、依存関係のインストール・コンテナ実行・テストは未確認。実験コードの実装や環境変更は本計画策定では行っていない。
+以下は策定時の状態の記録。現在の実装状況は §4 の各タスクと [README](../README.md) を参照する。
+
+計画策定時点では `simulation/` と `scripts/` は TODO プレースホルダ、`slides-jp/` は旧題材のテンプレート。mise、uv、Docker CLI 等のコマンドが存在することは確認済みだが、依存関係のインストール・コンテナ実行・テストは未確認。実験コードの実装や環境変更は本計画策定では行っていない。
 
 ## 参考資料
 
