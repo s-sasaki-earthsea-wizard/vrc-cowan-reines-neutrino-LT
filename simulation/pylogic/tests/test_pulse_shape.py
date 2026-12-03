@@ -75,6 +75,19 @@ def test_equal_time_hit_id_order_controls_rounding():
     assert actual[0] == 1e16 + 2
 
 
+def test_time_order_precedes_hit_id_in_rounding():
+    shape = PulseShape(rise_us=1.0, decay_us=1.0)
+    hits = (
+        Hit(1, 0.75, "T0:L", 4e16),
+        Hit(10, 0.0, "T0:L", 1),
+        Hit(11, 0.5, "T0:L", 2),
+    )
+    actual = render_waveform(
+        Observation(1, 2, hits), [1.0], detector_id="T0:L", shape=shape
+    )
+    assert actual[0] == 1e16 + 2
+
+
 @pytest.mark.parametrize(
     "hits",
     [(), (Hit(1, 0, "T0:L", 0),), (Hit(1, 0, "T0:R", 3),)],
@@ -90,6 +103,14 @@ def test_empty_time_axis():
     result = render_waveform(Observation(1, 0), [], detector_id="T0:L")
     assert result.shape == (0,)
     assert result.dtype == np.float64
+
+
+def test_all_samples_strictly_before_hit():
+    observation = Observation(1, 5, (Hit(1, 3, "T0:L", 2),))
+    actual = render_waveform(
+        observation, [0, 1, 2.5], detector_id="T0:L", shape=SHAPE
+    )
+    np.testing.assert_array_equal(actual, [0, 0, 0])
 
 
 def test_defaults_and_setting_immutability():
@@ -133,6 +154,26 @@ def test_invalid_sample_times(times):
 
 @pytest.mark.parametrize("times", [["1"], [True], [1 + 0j], [None]])
 def test_nonreal_sample_times(times):
+    with pytest.raises(TypeError):
+        render_waveform(Observation(1, 2), times, detector_id="T0:L")
+
+
+@pytest.mark.parametrize("dtype", [np.int64, np.uint8, np.float32])
+def test_integer_and_float32_sample_times_are_accepted(dtype):
+    observation = Observation(1, 4, (Hit(1, 1, "T0:L", 2),))
+    times = np.array([0, 1, 2], dtype=dtype)
+    actual = render_waveform(
+        observation, times, detector_id="T0:L", shape=SHAPE
+    )
+    np.testing.assert_allclose(
+        actual, [0, 0, 2 / math.e**2], rtol=1e-14, atol=0
+    )
+    assert actual.dtype == np.float64
+    assert not np.shares_memory(actual, times)
+
+
+def test_timedelta_sample_times_are_rejected():
+    times = np.array([0, 1], dtype="timedelta64[us]")
     with pytest.raises(TypeError):
         render_waveform(Observation(1, 2), times, detector_id="T0:L")
 

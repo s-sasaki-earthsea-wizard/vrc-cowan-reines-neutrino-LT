@@ -26,15 +26,24 @@ def main() -> None:
             Hit(3, 5, "T0:L", 2), Hit(4, 5, "T0:R", 3),
         ),
     )
-    sample_times = np.arange(0, 8, 0.01)
+    sample_times = np.arange(0, observation.duration_us, 0.01)
     candidates = build_candidates(
         observation.hits, duration_us=observation.duration_us, triad_ids=("T0",)
     )
-    pairs_short = pair_candidates(candidates, window_us=2)
-    pairs_long = pair_candidates(candidates, window_us=4)
-    assert len(candidates) == 2
-    assert len(pairs_short) == 0 and len(pairs_long) == 1
-    assert pairs_long[0].delta_t_us == 4
+    windows = (2, 4)
+    results = tuple(
+        pair_candidates(candidates, window_us=window) for window in windows
+    )
+    prompts = tuple(c for c in candidates if c.classification == "prompt")
+    delays = tuple(c for c in candidates if c.classification == "delayed")
+    if (
+        len(candidates) != 2 or len(prompts) != 1 or len(delays) != 1
+        or tuple(map(len, results)) != (0, 1)
+        or results[1][0].delta_t_us != 4
+    ):
+        raise RuntimeError("Unexpected selection in the schematic example")
+    prompt, delayed = prompts[0], delays[0]
+    candidates_by_id = {c.candidate_id: c for c in candidates}
 
     figure = Figure(figsize=(9, 6), layout="constrained")
     FigureCanvasAgg(figure)
@@ -47,19 +56,39 @@ def main() -> None:
         ax.set_ylabel(f"{detector}\na.u.")
         ax.set_ylim(bottom=0)
     timeline = axes[2]
-    for index, window in enumerate((2, 4)):
-        timeline.hlines(index, 1, 1 + window, color="steelblue", linewidth=3)
-    timeline.axvline(1, color="black", linestyle=":", label="Prompt")
-    timeline.axvline(5, color="darkorange", linestyle="--", label="Delayed")
-    timeline.scatter([5], [1], color="darkorange", zorder=3)
-    timeline.set_yticks([0, 1], ["2 us: rejected", "4 us: accepted"])
+    labels = []
+    for index, (window, pairs) in enumerate(zip(windows, results, strict=True)):
+        timeline.hlines(
+            index, prompt.time_us, prompt.time_us + window,
+            color="steelblue", linewidth=3,
+        )
+        labels.append(f"{window} us: {'accepted' if pairs else 'rejected'}")
+    timeline.axvline(
+        prompt.time_us, color="black", linestyle=":", label="Prompt"
+    )
+    timeline.axvline(
+        delayed.time_us, color="darkorange", linestyle="--", label="Delayed"
+    )
+    for index, pairs in enumerate(results):
+        if pairs:
+            timeline.scatter(
+                [candidates_by_id[pair.delayed_candidate_id].time_us
+                 for pair in pairs],
+                [index] * len(pairs), color="darkorange", zorder=3,
+            )
+    timeline.set_yticks(range(len(windows)), labels)
     timeline.set_ylim(-0.6, 1.6)
     timeline.set_xlabel("Observation time (us)")
-    timeline.set_xlim(0, 8)
+    timeline.set_xlim(0, observation.duration_us)
     timeline.legend(loc="upper right")
     figure.suptitle("Schematic pulses (not detector response) and discrete selection")
     figure.savefig(args.output)
-    print(f"Saved {args.output}; 2 candidates, 0 / 1 pairs at 2 / 4 us")
+    pair_counts = " / ".join(str(len(pairs)) for pairs in results)
+    window_labels = " / ".join(str(window) for window in windows)
+    print(
+        f"Saved {args.output}; {len(candidates)} candidates, "
+        f"{pair_counts} pairs at {window_labels} us"
+    )
 
 
 if __name__ == "__main__":
