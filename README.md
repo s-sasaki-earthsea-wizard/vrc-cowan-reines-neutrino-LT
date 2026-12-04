@@ -6,7 +6,7 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 スライド本体は [reveal.js](https://github.com/hakimel/reveal.js) で構成し、
 [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) をベースにしている。
 
-**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。CLI・正式な数値実験・Geant4 の検出器応答は未実装。**
+**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・読み戻しと Geant4 の検出器応答は未実装。**
 
 実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
 
@@ -23,6 +23,8 @@ Python の共通型、設定、入力検証、乱数系列の実装方針は [M1
 表示専用のパルス形状・API と小規模な作図例は [M1-06 の設計・検証記録](docs/m1_06_pulse_shape.md) を参照。波形を選別の入力には使用しない。
 
 真偽評価の API、指標・真値適用外・分布および検証結果は [M2-01 の実装・検証記録](docs/m2_01_evaluation.md) を参照。
+
+正式数値実験・統計判定は [M2-03 の結果](docs/m2_03_formal_experiments.md)、発表図・作図条件は [M2-04 の図の記録](docs/m2_04_presentation_figures.md) を参照。集計の正本は [formal-v1](data/results/formal-v1/aggregate.json)。
 
 ## ドキュメントと Wiki の運用
 
@@ -83,7 +85,14 @@ docker build -t cowan-reines-sim simulation/geant4
 
 ## 使い方
 
-TODO — 実装が進んだら書く。
+正式条件の再実行と作図は以下。既存の実行 ID は上書きしないため、再実行は出力先を変える。
+
+```bash
+.venv/bin/python -u scripts/run_formal_experiments.py --data-dir /tmp/cowan-reproduce
+.venv/bin/python scripts/make_figures.py
+```
+
+図の再生成は保存済みの正式集計を読むだけで、生データは不要。詳細は M2-03 / M2-04 の記録を参照。
 
 ## その他
 
