@@ -1,9 +1,9 @@
-# M2-01: 真偽分類と評価集計（設計ドラフト）
+# M2-01: 真偽分類と評価集計
 
 - 策定日: 2026-12-04（JST）
 - 対応: [Issue #19](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/issues/19)
 - 根拠: [M0-02 §5–6](python_coincidence_model.md#5-評価指標と分母)、[M0-03 §4.2・§7–8](data_format.md)、[M1-04](m1_04_coincidence.md)
-- 状態: 実装前の API・先行テスト案。合意・レビュー後に実装する。
+- 状態: 実装・結合検証済み（PR #21 の実装レビュー対象）。
 
 ## 1. 境界とタスク分担
 
@@ -18,9 +18,9 @@
 
 M2-01 は正式試行を実行しない。実験別の参照・統計判定は実装後にも独立にレビューする。
 
-## 2. API 案
+## 2. API
 
-`cowan_reines.evaluation` に評価専用の不変レコードと関数を追加する。
+`cowan_reines.evaluation` に評価専用の不変レコードと関数を実装した。
 
 | API | 意味 |
 | --- | --- |
@@ -30,7 +30,7 @@ M2-01 は正式試行を実行しない。実験別の参照・統計判定は�
 
 同じ観測・候補を何度でも別の窓の結果と評価できる。区間は位置ではなく observation_id で照合し、空区間の結果も必須とする。truth_only は観測選別の実行対象外なので evaluate_selection では拒否し、生成統計関数のみ利用する。E01 の個別 D の平均・和・CDF は M2-03 が台帳を直接使用する。
 
-### 2.1 戻り値（フィールド名は先行テストに合わせる）
+### 2.1 戻り値
 
 - `SelectionEvaluation.counts`: prompt_candidates, delayed_candidates, rejected_candidates, eligible_pairs, conflicts, accepted_pairs（常に整数）。generated_signal_events, eligible_true_pairs, eligible_false_pairs, true_pairs, false_pairs, missed_signal_events（整数または None）。
 - `counts.false_by_category`: mixed_or_stage_mismatch, background_background, signal_background, different_signal_events（各整数または None）。
@@ -125,11 +125,11 @@ Prompt p1=1 (signal A)、p2=2 (B)、delayed d1=3 (B)、d2=4 (A)。4 適格対、
 - 一信号の一候補に複数段階・複数背景寄与が存在する場合、同一信号でも stage 違いの場合は混在/段階不一致に分類する。
 - W=0、Δt=0、窓上端/隣接外、異 triad、区間順序・入力順序、ビン上端（1,2,4,8,16,32）と 32 を超えた標本を固定する。
 
-## 7. 残る検証
+## 7. 実装前の検証計画と履歴
 
 先行テストでは上記 A/B/C の代表ケースを実装前に固定する。追加ケースとして、混在の各種類・不正候補とペア参照、ビン隣接値・無効な τ の検査を実装前に揃える。実装後に実生成器→選別器→評価器（E01〜E04 小規模、seed 42、6 窓）を接続し、独立全探索と変種による検出力を確認する。正式試行は M2-03。
 
-本ドラフトでは評価実装・結果集計・正式試行を実施していない。
+以下は実装前のドラフト時点の記録である。実装後の結果は §8 に記録する。
 
 ### 先行ドラフトの実測（2026-12-04）
 
@@ -141,3 +141,67 @@ Prompt p1=1 (signal A)、p2=2 (B)、delayed d1=3 (B)、d2=4 (A)。4 適格対、
 ### レビュー対応による実装前の期待値確定（2026-12-04）
 
 PR #21 のレビューの実装前必須4件とテスト補強6件を反映した。換算は M0-03 §2.1 に揃え、評価不能理由・生成遅延分布の適用条件を固定した。先行28件のうち秒換算の3ケースの期待値を契約に合わせて修正し、適用外理由・全真偽項目・極大性のアサートを補強した。27ケースを追加し、実装前に55件を収集した。M1-06 マージ後の main（5170273）を取り込んだ環境で、既存301件合格、先行55件は評価モジュール未実装の import による setup error。skip / xfail は使用していない。
+
+
+## 8. 実装と検証結果（2026-12-04）
+
+実装: `simulation/pylogic/src/cowan_reines/evaluation.py`。観測区間ごとの候補・受理対の参照を先にすべて検証し、次に真値を検証する。構造に反する入力と真偽評価が適用外の入力を区別する。観測のみの結果の集計と真偽の事後分類は分離され、選別器を呼び直さない。候補分類を再計算しない。入力のレコード・配列は変更しない。真値に複数寄与があれば不純として扱い、受理された同一信号が複数なら run 全体の真偽依存項目のみを null にする。
+
+全適格対 X と競合 C は各区間・triad 内で時刻順に走査する。各 prompt から見た delayed の適格範囲を二つの単調ポインタで求め、遅延側の次数を範囲加算と累積和で計数する。両端未使用の適格対は未使用 delayed の累積個数で判定する。候補数を N とすると整列 O(N log N)、以後 O(N) の走査、メモリ O(N)。全適格対は保存しない。
+
+真の適格対と窓非依存の真遅延分布は純粋な同一信号・triad の時刻でグループ化する。遅延候補一つなら記録値の差を直接比較し、複数なら記録値の減算を比較キーとする二分探索で適格範囲／ビン別件数を得る。O(N log N)（ビン数固定）、個々の適格対を列挙しない。棄却候補は適格対に含めない。全計数と指標の分子・分母を個別に保持する。生成遅延は選別に依存しない関数で集計する。
+
+### 使用例
+
+```python
+from cowan_reines.coincidence import build_candidates, pair_candidates
+from cowan_reines.config import GenerationConfig
+from cowan_reines.decay_model import generate_independent
+from cowan_reines.evaluation import (
+    IntervalSelection, evaluate_selection, generated_delay_histogram,
+)
+
+observed, truth = generate_independent(
+    GenerationConfig(), signal_count=16, duration_us=64,
+    seed=42, experiment_id=3,
+)
+selections = []
+for observation in observed.observations:
+    candidates = build_candidates(
+        observation.hits, duration_us=observation.duration_us,
+        triad_ids=observed.triad_ids,
+    )
+    selections.append(IntervalSelection(
+        observation.observation_id, candidates,
+        pair_candidates(candidates, window_us=4),
+    ))
+result = evaluate_selection(
+    observed, selections, window_us=4, tau_us=4, truth=truth,
+)
+generated = generated_delay_histogram(observed, truth, tau_us=4)
+```
+
+### 検証
+
+- 先行期待値55件をコミット `526aeb7` で実装前に固定し、実装後に変更せず全件合格した。共通データ契約の秒換算に合わせた修正は実装前のレビュー対応で行った。
+- スクラッチの独立全探索参照実装でも55件合格。共通型と公開結果型を再利用するが、参照検証・全候補対の列挙・真値分類・ビン集計を独立に記述した。
+- スクラッチの本実装に24変種を個別に注入して検証した。旧28件（契約準拠の秒換算へ修正済み）は4変種（右閉ビン、observable_true_delay の窓打ち切り、rejected 混入、秒換算の乗算）を検出し、20変種がすり抜けた。更新55件は24変種の全てを検出。未変更版はそれぞれ28/55件合格した。
+- 24変種の内訳: 上記4、理由常時None、生成遅延の incomplete 無視・欠損Dスキップ・calibration受理、極大性を X>K に置換、不完全真値の参照検証省略、delayed不純無視、信号背景の片方向判定、候補ヒット再利用・左右・triad・時刻・右エネルギーの検証省略、ペア分類・triadの検証省略、片側候補共有の許容、窓幅検証省略、2区間目以降の省略、不適用時の真偽適格対漏洩、複数適格対だけで不適用。スクラッチはコミットしない。
+- 結合テスト6件（`test_evaluation_integration.py`）: seed 42 の小規模 E01/E02/E03/E04、E02〜E04 は0と6窓（1,2,4,8,16,32 µs）で観測・真値を固定。独立全探索で X/C・真偽適格対・極大性・真偽分類・全指標・分布を照合。観測のみの計数と真値ありの観測計数の一致、入力順不変も確認した。合計20組の複数パルス・複数 triad・独立区間の手製乱数観測で5窓を適用し、実受理・空受理の200評価を全探索と比較した。2,000×2,000 の密な適格グラフで X=4,000,000、C=2×2,000×C(2,000,2) を確認（全対を保存しない）。
+- 標準 `make test`: **362件合格**（既存301＋先行55＋結合6、0.65 s）。Python 3.12.16 / NumPy 2.5.5 / Matplotlib 3.11.2 / pytest 9.2.0。依存・ロック・選別器・共通スキーマ・既存のテストは変更なし。
+
+### 計画規模のスモーク（正式試行ではない）
+
+```bash
+.venv/bin/python -u scripts/smoke_evaluation.py
+```
+
+初期計画と同じ E02〜E04 の生成規模、seed 42、W=4 µs の1窓のみ。観測の生成・選別から評価・生成遅延分布へ接続し、観測極大性と件数保存則、M1-05 の受理数との一致を確認した。生データや正式な集計結果は保存しない。下記はスモーク計数と実行時間（参考値）であり、統計判定ではない。
+
+| 実験相当 | 区間 | 候補 | X | C | K | 生成＋選別 (s) | 評価 (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| E02 | 1 | 400,336 | 164 | 1 | 163 | 4.780 | 1.285 |
+| E03 | 100,000 | 200,000 | 63,048 | 0 | 63,048 | 2.012 | 0.447 |
+| E04 | 1 | 420,454 | 8,189 | 119 | 8,072 | 4.740 | 1.314 |
+
+M2-02 の CLI / CSV・JSON 永続化、M2-03 の正式3シード・全窓・統計判定、M2-04 の図、Geant4 は未実施。E01 の平均・和・CDF の判定、E02 の解析式、不確かさ・3シード集計も M2-03 の範囲。
