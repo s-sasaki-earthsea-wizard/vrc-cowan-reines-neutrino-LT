@@ -368,17 +368,24 @@ def test_background_only_has_defined_zero_purity(evaluation):
     _assert_metric(result.metrics.purity, 0, 1, 0, "1")
 
 
-@pytest.mark.parametrize("prompt_sources", ["wrong_stage", "multiple_stages"])
+@pytest.mark.parametrize(
+    "prompt_sources",
+    ["wrong_stage", "multiple_stages", "multiple_stages_other_first"],
+)
 def test_same_event_with_impure_stage_is_not_true(evaluation, prompt_sources):
     obs, candidates = _observation(
         6, 8, [(1, "prompt", "T0"), (2, "delayed", "T0")]
     )
     if prompt_sources == "wrong_stage":
         rows = _source_rows(candidates[0], 1, "delayed")
-    else:
+    elif prompt_sources == "multiple_stages":
         rows = _source_rows(candidates[0], 1, "prompt") + (
             HitTruth(candidates[0].candidate_id[0], 1, "other"),
         )
+    else:
+        rows = (
+            HitTruth(candidates[0].candidate_id[0], 1, "other"),
+        ) + _source_rows(candidates[0], 1, "prompt")
     truth = TruthDataset(
         (EventTruth(1, 6, "signal", 1, generated_delay_us=1),),
         rows + _source_rows(candidates[1], 1, "delayed"),

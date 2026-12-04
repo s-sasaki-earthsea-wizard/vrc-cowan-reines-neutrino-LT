@@ -14,6 +14,12 @@ WINDOW_US = 4
 EXPECTED_ACCEPTED = {2: 163, 3: 63_048, 4: 8_072}
 
 
+def _require(condition: bool, message: str) -> None:
+    """Fail a smoke check even when Python assertions are disabled."""
+    if not condition:
+        raise RuntimeError(message)
+
+
 def _smoke(experiment: int) -> None:
     """Check count conservation and scalable aggregation without saving data."""
     start = perf_counter()
@@ -52,25 +58,58 @@ def _smoke(experiment: int) -> None:
     evaluation_s = perf_counter() - start
     generated = generated_delay_histogram(observed, truth, tau_us=4)
     c = result.counts
-    assert result.truth_evaluation_status == "complete"
-    assert not result.has_unused_eligible_pair
+    _require(result.truth_evaluation_status == "complete", "Incomplete truth")
+    _require(not result.has_unused_eligible_pair, "Non-maximal selection")
     # Accepted counts were recorded by the earlier M1 selection smoke.
-    assert c.accepted_pairs == EXPECTED_ACCEPTED[experiment]
-    assert max(0, c.eligible_pairs - c.conflicts) <= c.accepted_pairs
-    assert c.accepted_pairs <= c.eligible_pairs
-    assert c.eligible_pairs == c.eligible_true_pairs + c.eligible_false_pairs
-    assert c.accepted_pairs == c.true_pairs + c.false_pairs
-    assert c.generated_signal_events == c.true_pairs + c.missed_signal_events
-    assert c.true_pairs <= c.eligible_true_pairs
-    assert c.false_pairs <= c.eligible_false_pairs
-    assert generated.total_count == c.generated_signal_events
-    assert result.histograms.accepted_all.total_count == c.accepted_pairs
-    assert result.histograms.accepted_true.total_count == c.true_pairs
-    assert result.histograms.accepted_false.total_count == c.false_pairs
+    _require(
+        c.accepted_pairs == EXPECTED_ACCEPTED[experiment],
+        "Accepted count differs from the M1 smoke",
+    )
+    _require(
+        max(0, c.eligible_pairs - c.conflicts) <= c.accepted_pairs
+        <= c.eligible_pairs,
+        "Accepted count outside eligibility bounds",
+    )
+    _require(
+        c.eligible_pairs == c.eligible_true_pairs + c.eligible_false_pairs,
+        "Eligible-pair counts do not balance",
+    )
+    _require(
+        c.accepted_pairs == c.true_pairs + c.false_pairs,
+        "Accepted-pair counts do not balance",
+    )
+    _require(
+        c.generated_signal_events == c.true_pairs + c.missed_signal_events,
+        "Signal counts do not balance",
+    )
+    _require(
+        c.true_pairs <= c.eligible_true_pairs
+        and c.false_pairs <= c.eligible_false_pairs,
+        "Truth-dependent accepted counts exceed eligible counts",
+    )
+    _require(
+        generated is not None
+        and generated.total_count == c.generated_signal_events,
+        "Generated delay histogram count mismatch",
+    )
+    _require(
+        result.histograms.accepted_all.total_count == c.accepted_pairs,
+        "Accepted histogram count mismatch",
+    )
+    _require(
+        result.histograms.accepted_true is not None
+        and result.histograms.accepted_true.total_count == c.true_pairs,
+        "True accepted histogram count mismatch",
+    )
+    _require(
+        result.histograms.accepted_false is not None
+        and result.histograms.accepted_false.total_count == c.false_pairs,
+        "False accepted histogram count mismatch",
+    )
     if experiment == 2:
-        assert c.true_pairs == 0
+        _require(c.true_pairs == 0, "E02 must have no true accepted pairs")
     if experiment == 3:
-        assert c.false_pairs == 0
+        _require(c.false_pairs == 0, "E03 must have no false accepted pairs")
     print(
         f"E{experiment:02d} smoke: intervals={len(selections):,} "
         f"candidates={sum(len(s.candidates) for s in selections):,} "
