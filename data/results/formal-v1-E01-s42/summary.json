@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "formal-v1-E01-s42",
+  "generation_statistics": {
+    "sample_count": 100000,
+    "sum_us": 400880.5765466343,
+    "mean_us": 4.008805765466343,
+    "mean_standard_error_us": 0.012649110640673516,
+    "cdf_max_absolute_difference": 0.0030073135380306315
+  },
+  "selections": []
+}

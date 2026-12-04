@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "formal-v1-E03-s43",
+  "experiment_id": "E03",
+  "run_kind": "simulation",
+  "model": {
+    "kind": "python_ideal",
+    "version": "m0-02-v1",
+    "energy_definition": "synthetic_observed"
+  },
+  "observation_mode": "independent",
+  "total_observation_time_s": 6.4,
+  "triad_ids": [
+    "T0"
+  ],
+  "counts": {
+    "observation_count": 100000,
+    "observed_hits": 400000,
+    "generated_signal_events": 100000,
+    "generated_background_prompt_candidates": 0,
+    "generated_background_delayed_candidates": 0,
+    "generated_calibration_events": 0
+  },
+  "parameters": {
+    "generation": {
+      "tau_us": 4.0,
+      "signal_rate_hz": 0.0,
+      "prompt_rate_hz": 0.0,
+      "delayed_rate_hz": 0.0,
+      "prompt_energy_min_mev": 0.2,
+      "prompt_energy_max_mev": 0.4,
+      "delayed_energy_min_mev": 4.0,
+      "delayed_energy_max_mev": 6.0,
+      "event_count_method": "fixed",
+      "fixed_signal_count": 100000,
+      "event_placement": "independent_at_zero",
+      "delay_distribution": "exponential_strictly_positive",
+      "prompt_energy_distribution": "independent_uniform_per_tank",
+      "delayed_energy_distribution": "uniform_total_split_equally",
+      "interval_end": "exclusive"
+    },
+    "response": {
+      "aggregation": "none",
+      "bin_width_us": null,
+      "time_origin": "observation_start",
+      "extra_response": "none",
+      "in_interval_detection_efficiency": 1,
+      "time_resolution": "exact_recorded_binary64"
+    },
+    "background": {
+      "method": "independent_poisson_effective_candidates",
+      "prompt_rate_hz": 0.0,
+      "delayed_rate_hz": 0.0,
+      "energy_distribution": "same_as_corresponding_signal_stage",
+      "placement": "uniform_conditional_on_count",
+      "overlay_level": "observed_hits"
+    },
+    "hit_id_assignment": {
+      "method": "run_wide_random_permutation",
+      "stream": "HIT_ID_ASSIGNMENT"
+    }
+  },
+  "random": {
+    "seed": 43,
+    "streams": [
+      {
+        "name": "SIGNAL_DELAY",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "SIGNAL_PROMPT_ENERGY",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          3,
+          4
+        ]
+      },
+      {
+        "name": "SIGNAL_DELAYED_ENERGY",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          3,
+          5
+        ]
+      },
+      {
+        "name": "HIT_ID_ASSIGNMENT",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          3,
+          12
+        ]
+      }
+    ],
+    "draw_order_specification": "docs/m1_03_generation.md"
+  },
+  "provenance": {
+    "command": [
+      ".venv/bin/python -u scripts/run_formal_experiments.py"
+    ],
+    "git_commit": "8c139134ee6a9f28645152e2f83ac83f49f330dc",
+    "git_dirty": true,
+    "software": {
+      "python": "3.12.16",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "platform": "macOS-27.2.1-arm64-arm-64bit"
+    },
+    "input_artifacts": [],
+    "source_sha256": {
+      "simulation/pylogic/src/cowan_reines/__init__.py": "f0c57437ba25541309c33f78796e1f1fd34df19e9939bd6b6f841ac0d99fbabe",
+      "simulation/pylogic/src/cowan_reines/adapters.py": "95ae5cbe3e31383b6af731f847e5900899f152fb50f49b866a81377e9358b50d",
+      "simulation/pylogic/src/cowan_reines/coincidence.py": "3c7625a7c6830cc65279c0020734126460f01bc5bc6dc7bf20654e5920dff91a",
+      "simulation/pylogic/src/cowan_reines/config.py": "b557534be5c2178047f84f48b1bc85ee8a6eccc7cb8a8e750c7b3fda8f954ffb",
+      "simulation/pylogic/src/cowan_reines/decay_model.py": "8161f9d53717bcb86e673378209176ea086a56be458e413c85263bebfea49fdd",
+      "simulation/pylogic/src/cowan_reines/evaluation.py": "5eb5663b731dcc0d68331ece42cc6a428cfe26882e3963a47a0cf56049920b56",
+      "simulation/pylogic/src/cowan_reines/models.py": "e54a5bba61a2acb1cbfeb9da982d4dcff5d51bd47d3d479e63f6711e35979019",
+      "simulation/pylogic/src/cowan_reines/pulse_shape.py": "8ed415c27f216c049bdb9faa71d6d74c4686d3a33d065964ff459a2afa5ba999",
+      "simulation/pylogic/src/cowan_reines/rng.py": "783f65e0e236bd3c38a3c10a9965cf628f92dcd9ac328786af33f50bb514db5d",
+      "scripts/run_formal_experiments.py": "a90a8c84cdc04cc173badb958b8d2a10f0ddd8004b0f62c1e708264ae198b73a",
+      "scripts/formal_statistics.py": "c40b56b21f28cc6ec57db85a667491ec1b5682f19b1edece29a7721c61470ed0",
+      "pyproject.toml": "24e28022d1a67044948082cbc68c6be0ded4cfed2c92d68517fddd5416ea173b",
+      "uv.lock": "d124d2236093c64b9168ad9b83cca41c1db3bba15fcef78928fc3fa5ee1bbc06",
+      "docs/python_coincidence_model.md": "7a19a19fb7345b5c656dbe3451d8a8cec7696ee03bf27c3867830c6edd600109",
+      "docs/data_format.md": "69010b811905b5da55ecf4dd44ab3ed6b0a151711b37691efb801ac53a16d5c8"
+    }
+  },
+  "truth_status": "complete",
+  "selection_settings": [
+    {
+      "selection_id": "w1",
+      "window_us": 1,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w2",
+      "window_us": 2,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w4",
+      "window_us": 4,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w8",
+      "window_us": 8,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w16",
+      "window_us": 16,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w32",
+      "window_us": 32,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    }
+  ],
+  "raw_artifacts_sha256": {
+    "candidates.csv": "d9f0bc6066e57af51fd69d9d66fe954be3f4db82e3e6aacaedd4b6fde886e2b5",
+    "events.csv": "9345524ec042551ffa484fb7f39bf5d88da31ed78101a86f42072379c1fea386",
+    "hit_truth.csv": "cfe5a6d0d811573007b47abb7c9a394a020a1a7d8c3cc0bd6aeac062f9552e72",
+    "hits.csv": "a00afe75ed2de4b53d194a4b3f58c9f18457143862e499c450023923b3f4e211",
+    "observations.csv": "ee3b29581c7e2c19d965f444dba7f11db772d0508cade1bb376153e630b19154",
+    "selections/w1/pairs.csv": "55edbe5e540233d7be718663fb87512959a3c01c4de781c735aa437b6a61f65e",
+    "selections/w16/pairs.csv": "8841a230d241c86d240eca17a34c426325ab031d9eaf9d27dd173de7f2717ff4",
+    "selections/w2/pairs.csv": "56866d46932e1bcd2138475cd714fac147f0819256ebc2ae0a5d42dbac08d31e",
+    "selections/w32/pairs.csv": "2021c838391fe85a109489f28f628cd4c9268585d319849c73140d55de59a95a",
+    "selections/w4/pairs.csv": "0c175874f9e5f2309b6e02d48377738e4a288043b0fd56c8c1ea84f0912251c0",
+    "selections/w8/pairs.csv": "bd585586b161f9cce7e635d9cc9cab15e75d14b310e23c67583d831510d64a5d"
+  }
+}

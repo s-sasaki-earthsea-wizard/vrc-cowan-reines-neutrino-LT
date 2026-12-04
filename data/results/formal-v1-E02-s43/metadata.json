@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "formal-v1-E02-s43",
+  "experiment_id": "E02",
+  "run_kind": "simulation",
+  "model": {
+    "kind": "python_ideal",
+    "version": "m0-02-v1",
+    "energy_definition": "synthetic_observed"
+  },
+  "observation_mode": "continuous",
+  "total_observation_time_s": 1000.0,
+  "triad_ids": [
+    "T0"
+  ],
+  "counts": {
+    "observation_count": 1,
+    "observed_hits": 800030,
+    "generated_signal_events": 0,
+    "generated_background_prompt_candidates": 200206,
+    "generated_background_delayed_candidates": 199809,
+    "generated_calibration_events": 0
+  },
+  "parameters": {
+    "generation": {
+      "tau_us": 4.0,
+      "signal_rate_hz": 0.0,
+      "prompt_rate_hz": 200.0,
+      "delayed_rate_hz": 200.0,
+      "prompt_energy_min_mev": 0.2,
+      "prompt_energy_max_mev": 0.4,
+      "delayed_energy_min_mev": 4.0,
+      "delayed_energy_max_mev": 6.0,
+      "event_count_method": "poisson",
+      "fixed_signal_count": null,
+      "event_placement": "uniform_conditional_on_count",
+      "delay_distribution": "exponential_strictly_positive",
+      "prompt_energy_distribution": "independent_uniform_per_tank",
+      "delayed_energy_distribution": "uniform_total_split_equally",
+      "interval_end": "exclusive"
+    },
+    "response": {
+      "aggregation": "none",
+      "bin_width_us": null,
+      "time_origin": "observation_start",
+      "extra_response": "none",
+      "in_interval_detection_efficiency": 1,
+      "time_resolution": "exact_recorded_binary64"
+    },
+    "background": {
+      "method": "independent_poisson_effective_candidates",
+      "prompt_rate_hz": 200.0,
+      "delayed_rate_hz": 200.0,
+      "energy_distribution": "same_as_corresponding_signal_stage",
+      "placement": "uniform_conditional_on_count",
+      "overlay_level": "observed_hits"
+    },
+    "hit_id_assignment": {
+      "method": "run_wide_random_permutation",
+      "stream": "HIT_ID_ASSIGNMENT"
+    }
+  },
+  "random": {
+    "seed": 43,
+    "streams": [
+      {
+        "name": "SIGNAL_COUNT",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "SIGNAL_TIME",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          2
+        ]
+      },
+      {
+        "name": "SIGNAL_DELAY",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          3
+        ]
+      },
+      {
+        "name": "SIGNAL_PROMPT_ENERGY",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          4
+        ]
+      },
+      {
+        "name": "SIGNAL_DELAYED_ENERGY",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          5
+        ]
+      },
+      {
+        "name": "BACKGROUND_PROMPT_COUNT",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          6
+        ]
+      },
+      {
+        "name": "BACKGROUND_PROMPT_TIME",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          7
+        ]
+      },
+      {
+        "name": "BACKGROUND_PROMPT_ENERGY",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          8
+        ]
+      },
+      {
+        "name": "BACKGROUND_DELAYED_COUNT",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          9
+        ]
+      },
+      {
+        "name": "BACKGROUND_DELAYED_TIME",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          10
+        ]
+      },
+      {
+        "name": "BACKGROUND_DELAYED_ENERGY",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          11
+        ]
+      },
+      {
+        "name": "HIT_ID_ASSIGNMENT",
+        "algorithm": "PCG64/SeedSequence",
+        "seed_material": [
+          43,
+          2,
+          12
+        ]
+      }
+    ],
+    "draw_order_specification": "docs/m1_03_generation.md"
+  },
+  "provenance": {
+    "command": [
+      ".venv/bin/python -u scripts/run_formal_experiments.py"
+    ],
+    "git_commit": "8c139134ee6a9f28645152e2f83ac83f49f330dc",
+    "git_dirty": true,
+    "software": {
+      "python": "3.12.16",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "platform": "macOS-27.2.1-arm64-arm-64bit"
+    },
+    "input_artifacts": [],
+    "source_sha256": {
+      "simulation/pylogic/src/cowan_reines/__init__.py": "f0c57437ba25541309c33f78796e1f1fd34df19e9939bd6b6f841ac0d99fbabe",
+      "simulation/pylogic/src/cowan_reines/adapters.py": "95ae5cbe3e31383b6af731f847e5900899f152fb50f49b866a81377e9358b50d",
+      "simulation/pylogic/src/cowan_reines/coincidence.py": "3c7625a7c6830cc65279c0020734126460f01bc5bc6dc7bf20654e5920dff91a",
+      "simulation/pylogic/src/cowan_reines/config.py": "b557534be5c2178047f84f48b1bc85ee8a6eccc7cb8a8e750c7b3fda8f954ffb",
+      "simulation/pylogic/src/cowan_reines/decay_model.py": "8161f9d53717bcb86e673378209176ea086a56be458e413c85263bebfea49fdd",
+      "simulation/pylogic/src/cowan_reines/evaluation.py": "5eb5663b731dcc0d68331ece42cc6a428cfe26882e3963a47a0cf56049920b56",
+      "simulation/pylogic/src/cowan_reines/models.py": "e54a5bba61a2acb1cbfeb9da982d4dcff5d51bd47d3d479e63f6711e35979019",
+      "simulation/pylogic/src/cowan_reines/pulse_shape.py": "8ed415c27f216c049bdb9faa71d6d74c4686d3a33d065964ff459a2afa5ba999",
+      "simulation/pylogic/src/cowan_reines/rng.py": "783f65e0e236bd3c38a3c10a9965cf628f92dcd9ac328786af33f50bb514db5d",
+      "scripts/run_formal_experiments.py": "a90a8c84cdc04cc173badb958b8d2a10f0ddd8004b0f62c1e708264ae198b73a",
+      "scripts/formal_statistics.py": "c40b56b21f28cc6ec57db85a667491ec1b5682f19b1edece29a7721c61470ed0",
+      "pyproject.toml": "24e28022d1a67044948082cbc68c6be0ded4cfed2c92d68517fddd5416ea173b",
+      "uv.lock": "d124d2236093c64b9168ad9b83cca41c1db3bba15fcef78928fc3fa5ee1bbc06",
+      "docs/python_coincidence_model.md": "7a19a19fb7345b5c656dbe3451d8a8cec7696ee03bf27c3867830c6edd600109",
+      "docs/data_format.md": "69010b811905b5da55ecf4dd44ab3ed6b0a151711b37691efb801ac53a16d5c8"
+    }
+  },
+  "truth_status": "complete",
+  "selection_settings": [
+    {
+      "selection_id": "w1",
+      "window_us": 1,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w2",
+      "window_us": 2,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w4",
+      "window_us": 4,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w8",
+      "window_us": 8,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w16",
+      "window_us": 16,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    },
+    {
+      "selection_id": "w32",
+      "window_us": 32,
+      "rule_version": "m0-02-v1",
+      "energy_cuts": {
+        "prompt_min_mev": 0.15,
+        "prompt_max_mev": 0.5,
+        "delayed_sum_min_mev": 3.0,
+        "delayed_sum_max_mev": 11.0,
+        "delayed_each_positive": true
+      }
+    }
+  ],
+  "raw_artifacts_sha256": {
+    "candidates.csv": "907434ccefc5aae9dfbdffd0ec62f7e2c9bee17f6cf21e910aaf4b6657b0dfa1",
+    "events.csv": "324c378054386893ff5270b31454b23f786ea4ff293cf622439fc0993d6a3dcd",
+    "hit_truth.csv": "370c0898c38f1142aefd3add2c912755ce6fe7cec6025c192eb1f3e2b1d6d677",
+    "hits.csv": "0115617431d215b68ee3b50fd35ab07b91e91ebefd48e3ab16928250f568ed28",
+    "observations.csv": "67c41c100ec9c7851141546a6ae5779a63d70d6c1d2edb131e3a051099d020c8",
+    "selections/w1/pairs.csv": "9b17c34c007f26fa313f75840573fb1cbad1a21d40b4e448f7c8507dc745da83",
+    "selections/w16/pairs.csv": "950f8c249340807da1e4f1aeb9895571b9bf9d46f66790eedf841410fa2562dd",
+    "selections/w2/pairs.csv": "f8fb385a76993ac226454933b103f1afbe5ed046e0f54d84634f908773b3b6df",
+    "selections/w32/pairs.csv": "822d490d94a7d48442c2a332d70512a0e494bd3b120d9140541faae5f6663bcc",
+    "selections/w4/pairs.csv": "5af569dc4db52ff81513d9a2653e9b43905aed89ddc482572926c3869d4a8738",
+    "selections/w8/pairs.csv": "12c2e9e40ea399f686de3cd634f9ead8ae0299babf7bbcd8753f3fa7f5f99f05"
+  }
+}

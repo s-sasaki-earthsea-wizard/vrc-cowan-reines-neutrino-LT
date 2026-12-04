@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "formal-v1-E04-s44",
+  "generation_statistics": {
+    "sample_count": 9981,
+    "sum_us": 39878.371575567384,
+    "mean_us": 3.995428471652879,
+    "mean_standard_error_us": 0.040038054235880284,
+    "cdf_max_absolute_difference": 0.008006435586117869
+  },
+  "selections": [
+    {
+      "selection_id": "w1",
+      "counts": {
+        "prompt_candidates": 209919,
+        "delayed_candidates": 209650,
+        "rejected_candidates": 0,
+        "eligible_pairs": 2662,
+        "conflicts": 11,
+        "accepted_pairs": 2651,
+        "generated_signal_events": 9981,
+        "eligible_true_pairs": 2238,
+        "eligible_false_pairs": 424,
+        "true_pairs": 2229,
+        "false_pairs": 422,
+        "missed_signal_events": 7752,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 382,
+          "signal_background": 39,
+          "different_signal_events": 1
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 2229,
+          "denominator": 9981,
+          "value": 0.2233243162007815,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 2229,
+          "denominator": 2651,
+          "value": 0.8408147868728781,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 422,
+          "denominator": 100.0,
+          "value": 4.22,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "ideal_probability": 0.22119921692859512,
+          "edge_corrected_eligible_probability": 0.22119921586863428,
+          "expected_eligible_true_pairs": 2211.992158686343,
+          "expected_eligible_false_pairs": 440.9999970517706,
+          "expected_generated_signal_events": 10000
+        },
+        "statistical_judgment": "descriptive_only"
+      }
+    },
+    {
+      "selection_id": "w2",
+      "counts": {
+        "prompt_candidates": 209919,
+        "delayed_candidates": 209650,
+        "rejected_candidates": 0,
+        "eligible_pairs": 4757,
+        "conflicts": 37,
+        "accepted_pairs": 4720,
+        "generated_signal_events": 9981,
+        "eligible_true_pairs": 3891,
+        "eligible_false_pairs": 866,
+        "true_pairs": 3869,
+        "false_pairs": 851,
+        "missed_signal_events": 6112,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 786,
+          "signal_background": 64,
+          "different_signal_events": 1
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 3869,
+          "denominator": 9981,
+          "value": 0.3876365093677988,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 3869,
+          "denominator": 4720,
+          "value": 0.8197033898305085,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 851,
+          "denominator": 100.0,
+          "value": 8.51,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "ideal_probability": 0.3934693402873666,
+          "edge_corrected_eligible_probability": 0.39346933667920614,
+          "expected_eligible_true_pairs": 3934.6933667920616,
+          "expected_eligible_false_pairs": 881.9999898579429,
+          "expected_generated_signal_events": 10000
+        },
+        "statistical_judgment": "descriptive_only"
+      }
+    },
+    {
+      "selection_id": "w4",
+      "counts": {
+        "prompt_candidates": 209919,
+        "delayed_candidates": 209650,
+        "rejected_candidates": 0,
+        "eligible_pairs": 8015,
+        "conflicts": 110,
+        "accepted_pairs": 7905,
+        "generated_signal_events": 9981,
+        "eligible_true_pairs": 6313,
+        "eligible_false_pairs": 1702,
+        "true_pairs": 6259,
+        "false_pairs": 1646,
+        "missed_signal_events": 3722,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 1527,
+          "signal_background": 118,
+          "different_signal_events": 1
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 6259,
+          "denominator": 9981,
+          "value": 0.6270914738002205,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 6259,
+          "denominator": 7905,
+          "value": 0.7917773561037318,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 1646,
+          "denominator": 100.0,
+          "value": 16.46,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "ideal_probability": 0.6321205588285577,
+          "edge_corrected_eligible_probability": 0.632120548258913,
+          "expected_eligible_true_pairs": 6321.205482589129,
+          "expected_eligible_false_pairs": 1763.9999625960747,
+          "expected_generated_signal_events": 10000
+        },
+        "statistical_judgment": "descriptive_only"
+      }
+    },
+    {
+      "selection_id": "w8",
+      "counts": {
+        "prompt_candidates": 209919,
+        "delayed_candidates": 209650,
+        "rejected_candidates": 0,
+        "eligible_pairs": 12137,
+        "conflicts": 363,
+        "accepted_pairs": 11792,
+        "generated_signal_events": 9981,
+        "eligible_true_pairs": 8637,
+        "eligible_false_pairs": 3500,
+        "true_pairs": 8498,
+        "false_pairs": 3294,
+        "missed_signal_events": 1483,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 3112,
+          "signal_background": 182,
+          "different_signal_events": 0
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 8498,
+          "denominator": 9981,
+          "value": 0.851417693617874,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 8498,
+          "denominator": 11792,
+          "value": 0.7206580732700135,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 3294,
+          "denominator": 100.0,
+          "value": 32.94,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "ideal_probability": 0.8646647167633873,
+          "edge_corrected_eligible_probability": 0.8646646930036211,
+          "expected_eligible_true_pairs": 8646.646930036211,
+          "expected_eligible_false_pairs": 3527.9998559747264,
+          "expected_generated_signal_events": 10000
+        },
+        "statistical_judgment": "descriptive_only"
+      }
+    },
+    {
+      "selection_id": "w16",
+      "counts": {
+        "prompt_candidates": 209919,
+        "delayed_candidates": 209650,
+        "rejected_candidates": 0,
+        "eligible_pairs": 16761,
+        "conflicts": 888,
+        "accepted_pairs": 15932,
+        "generated_signal_events": 9981,
+        "eligible_true_pairs": 9797,
+        "eligible_false_pairs": 6964,
+        "true_pairs": 9488,
+        "false_pairs": 6444,
+        "missed_signal_events": 493,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 6118,
+          "signal_background": 324,
+          "different_signal_events": 2
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 9488,
+          "denominator": 9981,
+          "value": 0.9506061516882076,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 9488,
+          "denominator": 15932,
+          "value": 0.59553100677881,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 6444,
+          "denominator": 100.0,
+          "value": 64.44,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "ideal_probability": 0.9816843611112658,
+          "edge_corrected_eligible_probability": 0.9816843247743935,
+          "expected_eligible_true_pairs": 9816.843247743935,
+          "expected_eligible_false_pairs": 7055.99943222154,
+          "expected_generated_signal_events": 10000
+        },
+        "statistical_judgment": "descriptive_only"
+      }
+    },
+    {
+      "selection_id": "w32",
+      "counts": {
+        "prompt_candidates": 209919,
+        "delayed_candidates": 209650,
+        "rejected_candidates": 0,
+        "eligible_pairs": 24073,
+        "conflicts": 2293,
+        "accepted_pairs": 21990,
+        "generated_signal_events": 9981,
+        "eligible_true_pairs": 9980,
+        "eligible_false_pairs": 14093,
+        "true_pairs": 9376,
+        "false_pairs": 12614,
+        "missed_signal_events": 605,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 11983,
+          "signal_background": 628,
+          "different_signal_events": 3
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 9376,
+          "denominator": 9981,
+          "value": 0.9393848311792405,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 9376,
+          "denominator": 21990,
+          "value": 0.4263756252842201,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 12614,
+          "denominator": 100.0,
+          "value": 126.14,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "ideal_probability": 0.9996645373720975,
+          "edge_corrected_eligible_probability": 0.999664497492864,
+          "expected_eligible_true_pairs": 9996.64497492864,
+          "expected_eligible_false_pairs": 14111.997738721124,
+          "expected_generated_signal_events": 10000
+        },
+        "statistical_judgment": "descriptive_only"
+      }
+    }
+  ]
+}

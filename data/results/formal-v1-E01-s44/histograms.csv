@@ -1,0 +1,8 @@
+selection_id,distribution,bin_left_us,bin_right_us,count,total_count
+,generated_delay,0.0,1.0,21966,100000
+,generated_delay,1.0,2.0,17392,100000
+,generated_delay,2.0,4.0,23848,100000
+,generated_delay,4.0,8.0,23289,100000
+,generated_delay,8.0,16.0,11660,100000
+,generated_delay,16.0,32.0,1813,100000
+,generated_delay,32.0,,32,100000
