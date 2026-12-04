@@ -36,10 +36,17 @@ M2-01 は正式試行を実行しない。実験別の参照・統計判定は�
 - `counts.false_by_category`: mixed_or_stage_mismatch, background_background, signal_background, different_signal_events（各整数または None）。
 - `SelectionEvaluation.metrics`: true_acceptance, purity, false_pair_rate_hz。各 Metric は numerator, denominator, value, unit を持つ。
 - `SelectionEvaluation.histograms`: observable_true_delay, accepted_all, accepted_true, accepted_false（各 DelayHistogram または None）。生成遅延は別関数。DelayHistogram は bin_edges_us, counts（タプル）, total_count を持つ。
-- `SelectionEvaluation.truth_evaluation_status`: complete / unavailable / incomplete / not_applicable。適用外の理由を別フィールド（truth_unavailable_reason）で報告する。
+- `SelectionEvaluation.truth_evaluation_status`: complete / unavailable / incomplete / not_applicable。適用外の理由を別フィールド（truth_unavailable_reason）で報告する。固定の値は次表に従う（complete の場合は None）。
 - `SelectionEvaluation.has_unused_eligible_pair`: 全適格対のうち両端が未使用のものが存在するか。M2-03 の極大マッチング検証で利用。観測のみから計算する。
 
-出力データの集計フィールドは M0-03 の必須項目に対応する。実験別の追加計数・極大性は M2-02/03 で v1 の validation 等への格納方法を確定する。集計には Python int、binary64、None を使用し、JSON への変換は M2-02 で行う。
+出力データの集計フィールドは M0-03 の必須項目に対応する。実験別の追加計数・極大性は M2-02/03 で v1 の validation 等への格納方法を確定する。集計には Python int、binary64、None を使用し、v1 の計数上限（2⁵³−1）を超える計数や非有限の指標は拒否する。JSON への変換は M2-02 で行う。
+
+| truth_evaluation_status | truth_unavailable_reason |
+| --- | --- |
+| complete | None |
+| unavailable | truth_not_provided |
+| incomplete | incomplete_truth |
+| not_applicable | calibration_run または duplicate_true_acceptance |
 
 ## 3. 不正入力と評価適用外
 
@@ -52,16 +59,16 @@ M2-01 は正式試行を実行しない。実験別の参照・統計判定は�
 
 ### 3.2 真値
 
-truth が渡された場合は既存 validate_truth を使用し、参照・重複・完全指定時の全ヒット由来の存在を検証する。incomplete の場合も既知行の参照矛盾を無視しない。完全性を偽って由来行を省略した入力は ValueError。未出力（None）・incomplete・calibration を含む実行・一信号に複数真受理が生じる場合は有効な観測を保持したまま真偽集計を不適用とする。最後のケースは M4 の重複方針を決めるまで真偽集計を強行しない。
+truth が渡された場合は既存 validate_truth を使用し、参照・重複・完全指定時の全ヒット由来の存在を検証する。incomplete の場合も既知行の参照矛盾を無視しない。完全性を偽って由来行を省略した入力は ValueError。未出力（None）・incomplete・calibration を含む実行・一信号に複数真受理が生じる場合は有効な観測を保持したまま真偽集計を不適用とする。最後のケースは M4 の重複方針を決めるまで真偽集計を強行しない。構造検証と、提供された真値の validate_truth による検証を適用外判定より優先する。理由が重なるときは未出力、incomplete、calibration、複数真受理の順で判定する。複数の純粋な適格対が存在しても真受理が一つ以下ならそれだけで適用外にはしない。
 
-真値の適用外は真偽計数と affected histogram を None とし、観測計数、X、C、accepted_all、極大性は保持する。Metric の numerator は None、観測から判明している purity の denominator は Npair、連続時間率の denominator は観測秒数を保持できる。真の受理率の分母は None。独立区間での時間率は denominator/value とも None。真偽判定可能でも 0 分母の value は None（分子の計数は保存）。
+真値の適用外は全真偽計数（Ns、Xtrue/Xfalse、Nok/Nerr/Nmiss、誤ペア4区分）と真偽依存分布を None とし、観測計数、X、C、accepted_all、極大性は保持する。Metric の numerator は None、観測から判明している purity の denominator は Npair、連続時間率の denominator は観測秒数を保持する。真の受理率の分母は None。独立区間での時間率は denominator/value とも None。真偽判定可能でも 0 分母の value は None（分子の計数は保存）。
 
 ## 4. 計数の定義
 
 - 各候補の全構成ヒットの全寄与を (event_id, stage) の集合とする。両ヒットに由来があり、集合が一要素で、選別分類と生成段階が一致し、origin が signal または background の場合だけ純粋。
 - 同一 signal の純粋 prompt と delayed を真のペアとする。それ以外は M0-02 §5.1 の優先順で (1) 混在/段階不一致 (2) 背景同士 (3) 信号と背景 (4) 異なる信号に排他的分類する。
 - Ns は生成台帳の origin=signal の行数。欠測・区間外 delayed・無受理のイベントも残す。Nok は真の受理数、Npair は全受理数、Nerr=Npair−Nok、Nmiss=Ns−Nok。件数保存則を検算する。
-- 真の受理率は Nok/Ns、純度は Nok/Npair、誤ペア率は Nerr/(duration_us × 10⁻⁶)。連続時間率の分母は秒、value は保存した numerator / denominator で計算する。独立観測では時間率を算出しない。
+- 真の受理率は Nok/Ns、純度は Nok/Npair、誤ペア率は Nerr/(duration_us / 1_000_000)。連続時間率の分母は秒、value は保存した numerator / denominator で計算する。独立観測では時間率を算出しない。
 - X は区間・triad 内で 0 < Δt ≤ W の全 prompt × delayed 対の数。C は各端点の次数 k に対する k(k−1)/2 の総和。ペアリングとは独立に数える。Xtrue は適格対の中の純粋な同一信号、Xfalse=X−Xtrue。Nok≤Xtrue、Nerr≤Xfalse。X は窓幅 0 で 0。
 - 実装は区間・triad ごとに整列した時刻の単調走査または二分探索で次数を集計する方針。丸めた t_p+W の比較で置き換えない。真の適格対と窓非依存の真の観測遅延は同一イベントでグループ化して求める。M1 の初期モデルでは各段階一候補以下。多重候補の場合も全適格対を保持する必要はない。小規模な全探索参照で検証する。
 
@@ -77,6 +84,15 @@ truth が渡された場合は既存 validate_truth を使用し、参照・重�
 | accepted_true | 真の受理ペアの Δt |
 | accepted_false | 誤受理ペアの Δt |
 
+生成遅延ヒストグラムの適用条件を以下の表で固定する。ビン設定は適用外でも検証し、truth が渡された場合は validate_truth を実行して参照矛盾を拒否した後に適用可否を判定する。
+
+| 生成台帳の状態 | 戻り値 |
+| --- | --- |
+| truth=None、incomplete、calibration を含む、または signal の D が一つでも None | None |
+| 完全・適用可能で signal が0件（背景のみまたは空） | 0件の7ビン、total_count=0 |
+| 完全・適用可能で全 signal の D が存在 | D のヒストグラム |
+| 不正な真値参照、ビン設定 | 例外 |
+
 observable_true_delay と生成遅延の分母は一般に異なる。generated_delay は候補選別が不適用な truth_only でも生成台帳が有効なら利用できる。選別結果が重複真受理で適用外の場合、選別評価由来の observable_true_delay/accepted_true/accepted_false は None とし、独立の生成統計は妨げない。窓上端に一致する Δt は受理されてもヒストグラムではその境界の右側のビンに入る。
 
 ## 6. 実装前に固定する手計算ケース
@@ -91,7 +107,7 @@ observable_true_delay と生成遅延の分母は一般に異なる。generated_
 | X / C / Xtrue / Xfalse | 5 / 0 / 1 / 4 |
 | Ns / Npair / Nok / Nerr / Nmiss | 7 / 5 / 1 / 4 / 6 |
 | 誤ペア4区分 | 各1 |
-| 受理率、純度、時間率 | 1/7, 1/5, 4/(20×10⁻⁶) Hz |
+| 受理率、純度、時間率 | 1/7, 1/5, 4/(20/1_000_000) Hz |
 | generated_delay bins 0,1,2,4,8,16,32,overflow | (0,2,2,2,1,0,0) |
 | observable_true_delay / accepted_true | (0,1,0,0,0,0,0) |
 | accepted_all / accepted_false | (0,5,0,0,0,0,0) / (0,4,0,0,0,0,0) |
@@ -121,3 +137,7 @@ Prompt p1=1 (signal A)、p2=2 (B)、delayed d1=3 (B)、d2=4 (A)。4 適格対、
 - `UV_CACHE_DIR=$(mktemp -d) UV_NO_SYNC=1 MPLCONFIGDIR=$(mktemp -d) make test`: 既存 253 件合格、先行 28 件は未実装の評価モジュールの import による setup error。意図した実装前の状態であり、28 件の評価結果はまだ検証していない。M1-06 は独立ブランチ（PR #20）のため今回の既存件数に含めていない。
 - A の手製 fixture について、M1 の validate_truth による参照検証、候補 12 件と受理 5 件が既存選別器と一致すること、独立した全探索で X=5 / C=0 となることを確認した。
 - 先行テストの実行・独立参照実装、変種検証、小規模結合試験は実装時に行う。正式な E01〜E04 の統計試行は M2-03。
+
+### レビュー対応による実装前の期待値確定（2026-12-04）
+
+PR #21 のレビューの実装前必須4件とテスト補強6件を反映した。換算は M0-03 §2.1 に揃え、評価不能理由・生成遅延分布の適用条件を固定した。先行28件のうち秒換算の3ケースの期待値を契約に合わせて修正し、適用外理由・全真偽項目・極大性のアサートを補強した。27ケースを追加し、実装前に55件を収集した。M1-06 マージ後の main（5170273）を取り込んだ環境で、既存301件合格、先行55件は評価モジュール未実装の import による setup error。skip / xfail は使用していない。
