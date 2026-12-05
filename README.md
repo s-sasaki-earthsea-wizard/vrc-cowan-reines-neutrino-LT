@@ -6,7 +6,7 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 スライド本体は [reveal.js](https://github.com/hakimel/reveal.js) で構成し、
 [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) をベースにしている。
 
-**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・読み戻しと Geant4 の検出器応答は未実装。**
+**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・共通 v1 データの読み戻しを実装・検証済み。Geant4 の検出器応答は未実装。**
 
 実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
 
@@ -23,6 +23,8 @@ Python の共通型、設定、入力検証、乱数系列の実装方針は [M1
 表示専用のパルス形状・API と小規模な作図例は [M1-06 の設計・検証記録](docs/m1_06_pulse_shape.md) を参照。波形を選別の入力には使用しない。
 
 真偽評価の API、指標・真値適用外・分布および検証結果は [M2-01 の実装・検証記録](docs/m2_01_evaluation.md) を参照。
+
+汎用 CLI の生成・再選別・読み戻し検証は [M2-02 の実装・検証記録](docs/m2_02_simulation_io.md) を参照。
 
 正式数値実験・統計判定は [M2-03 の結果](docs/m2_03_formal_experiments.md)、発表図・作図条件は [M2-04 の図の記録](docs/m2_04_presentation_figures.md) を参照。集計の正本は [formal-v1](data/results/formal-v1/aggregate.json)。
 
@@ -84,6 +86,29 @@ docker build -t cowan-reines-sim simulation/geant4
 ```
 
 ## 使い方
+
+### 汎用 CLI（M2-02）
+
+まず小規模な合成実験を任意の出力先に生成し、保存した結果を検証する。
+既存観測の再解析では、生成し直さず時間窓を変更できる。
+下記はモデル検証用の小規模設定で、正式 E04 の条件ではない。
+
+```bash
+.venv/bin/python scripts/run_coincidence_sim.py generate \
+  --config docs/examples/m2_02_small.json --seed 42 \
+  --run-id example-s42 --data-dir /tmp/cowan-example
+.venv/bin/python scripts/run_coincidence_sim.py validate \
+  --input /tmp/cowan-example/raw/example-s42
+.venv/bin/python scripts/run_coincidence_sim.py analyze \
+  --input /tmp/cowan-example/raw/example-s42 \
+  --window-us 2 4 8 16 --data-dir /tmp/cowan-example-analysis
+```
+
+`analyze` は元の観測・真値を保持し、別出力先への解析スナップショットを作る。
+上書きはできないため、再実行時は未使用の保存先または生成 run ID を指定する。
+設定、真値不完全時の動作、既存バンドルの検証の詳細は [M2-02](docs/m2_02_simulation_io.md) を参照。
+
+### 正式実験・発表用の図
 
 正式条件の再実行と作図は以下。既存の実行 ID は上書きしないため、再実行は出力先を変える。
 
