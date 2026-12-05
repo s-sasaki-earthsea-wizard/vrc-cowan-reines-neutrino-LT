@@ -1,0 +1,13 @@
+{
+  "experiment_id": "E04-small",
+  "rng_experiment_id": 4,
+  "observation_mode": "continuous",
+  "duration_s": 0.1,
+  "generation": {
+    "tau_us": 4.0,
+    "signal_rate_hz": 100,
+    "prompt_rate_hz": 2000,
+    "delayed_rate_hz": 2000
+  },
+  "windows_us": [1, 4, 16]
+}
