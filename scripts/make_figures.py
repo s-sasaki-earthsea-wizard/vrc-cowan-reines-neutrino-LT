@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
+from matplotlib.lines import Line2D
 from matplotlib.ticker import PercentFormatter
 
 from cowan_reines.coincidence import build_candidates, pair_candidates
@@ -193,7 +194,7 @@ def figure_f4(output, results, experiments, batch):
     fig = layout(
         "F4  遅延時間分布は、選別によってどう変わる？",
         "Python 理想モデル  |  τ = 4 µs  |  E03・E04 は W = 8 µs  |  3 seed 合計",
-        f"{batch}  ｜  各色の全標本で正規化（ビンごとの割合、密度ではない）  ｜  32+ はオーバーフロー",
+        f"{batch}  ｜  各色の全標本で正規化（ビン別割合、密度・真偽比ではない）  ｜  32+ はオーバーフロー",
     )
     axes = fig.subplots(3, 1, sharex=True)
     fig.subplots_adjust(left=.10, right=.95, top=.82, bottom=.13, hspace=.38)
@@ -259,10 +260,10 @@ def figure_f5(output, experiments, windows, batch):
     ax.plot(windows, [w["counts"]["accepted_pairs"] for w in e2],
             "^", mfc="none", mec=ORANGE, color=ORANGE, mew=2, ms=12,
             label="一対一受理 K（実行）")
-    ax.set_title("E02  背景だけ：偶発対数", loc="left")
+    ax.set_title("E02  背景だけ：偶発ペア数", loc="left")
     ax.text(.02, .99, "各 200 Hz / 1,000 s × 3", transform=ax.transAxes,
             va="top", color=GRAY, fontsize=14)
-    ax.set_ylabel("3 試行の対数 (件)")
+    ax.set_ylabel("3 試行のペア数 (件)")
     ax.set_ylim(bottom=0)
     ax.legend(loc="center left")
     e3 = experiments["E03"]["windows"]
@@ -325,6 +326,9 @@ def figure_f6(output, results, experiment, windows, batch):
             ax.set_ylim(bottom=0)
         window_axis(ax, windows)
     handles, labels = axes[0].get_legend_handles_labels()
+    # The three panels use different colors for the same statistic.
+    handles[-1] = Line2D([], [], color=INK, lw=2.5, marker="o", ms=7)
+    labels[-1] = "平均 ± SD（各パネル色）"
     fig.legend(handles, labels, loc="upper right", bbox_to_anchor=(.96, .86),
                ncol=4, fontsize=13)
     save(fig, output, "F6_mixed_tradeoff")
