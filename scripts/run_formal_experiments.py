@@ -11,6 +11,7 @@ import json
 import math
 import platform
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -95,7 +96,7 @@ def provenance() -> dict:
         ROOT / "docs/python_coincidence_model.md", ROOT / "docs/data_format.md",
     ]
     return {
-        "command": [" ".join(sys.orig_argv)],
+        "command": [shlex.join(sys.orig_argv)],
         "git_commit": git("rev-parse", "HEAD"),
         "git_dirty": bool(git("status", "--porcelain")),
         "software": {
@@ -462,19 +463,21 @@ def main() -> None:
         parser.error("Output already exists; choose a new batch ID")
     source = provenance()
     aggregates = []
-    # Stage under ignored raw/; publish the batch manifest only after all trials.
-    with tempfile.TemporaryDirectory(prefix=".formal-", dir=raw) as temp:
-        stage = Path(temp)
-        (stage / "raw").mkdir()
-        (stage / "results").mkdir()
+    # Stage on each destination filesystem, including separately mounted raw data.
+    # Publish the batch manifest only after all trials.
+    with (
+        tempfile.TemporaryDirectory(prefix=".formal-", dir=raw) as raw_temp,
+        tempfile.TemporaryDirectory(prefix=".formal-", dir=results) as results_temp,
+    ):
+        raw_stage, results_stage = Path(raw_temp), Path(results_temp)
         for experiment in range(1, 5):
             summaries, delays = [], []
             for seed in SEEDS:
                 run_id = f"{args.batch_id}-E{experiment:02}-s{seed}"
                 print(f"Running {run_id}", flush=True)
                 summary, delay = run_trial(
-                    experiment, seed, run_id, stage / "raw" / run_id,
-                    stage / "results" / run_id, source,
+                    experiment, seed, run_id, raw_stage / run_id,
+                    results_stage / run_id, source,
                 )
                 summaries.append(summary)
                 if experiment == 1:
@@ -482,7 +485,7 @@ def main() -> None:
             aggregates.append(aggregate(experiment, summaries, delays))
             print(f"E{experiment:02} judgment: {aggregates[-1]['pass']}", flush=True)
         require(source == provenance(), "Source changed during the formal suite")
-        batch = stage / "results" / args.batch_id
+        batch = results_stage / args.batch_id
         batch.mkdir()
         write_json(batch / "aggregate.json", {
             "aggregation_version": "1.0.0", "batch_id": args.batch_id,
@@ -494,8 +497,8 @@ def main() -> None:
         # Check for collisions again; never silently overwrite an existing bundle.
         require(not any(p.exists() for p in final_paths), "Output collision")
         for run_id in run_ids:
-            (stage / "raw" / run_id).rename(raw / run_id)
-            (stage / "results" / run_id).rename(results / run_id)
+            (raw_stage / run_id).rename(raw / run_id)
+            (results_stage / run_id).rename(results / run_id)
         batch.rename(results / args.batch_id)
     print(f"Saved completed batch: {results / args.batch_id}", flush=True)
     if not all(e["pass"] for e in aggregates):
