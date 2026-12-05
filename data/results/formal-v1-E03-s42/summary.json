@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "formal-v1-E03-s42",
+  "generation_statistics": {
+    "sample_count": 100000,
+    "sum_us": 400795.9923985465,
+    "mean_us": 4.007959923985465,
+    "mean_standard_error_us": 0.012649110640673516,
+    "cdf_max_absolute_difference": 0.003193497576379739
+  },
+  "selections": [
+    {
+      "selection_id": "w1",
+      "counts": {
+        "prompt_candidates": 100000,
+        "delayed_candidates": 100000,
+        "rejected_candidates": 0,
+        "eligible_pairs": 22011,
+        "conflicts": 0,
+        "accepted_pairs": 22011,
+        "generated_signal_events": 100000,
+        "eligible_true_pairs": 22011,
+        "eligible_false_pairs": 0,
+        "true_pairs": 22011,
+        "false_pairs": 0,
+        "missed_signal_events": 77989,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 0,
+          "signal_background": 0,
+          "different_signal_events": 0
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 22011,
+          "denominator": 100000,
+          "value": 0.22011,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 22011,
+          "denominator": 22011,
+          "value": 1.0,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 0,
+          "denominator": null,
+          "value": null,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "probability": 0.22119921692859512,
+          "standard_error": 0.0013125171364929732,
+          "expected_count": 22119.921692859512,
+          "prediction_count": [
+            21697,
+            22544
+          ],
+          "strict_tail_probabilities": [
+            0.0006130128078049935,
+            0.0006228492951603684
+          ],
+          "adjacent_tail_probabilities": [
+            0.0006296411157665132,
+            0.0006395681608799351
+          ],
+          "alpha": 0.00125
+        },
+        "statistical_judgment": "pooled_only"
+      }
+    },
+    {
+      "selection_id": "w2",
+      "counts": {
+        "prompt_candidates": 100000,
+        "delayed_candidates": 100000,
+        "rejected_candidates": 0,
+        "eligible_pairs": 39290,
+        "conflicts": 0,
+        "accepted_pairs": 39290,
+        "generated_signal_events": 100000,
+        "eligible_true_pairs": 39290,
+        "eligible_false_pairs": 0,
+        "true_pairs": 39290,
+        "false_pairs": 0,
+        "missed_signal_events": 60710,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 0,
+          "signal_background": 0,
+          "different_signal_events": 0
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 39290,
+          "denominator": 100000,
+          "value": 0.3929,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 39290,
+          "denominator": 39290,
+          "value": 1.0,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 0,
+          "denominator": null,
+          "value": null,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "probability": 0.3934693402873666,
+          "standard_error": 0.0015448340316719822,
+          "expected_count": 39346.93402873666,
+          "prediction_count": [
+            38849,
+            39846
+          ],
+          "strict_tail_probabilities": [
+            0.0006218810587829906,
+            0.0006154104341029473
+          ],
+          "adjacent_tail_probabilities": [
+            0.0006361257358079356,
+            0.0006294760854899079
+          ],
+          "alpha": 0.00125
+        },
+        "statistical_judgment": "pooled_only"
+      }
+    },
+    {
+      "selection_id": "w4",
+      "counts": {
+        "prompt_candidates": 100000,
+        "delayed_candidates": 100000,
+        "rejected_candidates": 0,
+        "eligible_pairs": 63048,
+        "conflicts": 0,
+        "accepted_pairs": 63048,
+        "generated_signal_events": 100000,
+        "eligible_true_pairs": 63048,
+        "eligible_false_pairs": 0,
+        "true_pairs": 63048,
+        "false_pairs": 0,
+        "missed_signal_events": 36952,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 0,
+          "signal_background": 0,
+          "different_signal_events": 0
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 63048,
+          "denominator": 100000,
+          "value": 0.63048,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 63048,
+          "denominator": 63048,
+          "value": 1.0,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 0,
+          "denominator": null,
+          "value": null,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "probability": 0.6321205588285577,
+          "standard_error": 0.0015249398608956014,
+          "expected_count": 63212.05588285577,
+          "prediction_count": [
+            62720,
+            63704
+          ],
+          "strict_tail_probabilities": [
+            0.0006248004897895713,
+            0.0006145831162654107
+          ],
+          "adjacent_tail_probabilities": [
+            0.00063924656029012,
+            0.0006288648121312799
+          ],
+          "alpha": 0.00125
+        },
+        "statistical_judgment": "pooled_only"
+      }
+    },
+    {
+      "selection_id": "w8",
+      "counts": {
+        "prompt_candidates": 100000,
+        "delayed_candidates": 100000,
+        "rejected_candidates": 0,
+        "eligible_pairs": 86474,
+        "conflicts": 0,
+        "accepted_pairs": 86474,
+        "generated_signal_events": 100000,
+        "eligible_true_pairs": 86474,
+        "eligible_false_pairs": 0,
+        "true_pairs": 86474,
+        "false_pairs": 0,
+        "missed_signal_events": 13526,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 0,
+          "signal_background": 0,
+          "different_signal_events": 0
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 86474,
+          "denominator": 100000,
+          "value": 0.86474,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 86474,
+          "denominator": 86474,
+          "value": 1.0,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 0,
+          "denominator": null,
+          "value": null,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "probability": 0.8646647167633873,
+          "standard_error": 0.0010817561848581155,
+          "expected_count": 86466.47167633873,
+          "prediction_count": [
+            86116,
+            86814
+          ],
+          "strict_tail_probabilities": [
+            0.0006105935555668438,
+            0.0006235387431937767
+          ],
+          "adjacent_tail_probabilities": [
+            0.0006305088490779134,
+            0.0006441441694366148
+          ],
+          "alpha": 0.00125
+        },
+        "statistical_judgment": "pooled_only"
+      }
+    },
+    {
+      "selection_id": "w16",
+      "counts": {
+        "prompt_candidates": 100000,
+        "delayed_candidates": 100000,
+        "rejected_candidates": 0,
+        "eligible_pairs": 98147,
+        "conflicts": 0,
+        "accepted_pairs": 98147,
+        "generated_signal_events": 100000,
+        "eligible_true_pairs": 98147,
+        "eligible_false_pairs": 0,
+        "true_pairs": 98147,
+        "false_pairs": 0,
+        "missed_signal_events": 1853,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 0,
+          "signal_background": 0,
+          "different_signal_events": 0
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 98147,
+          "denominator": 100000,
+          "value": 0.98147,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 98147,
+          "denominator": 98147,
+          "value": 1.0,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 0,
+          "denominator": null,
+          "value": null,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "probability": 0.9816843611112658,
+          "standard_error": 0.00042403037934600523,
+          "expected_count": 98168.43611112658,
+          "prediction_count": [
+            98030,
+            98304
+          ],
+          "strict_tail_probabilities": [
+            0.0005957949746891978,
+            0.000586759263644085
+          ],
+          "adjacent_tail_probabilities": [
+            0.000645755111196305,
+            0.0006385921964798846
+          ],
+          "alpha": 0.00125
+        },
+        "statistical_judgment": "pooled_only"
+      }
+    },
+    {
+      "selection_id": "w32",
+      "counts": {
+        "prompt_candidates": 100000,
+        "delayed_candidates": 100000,
+        "rejected_candidates": 0,
+        "eligible_pairs": 99963,
+        "conflicts": 0,
+        "accepted_pairs": 99963,
+        "generated_signal_events": 100000,
+        "eligible_true_pairs": 99963,
+        "eligible_false_pairs": 0,
+        "true_pairs": 99963,
+        "false_pairs": 0,
+        "missed_signal_events": 37,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": 0,
+          "background_background": 0,
+          "signal_background": 0,
+          "different_signal_events": 0
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": 99963,
+          "denominator": 100000,
+          "value": 0.99963,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": 99963,
+          "denominator": 99963,
+          "value": 1.0,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": 0,
+          "denominator": null,
+          "value": null,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "deterministic_pass": true,
+        "has_unused_eligible_pair": false,
+        "reference_per_seed": {
+          "probability": 0.9996645373720975,
+          "standard_error": 5.790942002194437e-05,
+          "expected_count": 99966.45373720975,
+          "prediction_count": [
+            99946,
+            99983
+          ],
+          "strict_tail_probabilities": [
+            0.00041613260732575386,
+            0.0006065854886958677
+          ],
+          "adjacent_tail_probabilities": [
+            0.0006990876609412165,
+            0.0012602687676895995
+          ],
+          "alpha": 0.00125
+        },
+        "statistical_judgment": "pooled_only"
+      }
+    }
+  ]
+}

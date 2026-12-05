@@ -105,8 +105,8 @@ Python のイベント生成と Geant4 の出力を、そのまま比較する�
 | --- | --- | --- | --- | --- |
 | M2-01 | P0 | 真のペア、誤ったペア、未検出の集計関数を実装する | M1-05 | 指標の分母・ゼロ件時の扱いをテスト（[実装・検証記録](m2_01_evaluation.md)、[Issue #19](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/issues/19)） |
 | M2-02 | P0 | CLI と集計データ出力を作る | M2-01 | `scripts/run_coincidence_sim.py`。シード、設定、出力先を指定可能 |
-| M2-03 | P0 | E01〜E04 の実験を実施する | M2-02 | `data/` に条件、件数、不確かさ、集計結果が保存される |
-| M2-04 | P0 | 波形例、時間差ヒストグラム、時間窓と効率・背景数の関係を描く | M1-06, M2-03 | `scripts/make_figures.py`、発表用図。軸・単位・モデル名・条件を明示 |
+| M2-03 | P0 | E01〜E04 の実験を実施する | M2-02 | `data/` に条件、件数、不確かさ、集計結果が保存される（[正式実験記録](m2_03_formal_experiments.md)） |
+| M2-04 | P0 | 波形例、時間差ヒストグラム、時間窓と効率・背景数の関係を描く | M1-06, M2-03 | `scripts/make_figures.py`、発表用図。軸・単位・モデル名・条件を明示（[発表図の記録](m2_04_presentation_figures.md)） |
 | M2-05 | P0 | Python だけで成立する LT の下書きを作る | M0-05, M2-04 | スライドの旧テンプレート内容を整理し、図と結論を配置 |
 
 ### M3: Geant4 の最小検出器

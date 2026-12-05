@@ -7,6 +7,7 @@ dependencies = [
     "cowan-reines",
     "numpy>=2.0",
     "matplotlib>=3.9",
+    "scipy>=1.15",
 ]
 
 [dependency-groups]
