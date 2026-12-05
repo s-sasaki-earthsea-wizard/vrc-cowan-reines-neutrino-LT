@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 from collections import Counter, defaultdict
@@ -217,9 +218,9 @@ def selection_settings(metadata: dict) -> tuple[SelectionSetting, ...]:
 
 def histogram_scale(metadata: dict) -> float | None:
     """Resolve the explicit histogram scale or the generated model tau."""
-    scale = metadata.get(
-        "histogram_scale_us", metadata["parameters"]["generation"].get("tau_us")
-    )
+    scale = metadata.get("histogram_scale_us")
+    if scale is None:
+        scale = metadata["parameters"]["generation"].get("tau_us")
     if scale is None:
         return None
     scale = validate_quantity(scale, "histogram_scale_us", positive=True)
@@ -280,11 +281,15 @@ def _verify_provenance(raw, metadata):
              "Source snapshot requires source_sha256")
     if "source_sha256" in provenance:
         sources = _object(provenance["source_sha256"], "source_sha256")
+        snapshot = None
+        if "source_snapshot" in provenance:
+            snapshot = _string(provenance["source_snapshot"], "source_snapshot")
+            _artifact(raw, snapshot)
+            _require(bool(sources), "Source snapshot requires nonempty source_sha256")
         for name, digest in sources.items():
             _string(name, "source path")
             _digest(digest)
-            if "source_snapshot" in provenance:
-                snapshot = _string(provenance["source_snapshot"], "source_snapshot")
+            if snapshot is not None:
                 _verify_artifact(raw, f"{snapshot}/{name}", digest)
 
 
@@ -383,6 +388,15 @@ def _validate_metadata(raw, metadata):
         count_method = "poisson" if continuous else "fixed"
         _require(generation["event_count_method"] == count_method,
                  "Model event count method mismatch")
+        expected_placement = {
+            "continuous": "uniform_conditional_on_count",
+            "independent": "independent_at_zero",
+            "truth_only": "none",
+        }[metadata["observation_mode"]]
+        _require(generation["event_placement"] == expected_placement,
+                 "Model event placement mismatch")
+        _require(response["aggregation"] == "none",
+                 "Ideal model cannot use binned aggregation")
         count = generation["fixed_signal_count"]
         if continuous:
             _require(count is None, "Poisson generation cannot have a fixed count")
@@ -740,19 +754,17 @@ def _check_summary(summary, bundle, expected):
                               "validation.deterministic_pass")
     stats = summary["generation_statistics"]
     reference = _generation_stats(bundle)
-    if reference is not None:
+    if reference is None:
+        _require(stats is None,
+                 "Generation statistics must be null when not applicable")
+    else:
         _object(stats, "generation_statistics", reference)
-    if stats is not None:
-        _object(stats, "generation_statistics")
-        if any(k in stats for k in ("sample_count", "sum_us", "mean_us")):
-            _require(reference is not None, "Generation statistics not applicable")
-            _object(stats, "generation_statistics", reference)
-            _match_values(stats["sample_count"], reference["sample_count"],
-                          "generation sample_count")
-            for key in ("sum_us", "mean_us"):
-                value = validate_quantity(stats[key], key)
-                _require(math.isclose(value, reference[key], rel_tol=1e-12, abs_tol=0),
-                         f"Generation {key} mismatch")
+        _match_values(stats["sample_count"], reference["sample_count"],
+                      "generation sample_count")
+        for key in ("sum_us", "mean_us"):
+            value = validate_quantity(stats[key], key)
+            _require(math.isclose(value, reference[key], rel_tol=1e-12, abs_tol=0),
+                     f"Generation {key} mismatch")
 
 
 def read_histograms(path: Path):
@@ -766,6 +778,8 @@ def read_histograms(path: Path):
 
 def find_results(raw: Path) -> Path:
     """Resolve the conventional split layout or the colocated fixture."""
+    # Normalize relative paths without following the raw storage symlink.
+    raw = Path(os.path.abspath(raw))
     if (raw / "summary.json").is_file():
         return raw
     return raw.parent.parent / "results" / raw.name
@@ -867,8 +881,12 @@ def write_bundle(raw: Path, results: Path, bundle: Bundle, *, source_raw=None) -
         "generation_statistics": _generation_stats(bundle),
         "selections": summaries,
     })
+    raw_files = [
+        *(raw / name for name in (*_INPUT_COLUMNS, "candidates.csv")),
+        *(raw / "selections" / s.selection_id / "pairs.csv" for s in settings),
+    ]
     metadata["raw_artifacts_sha256"] = {
-        p.relative_to(raw).as_posix(): sha256(p) for p in sorted(raw.rglob("*.csv"))
+        p.relative_to(raw).as_posix(): sha256(p) for p in sorted(raw_files)
     }
     write_json(raw / "metadata.json", metadata)
     shutil.copyfile(raw / "metadata.json", results / "metadata.json")

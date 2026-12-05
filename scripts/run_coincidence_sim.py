@@ -255,7 +255,12 @@ def provenance(raw, args, *, source=None):
         path = folder / "input_metadata.json"
         shutil.copyfile(source_raw / "metadata.json", path)
         result["source_run_id"] = source.metadata["run_id"]
-        result["source_bundle_path"] = str(source_raw.resolve())
+        resolved_source = source_raw.resolve()
+        result["source_bundle_path"] = (
+            resolved_source.relative_to(ROOT).as_posix()
+            if resolved_source.is_relative_to(ROOT)
+            else str(source_raw)
+        )
         result["input_artifacts"].append({
             "path": "source/input_metadata.json",
             "sha256": args.source_hashes["metadata.json"],

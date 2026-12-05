@@ -12,15 +12,15 @@ CLI = ROOT / "scripts/run_coincidence_sim.py"
 FIXTURE = ROOT / "docs/examples/common_data_v1"
 
 
-def run(*args):
+def run(*args, cwd=ROOT):
     return subprocess.run(
-        [sys.executable, str(CLI), *map(str, args)], cwd=ROOT,
+        [sys.executable, str(CLI), *map(str, args)], cwd=cwd,
         capture_output=True, text=True,
     )
 
 
-def ok(*args):
-    result = run(*args)
+def ok(*args, cwd=ROOT):
+    result = run(*args, cwd=cwd)
     assert result.returncode == 0, result.stderr
     return result
 
@@ -336,6 +336,10 @@ def test_split_stage_destinations_and_dirty_snapshot(tmp_path, monkeypatch):
     lambda d: d["random"]["streams"].clear(),
     lambda d: d["parameters"]["generation"].update(tau_us="4"),
     lambda d: d["parameters"]["generation"].update(fixed_signal_count=99),
+    lambda d: d["parameters"]["background"].update(prompt_rate_hz=1.0),
+    lambda d: d["parameters"]["response"].update(
+        aggregation="fixed_time_bin", bin_width_us=0.5,
+    ),
 ])
 def test_invalid_ideal_metadata(generate, change):
     result, raw, results = generate(spec("truth_only", signal_count=4))
@@ -362,3 +366,73 @@ def test_window_option_overrides_configuration(tmp_path):
     ok("validate", "--input", raw)
     assert run("analyze", "--input", raw, "--window-us", 1, "--run-id",
                "different-id", "--data-dir", tmp_path / "other").returncode != 0
+
+
+def test_find_results_from_shallow_relative_paths(generate):
+    result, raw, _ = generate(spec("truth_only", signal_count=4))
+    assert result.returncode == 0, result.stderr
+    ok("validate", "--input", raw.name, cwd=raw.parent)
+    ok("validate", "--input", ".", cwd=raw)
+    ok("validate", "--input", ".", cwd=FIXTURE)
+
+
+def test_default_results_preserves_split_raw_symlink(generate, tmp_path):
+    out = tmp_path / "symlink-layout"
+    out.mkdir()
+    external = tmp_path / "separate-storage"
+    external.mkdir()
+    (out / "raw").symlink_to(external, target_is_directory=True)
+    result, raw, _ = generate(spec("truth_only", signal_count=4), out=out)
+    assert result.returncode == 0, result.stderr
+    ok("validate", "--input", Path("raw") / raw.name, cwd=out)
+    ok("validate", "--input", raw)
+
+
+def test_null_histogram_scale_falls_back_to_tau(generate):
+    result, raw, results = generate(spec("truth_only", signal_count=4))
+    assert result.returncode == 0, result.stderr
+    metadata = data(raw / "metadata.json")
+    metadata["histogram_scale_us"] = None
+    for path in (raw, results):
+        (path / "metadata.json").write_text(json.dumps(metadata))
+    ok("validate", "--input", raw)
+
+
+@pytest.mark.parametrize("config", [
+    spec("continuous", duration_s=0.001, windows_us=[4]),
+    spec("independent", signal_count=2, duration_us=64, windows_us=[4]),
+    spec("truth_only", signal_count=4),
+])
+def test_known_ideal_rejects_inconsistent_event_placement(generate, config):
+    result, raw, results = generate(config)
+    assert result.returncode == 0, result.stderr
+    metadata = data(raw / "metadata.json")
+    metadata["parameters"]["generation"]["event_placement"] = None
+    for path in (raw, results):
+        (path / "metadata.json").write_text(json.dumps(metadata))
+    result = run("validate", "--input", raw)
+    assert result.returncode != 0 and "event placement" in result.stderr
+
+
+@pytest.mark.parametrize("style", [
+    "relative", "absolute", "external_relative", "external_absolute",
+])
+def test_source_bundle_path_is_portable(tmp_path, style):
+    import shutil
+
+    if style.startswith("external"):
+        source = tmp_path / "fixture"
+        shutil.copytree(FIXTURE, source)
+        cwd = tmp_path
+        argument = Path("fixture") if style == "external_relative" else source
+        expected = str(argument)
+    else:
+        cwd = ROOT
+        expected = FIXTURE.relative_to(ROOT).as_posix()
+        argument = Path(expected) if style == "relative" else FIXTURE
+    out = tmp_path / "out"
+    ok("analyze", "--input", argument, "--window-us", 4, "--data-dir", out,
+       cwd=cwd)
+    provenance = data(out / "raw/fixture-m0-03/metadata.json")["provenance"]
+    assert provenance["source_bundle_path"] == expected
+    ok("validate", "--input", out / "raw/fixture-m0-03")
