@@ -5,13 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-  <title>TBA</title>
+  <title>見えないニュートリノを、どう見つけたのか？ 〜ライネス＝コーワン実験を数値実験で追体験する〜</title>
 
   <link rel="stylesheet" href="vendor/reveal.js/dist/reset.css">
   <link rel="stylesheet" href="vendor/reveal.js/dist/reveal.css">
   <link rel="stylesheet" href="vendor/reveal.js/dist/theme/sky.css">
   <link rel="stylesheet" href="vendor/fonts/fonts.css">
   <link rel="stylesheet" href="styles/custom-style.css">
+  <link rel="stylesheet" href="styles/talk.css">
 
   <!-- Math plugin: it loads KaTeX from jsDelivr (version pinned in Reveal.initialize) -->
   <script src="vendor/reveal.js/plugin/math/math.js"></script>
@@ -24,22 +25,29 @@
   <div class="reveal">
     <div class="slides">
       <!-- The separator is "a line holding only ---". A bare "---" would also split on the
-           separator row of a Markdown table. -->
+           separator row of a Markdown table.
+           Draft of the Python-first 30-minute version (docs/talk_outline.md, section 3).
+           Speaker notes follow "Note:" on each slide; they give the time budget.
+           Inline SVG diagrams must not contain blank lines (Markdown would end the HTML block). -->
       <section data-markdown data-separator="\r?\n---\r?\n">
         <textarea data-template>
 
 <!-- .slide: class="title-slide" data-chapter="はじめに" -->
 
 <div class="title-plate">
-<img class="title-art" src="assets/images/title.png" alt="タイトルのイラスト">
+<img class="title-art" src="assets/images/title.svg" alt="二つの検出槽の記録の模式図。同じ時刻に並ぶ青いパルスの組と、少し遅れた橙色のパルスの組">
 <div class="title-band">
-<h1>TBA</h1>
+<h1>見えないニュートリノを、どう見つけたのか？</h1>
 <div class="title-sub">
-<p class="subtitle">〜TBA〜</p>
+<p class="subtitle">〜ライネス＝コーワン実験を数値実験で追体験する〜</p>
 <p class="byline">さめ ・ VRChat 物理学集会</p>
 </div>
 </div>
 </div>
+
+Note:
+持ち時間 0:10（#1 導入は 4 枚で計 1:00）。
+題の「ニュートリノ」は当時の論文の呼び方。厳密には電子反ニュートリノで、年表のスライドで補足する。
 
 ---
 
@@ -67,33 +75,723 @@
 </div>
 </div>
 
+Note:
+持ち時間 0:20。テンプレートのまま。
+
+---
+
+### この記録の、どれとどれが「同じ反応」？
+
+<svg class="diagram" viewBox="0 0 1152 330" width="1152" height="330" role="img" aria-label="二つの検出槽の記録の模式図。大きさの違うパルスが不規則な時刻に並んでいる">
+<defs>
+<marker id="s3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<text x="0" y="112" font-size="26" font-weight="700" fill="#3C5840">検出槽 L</text>
+<text x="0" y="262" font-size="26" font-weight="700" fill="#3C5840">検出槽 R</text>
+<path d="M140 120H190l4 -24c8 14.4 24 22.1 52 24H290l4 -42c8 25.2 24 38.6 52 42H380l4 -18c8 10.8 24 16.6 52 18H500l4 -32c8 19.2 24 29.4 52 32H610l4 -22c8 13.2 24 20.2 52 22H730l4 -95c8 57 24 87.4 52 95H860l4 -36c8 21.6 24 33.1 52 36H960l4 -20c8 12 24 18.4 52 20H1050l4 -46c8 27.6 24 42.3 52 46H1140" fill="none" stroke="#2E2A24" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M140 270H240l4 -30c8 18 24 27.6 52 30H345l4 -20c8 12 24 18.4 52 20H500l4 -38c8 22.8 24 35 52 38H570l4 -48c8 28.8 24 44.2 52 48H730l4 -105c8 63 24 96.6 52 105H820l4 -22c8 13.2 24 20.2 52 22H925l4 -40c8 24 24 36.8 52 40H1020l4 -24c8 14.4 24 22.1 52 24H1140" fill="none" stroke="#2E2A24" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M140 312H1080" fill="none" stroke="#6A5A48" stroke-width="2" marker-end="url(#s3-arrow)"/>
+<text x="1150" y="320" font-size="24" text-anchor="end" fill="#6A5A48">時刻</text>
+</svg>
+
+<p class="caption">模式図（実測でも、数値実験の出力でもない）</p>
+
+<div class="highlight-box">
+
+手掛かりは**時間差**。でも、それだけで見分けられる？
+
+</div>
+
+Note:
+持ち時間 0:20。
+問いかけ: 雑音の多い記録の中から、同じ反応が残した 2 つの信号をどう見分けるか。
+答えはまだ言わない。両方の槽に同じ時刻で出ているパルスがあることだけ触れる。
+この問いに、歴史 → 反応と検出器 → 時間差の選別 → 数値実験 → 発見に必要だったこと、の順で答える。
+
 ---
 
 ### 今日話すこと
 
 <div class="simple-box">
 
-* TBA
+1. **歴史**: 「見えない粒子」の提案から検出まで
+2. **反応と検出器**: 一つの反応が、二つの信号を残す
+3. **時間差で選ぶ**: 遅延同時計測と時間窓
+4. **数値実験**: 窓を広げると、何が起きる？
+5. **発見とは**: 時間差だけでは、証明にならない
 
 </div>
 
 <div class="highlight-box">
 
-※ TBA
+※ 数値実験は Python で作った理想化モデル。当時の実測値の再現ではありません
 
 </div>
+
+Note:
+持ち時間 0:10。
+歴史の実測、モデルの仮定、数値実験の結果の三つを混ぜないことを先に約束する。
+Geant4 による検出器応答は今回は扱わない（未実装。Python 優先版の構成）。
 
 ---
 
-<!-- .slide: data-chapter="本題" -->
+<!-- .slide: data-chapter="歴史" -->
 
-### TBA
+### 提案から検出まで
+
+<svg class="diagram" viewBox="0 0 1152 300" width="1152" height="300" role="img" aria-label="年表。1930 年パウリの提案、1934 年フェルミの理論、1953 年ハンフォードの先行実験、1956 年サバンナリバーでの確証、1960 年の詳細報告">
+<defs>
+<marker id="s5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<path d="M30 150H1120" fill="none" stroke="#6A5A48" stroke-width="3" marker-end="url(#s5-arrow)"/>
+<path d="M600 74V58H830V74" fill="none" stroke="#3C5840" stroke-width="2.5"/>
+<text x="715" y="46" font-size="24" text-anchor="middle" fill="#3C5840" font-weight="700">装置を作り直す</text>
+<g text-anchor="middle" fill="#2E2A24">
+<g font-size="42" font-weight="800" style="font-family: var(--r-heading-font)">
+<text x="110" y="122">1930</text>
+<text x="330" y="122">1934</text>
+<text x="600" y="122">1953</text>
+<text x="830" y="122" fill="#3C5840">1956</text>
+<text x="1040" y="122">1960</text>
+</g>
+<g font-size="26" font-weight="700">
+<text x="110" y="204">パウリ</text>
+<text x="330" y="204">フェルミ</text>
+<text x="600" y="204">ハンフォード</text>
+<text x="830" y="204" fill="#3C5840">サバンナリバー</text>
+<text x="1040" y="204">詳細報告</text>
+</g>
+<g font-size="24">
+<text x="110" y="242">未知の粒子を</text>
+<text x="110" y="274">提案</text>
+<text x="330" y="242">ベータ崩壊の</text>
+<text x="330" y="274">理論に組み込む</text>
+<text x="600" y="242">先行実験</text>
+<text x="600" y="274">確証に至らず</text>
+<text x="830" y="242" font-weight="700" fill="#3C5840">検出を確証</text>
+<text x="1040" y="242">装置と対照測定を</text>
+<text x="1040" y="274">くわしく報告</text>
+</g>
+</g>
+<g fill="#FCF8F0" stroke="#3C5840" stroke-width="3">
+<circle cx="110" cy="150" r="10"/>
+<circle cx="330" cy="150" r="10"/>
+<circle cx="600" cy="150" r="10"/>
+<circle cx="830" cy="150" r="15" fill="#3C5840"/>
+<circle cx="1040" cy="150" r="10"/>
+</g>
+</svg>
+
+<div class="highlight-box dense">
+当時の論文の題は neutrino。この反応で検出器に入ってくるのは、いまの呼び方で<strong>電子反ニュートリノ</strong> $\bar{\nu}_e$
+</div>
+
+Note:
+持ち時間 2:00（#2 歴史は 2 枚で計 4:00）。
+パウリはベータ崩壊でエネルギーと運動量の保存を守るために未観測の粒子を提案し、フェルミがベータ崩壊の理論に組み込んだ。
+1953 年のハンフォードは先行実験、1956 年のサバンナリバーで検出を確証（Science 誌、1956 年 7 月 20 日）。1960 年の詳細報告では題も antineutrino。
+ライネスは 1995 年にノーベル物理学賞（R4 はその受賞講演）。
+出典: R1、R2、R3、R4。
+【要確認】1930 年と 1934 年の年は物理メモ（正本）に記載がない。R4 で確かめてから確定する。
+
+---
+
+### 1953 年と 1956 年、何を変えた？
+
+<div class="results-box dense">
+<table>
+<tr><th></th><th>1953 年 ハンフォード</th><th>1956 年 サバンナリバー</th></tr>
+<tr><td>標的と検出器</td><td>Cd 入りの液体シンチレータが、標的と検出器を兼ねる</td><td>水に CdCl<sub>2</sub> を溶かした標的槽と、液体シンチレータの検出槽を分ける</td></tr>
+<tr><td>手掛かり</td><td>時間差のある 2 つのパルス</td><td>時間差に加えて、標的の<strong>両側の槽の同時信号</strong>とエネルギー</td></tr>
+<tr><td>結果</td><td>微弱な信号。背景に対して確証に至らず</td><td>複数の対照測定で信号の起源を検証し、検出を確証</td></tr>
+</table>
+</div>
+
+<p class="caption">出典: R1、R2、R3、R4（文献は Appendix）</p>
+
+Note:
+持ち時間 2:00。
+1953 年は「時間差のある 2 つのパルス」だけが手掛かりで、背景に埋もれた。
+1956 年は標的と検出器を分け、標的を両側から挟む槽の同時信号とエネルギーを条件に加えた。
+このあと説明する「二種類の同時」は、この作り直しで得た手掛かり。
+二つの実験は装置も選別条件も単位も違うので、計数率どうしを比べて優劣を言わない。
+
+---
+
+<!-- .slide: data-chapter="反応と検出器" -->
+
+### 逆ベータ崩壊：見るのは反応の生成物
+
+<div class="reaction">
+<div class="term"><span class="sym">$\bar{\nu}_e$</span><span class="name">電子反ニュートリノ</span><span class="role">入ってくる（見えない）</span></div>
+<div class="op">$+$</div>
+<div class="term"><span class="sym">$p$</span><span class="name">陽子</span><span class="role">水の中の水素</span></div>
+<div class="op">$\rightarrow$</div>
+<div class="term prompt"><span class="sym">$e^+$</span><span class="name">陽電子</span><span class="role">すぐに信号を残す</span></div>
+<div class="op">$+$</div>
+<div class="term delayed"><span class="sym">$n$</span><span class="name">中性子</span><span class="role">遅れて信号を残す</span></div>
+</div>
 
 <div class="simple-box">
 
-* TBA
+* 反ニュートリノそのものは、検出器に痕跡を残さない
+* 見るのは、反応で生まれた**陽電子**と**中性子**
 
 </div>
+
+<p class="caption">逆ベータ崩壊（inverse beta decay; IBD）。静止した陽子に対する反応の閾値は約 1.806 MeV（出典: R5）</p>
+
+Note:
+持ち時間 1:15（#3 反応は 2 枚で計 3:00）。
+入ってくる粒子を撮影するのではなく、反応の生成物から間接的に信号を得る。
+閾値 1.806 MeV は反ニュートリノ側の条件で、検出器に 1.806 MeV が記録されるという意味ではない。
+IBD という略語はここで一度だけ説明する。
+
+---
+
+### 一つの反応が、二つの信号を残す
+
+<svg class="diagram" viewBox="0 20 1152 350" width="1152" height="350" role="img" aria-label="逆ベータ崩壊のあと、陽電子は対消滅して二本のガンマ線を出し即発信号になる。中性子は水の中で減速してからカドミウムに捕獲され、ガンマ線群を出して遅延信号になる">
+<defs>
+<marker id="s8-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2367B8"/></marker>
+<marker id="s8-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B9531D"/></marker>
+</defs>
+<circle cx="80" cy="200" r="42" fill="#E3EDE7" stroke="#3C5840" stroke-width="3"/>
+<text x="80" y="209" font-size="26" font-weight="700" text-anchor="middle" fill="#3C5840">反応</text>
+<g fill="none" stroke="#2367B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M117 181L300 106" marker-end="url(#s8-blue)"/>
+<path d="M320 86q9 -7 0 -14t0 -14t0 -14l0 -8" stroke-width="3.5" marker-end="url(#s8-blue)"/>
+<path d="M320 114q9 7 0 14t0 14t0 14l0 8" stroke-width="3.5" marker-end="url(#s8-blue)"/>
+<path d="M432 100H490" marker-end="url(#s8-blue)"/>
+</g>
+<circle cx="320" cy="100" r="10" fill="#2367B8"/>
+<text x="120" y="104" font-size="24" font-weight="700" fill="#2367B8">陽電子</text>
+<text x="342" y="109" font-size="24" fill="#2E2A24">対消滅</text>
+<text x="338" y="52" font-size="24" fill="#2367B8">γ</text>
+<text x="288" y="170" font-size="24" fill="#2367B8">γ</text>
+<rect x="500" y="50" width="290" height="100" rx="8" fill="#FCF8F0" stroke="#2367B8" stroke-width="3"/>
+<text x="645" y="92" font-size="28" font-weight="700" text-anchor="middle" fill="#2367B8">即発信号</text>
+<text x="645" y="130" font-size="24" text-anchor="middle" fill="#2E2A24">0.511 MeV × 2 本</text>
+<g fill="none" stroke="#B9531D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M112 228L170 290L230 252L290 312L350 270L410 322L470 282L540 316L610 286L690 300"/>
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0l10 0" stroke-width="3.5" transform="translate(744 290) rotate(-32)" marker-end="url(#s8-orange)"/>
+<path d="M746 300q7 -9 14 0t14 0t14 0t14 0l14 0" stroke-width="3.5" marker-end="url(#s8-orange)"/>
+<path d="M0 0q7 9 14 0t14 0t14 0t14 0l10 0" stroke-width="3.5" transform="translate(744 310) rotate(32)" marker-end="url(#s8-orange)"/>
+</g>
+<rect x="702" y="282" width="36" height="36" rx="4" fill="#B9531D"/>
+<text x="120" y="352" font-size="24" font-weight="700" fill="#B9531D">中性子</text>
+<text x="318" y="362" font-size="24" fill="#2E2A24">水の中で減速</text>
+<text x="738" y="352" font-size="24" text-anchor="end" fill="#2E2A24">Cd が捕獲</text>
+<rect x="850" y="250" width="290" height="100" rx="8" fill="#FCF8F0" stroke="#B9531D" stroke-width="3"/>
+<text x="995" y="292" font-size="28" font-weight="700" text-anchor="middle" fill="#B9531D">遅延信号</text>
+<text x="995" y="330" font-size="24" text-anchor="middle" fill="#2E2A24">ガンマ線群 計 約 9.1 MeV</text>
+<g fill="none" stroke="#3C5840" stroke-width="2.5">
+<path d="M320 196V216M720 196V216M320 206H720"/>
+</g>
+<text x="520" y="194" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">時間差 Δt：数 µs、毎回ちがう</text>
+</svg>
+
+<p class="caption">0.511 MeV と約 9.1 MeV は放出されるときのエネルギー。検出槽に記録される値とは別（出典: R2、R3、R6）</p>
+
+<div class="highlight-box dense">
+
+仕組みも時刻も違う 2 つの信号が、**同じ反応の目印**になる
+
+</div>
+
+Note:
+持ち時間 1:45。
+即発: 陽電子は物質中で止まり、電子と対消滅して、ほぼ反対向きに 0.511 MeV のガンマ線を 2 本出す。
+遅延: 中性子は水の中で散乱しながら減速し、Cd の原子核に捕獲されるとガンマ線群が出る（総放出エネルギーは約 9.1 MeV）。
+時間差は中性子の減速と捕獲にかかる確率的な時間で、一定の待ち時間でも、自由中性子の寿命でもない。
+ガンマ線は水の中で散乱したり外へ逃げたりするので、槽に記録されるエネルギーは放出時の値より小さいことが多い。
+すべての反応が 2 つの観測できる信号になるとは限らない（Cd 以外への捕獲、未検出）。
+
+---
+
+### 1956 年型の検出器
+
+<div class="two-column">
+<div class="column-figure">
+<svg class="diagram" viewBox="0 0 520 372" width="520" height="372" role="img" aria-label="検出器の積層の模式図。上から検出槽 I、標的 A、検出槽 II、標的 B、検出槽 III。標的 A と上下の検出槽が上の triad、標的 B と上下の検出槽が下の triad">
+<g stroke="#6A5A48" stroke-width="2">
+<rect x="140" y="20" width="240" height="84" fill="#E3EDE7"/>
+<rect x="140" y="104" width="240" height="40" fill="#EED6A6"/>
+<rect x="140" y="144" width="240" height="84" fill="#E3EDE7"/>
+<rect x="140" y="228" width="240" height="40" fill="#EED6A6"/>
+<rect x="140" y="268" width="240" height="84" fill="#E3EDE7"/>
+</g>
+<g font-size="24" text-anchor="middle" fill="#2E2A24">
+<text x="260" y="71">検出槽 I</text>
+<text x="260" y="133" font-weight="700">標的 A</text>
+<text x="260" y="195">検出槽 II</text>
+<text x="260" y="257" font-weight="700">標的 B</text>
+<text x="260" y="319">検出槽 III</text>
+</g>
+<g fill="none" stroke="#3C5840" stroke-width="3">
+<path d="M128 22H114V226H128"/>
+<path d="M392 146H406V350H392"/>
+</g>
+<g font-size="24" font-weight="700" fill="#3C5840">
+<text x="102" y="118" text-anchor="end">上の</text>
+<text x="102" y="150" text-anchor="end">triad</text>
+<text x="418" y="242">下の</text>
+<text x="418" y="274">triad</text>
+</g>
+</svg>
+<p class="caption small">模式図。寸法と縮尺は省略</p>
+</div>
+<div class="column-text">
+<div class="simple-box dense">
+
+* **標的**: 水に CdCl<sub>2</sub> を溶かしたもの
+  * 水の水素（陽子）が、反応の相手
+  * Cd が中性子を捕獲して、ガンマ線を出す
+* **検出槽**: 液体シンチレータ
+  * ガンマ線のエネルギーを光に変え、光電子増倍管で電気信号にする
+* 標的 1 つと両側の検出槽で一組（**triad**）
+
+</div>
+</div>
+</div>
+
+<p class="caption">出典: R2 p.103、R3 Figs. 1–2、R4 Figs. 4–5</p>
+
+Note:
+持ち時間 1:30（#4 検出器は 2 枚で計 3:00）。
+水の標的 2 槽とシンチレータ 3 槽を重ね、中央のシンチレータを共有する二組の triad になる。
+標的槽の厚さは約 7.6 cm、シンチレータ槽は約 58 cm（R2 p.103、R3 p.160）。
+1953 年は標的と検出器が同じ液体だった。1956 年は分けたので、標的で起きた反応のガンマ線が両側の槽に届くかを条件にできる。
+数値実験では、一組の triad の両側の槽を L / R と呼ぶ。
+
+---
+
+### 二種類の「同時」を組み合わせる
+
+<svg class="diagram" viewBox="0 0 1152 262" width="1152" height="262" role="img" aria-label="第一の信号では標的を挟む両側の槽が同時に光り、数マイクロ秒後の第二の信号でも両側の槽が同時に光る。二つの段階を時間差で結ぶ">
+<defs>
+<marker id="s10-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3C5840"/></marker>
+<marker id="s10-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2367B8"/></marker>
+<marker id="s10-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B9531D"/></marker>
+<g id="s10-flash" stroke-width="3.5" stroke-linecap="round"><path d="M0 -9V-19M0 9V19M-9 0H-19M9 0H19M-6.5 -6.5L-13.5 -13.5M6.5 -6.5L13.5 -13.5M-6.5 6.5L-13.5 13.5M6.5 6.5L13.5 13.5"/><circle r="4.5" stroke="none"/></g>
+</defs>
+<text x="285" y="30" font-size="24" font-weight="700" text-anchor="middle" fill="#2367B8">第 1 の信号：陽電子の対消滅</text>
+<text x="867" y="30" font-size="24" font-weight="700" text-anchor="middle" fill="#B9531D">第 2 の信号：Cd の中性子捕獲</text>
+<g stroke="#6A5A48" stroke-width="2">
+<rect x="150" y="48" width="270" height="62" fill="#E3EDE7"/>
+<rect x="150" y="110" width="270" height="36" fill="#EED6A6"/>
+<rect x="150" y="146" width="270" height="62" fill="#E3EDE7"/>
+<rect x="732" y="48" width="270" height="62" fill="#E3EDE7"/>
+<rect x="732" y="110" width="270" height="36" fill="#EED6A6"/>
+<rect x="732" y="146" width="270" height="62" fill="#E3EDE7"/>
+</g>
+<g fill="none" stroke="#2367B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M285 120q8 -5 0 -10t0 -10l0 -6" marker-end="url(#s10-blue)"/>
+<path d="M285 136q8 5 0 10t0 10l0 6" marker-end="url(#s10-blue)"/>
+</g>
+<circle cx="285" cy="128" r="7" fill="#2367B8"/>
+<use href="#s10-flash" x="285" y="72" stroke="#2367B8" fill="#2367B8"/>
+<use href="#s10-flash" x="285" y="184" stroke="#2367B8" fill="#2367B8"/>
+<g fill="none" stroke="#B9531D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M867 120q8 -5 0 -10t0 -10l0 -6" marker-end="url(#s10-orange)"/>
+<path d="M867 136q8 5 0 10t0 10l0 6" marker-end="url(#s10-orange)"/>
+</g>
+<rect x="859" y="120" width="16" height="16" rx="2" fill="#B9531D"/>
+<use href="#s10-flash" x="867" y="72" stroke="#B9531D" fill="#B9531D" transform="translate(867 72) scale(1.35) translate(-867 -72)"/>
+<use href="#s10-flash" x="867" y="184" stroke="#B9531D" fill="#B9531D" transform="translate(867 184) scale(1.35) translate(-867 -184)"/>
+<path d="M450 128H702" fill="none" stroke="#3C5840" stroke-width="4" marker-end="url(#s10-ink)"/>
+<text x="576" y="110" font-size="26" font-weight="700" text-anchor="middle" fill="#3C5840">時間差 Δt</text>
+<text x="576" y="162" font-size="24" text-anchor="middle" fill="#2E2A24">数 µs</text>
+<text x="285" y="246" font-size="24" text-anchor="middle" fill="#2E2A24">両側の槽が同時に光る</text>
+<text x="867" y="246" font-size="24" text-anchor="middle" fill="#2E2A24">もう一度、両側が同時に光る</text>
+</svg>
+
+<div class="box-row">
+<div class="simple-box dense"><p class="box-title">即発同時計測</p><p>一つの段階で、<strong>両側の槽</strong>にほぼ同時に信号が出ること</p></div>
+<div class="simple-box dense"><p class="box-title">遅延同時計測</p><p>第 1 の信号と、<strong>少し遅れた</strong>第 2 の信号を一組にすること</p></div>
+</div>
+
+Note:
+持ち時間 1:30。
+「同時」が二種類あることを、ここで言葉として分ける。
+即発同時計測は、対消滅のガンマ線にも、捕獲のガンマ線群にも当てはまる。どちらの段階でも両側の槽が同時に鳴る。
+遅延同時計測は、段階と段階のあいだの時間差を条件にする。
+片方の槽だけに出た信号は、そもそも候補にしない。
+
+---
+
+<!-- .slide: data-chapter="時間差で選ぶ" -->
+
+### ペアにする条件：時間差と窓幅
+
+<div class="simple-box dense">即発の候補から数えて、時間差 $\Delta t$ が $0 \lt \Delta t \le W$ に入る遅延の候補を、ペアとして受理する</div>
+
+<svg class="diagram" viewBox="0 0 1152 250" width="1152" height="250" role="img" aria-label="時間窓の模式図。同じ反応の即発と遅延の候補が窓に入ると受理される。無関係な候補どうしでも、偶然窓に入れば受理される">
+<defs>
+<marker id="s11-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<circle cx="806" cy="20" r="10" fill="#2367B8"/>
+<text x="824" y="29" font-size="24" fill="#2E2A24">即発の候補</text>
+<path d="M990 8L1002 20L990 32L978 20z" fill="#B9531D"/>
+<text x="1012" y="29" font-size="24" fill="#2E2A24">遅延の候補</text>
+<text x="0" y="99" font-size="24" font-weight="700" fill="#3C5840">同じ反応の 2 信号</text>
+<rect x="300" y="72" width="400" height="38" fill="#E3EDE7" stroke="#9FBDB0" stroke-width="2"/>
+<path d="M300 60V50H700V60" fill="none" stroke="#3C5840" stroke-width="2.5"/>
+<text x="500" y="42" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">窓幅 W</text>
+<circle cx="300" cy="91" r="12" fill="#2367B8"/>
+<path d="M560 77L574 91L560 105L546 91z" fill="#B9531D"/>
+<path d="M300 124H560" fill="none" stroke="#2E2A24" stroke-width="2.5"/>
+<path d="M300 116V132M560 116V132" fill="none" stroke="#2E2A24" stroke-width="2.5"/>
+<text x="430" y="150" font-size="24" text-anchor="middle" fill="#2E2A24">Δt</text>
+<text x="730" y="99" font-size="24" font-weight="700" fill="#1B7A6E">→ 受理（真のペア）</text>
+<text x="0" y="198" font-size="24" font-weight="700" fill="#6A5A48">無関係な 2 信号</text>
+<rect x="300" y="171" width="400" height="38" fill="#E3EDE7" stroke="#9FBDB0" stroke-width="2"/>
+<circle cx="300" cy="190" r="11" fill="#FCF8F0" stroke="#2367B8" stroke-width="3.5"/>
+<path d="M640 177L653 190L640 203L627 190z" fill="#FCF8F0" stroke="#B9531D" stroke-width="3.5"/>
+<text x="730" y="198" font-size="24" font-weight="700" fill="#B9531D">→ これも受理（偶発のペア）</text>
+<path d="M280 232H1070" fill="none" stroke="#6A5A48" stroke-width="2" marker-end="url(#s11-arrow)"/>
+<text x="1150" y="240" font-size="24" text-anchor="end" fill="#6A5A48">時刻</text>
+</svg>
+
+<div class="highlight-box dense">
+
+無関係な信号どうしでも、たまたま窓に入ればペアになる（**偶発同時計測**）
+
+</div>
+
+Note:
+持ち時間 2:30（#5 時間差の選別は 2 枚で計 4:00）。
+窓幅 W は「即発のあと、どれだけ待つか」。同時刻（時間差 0）は受理せず、ちょうど W は受理する。
+選別する側は、どの信号が同じ反応に由来するかを知らない。時間差とエネルギーだけで決める。
+だから、背景だけでも偶然のペアができる。時間差のある相関信号を生む別の物理過程もありうる。
+問い: 窓は広いほうがよいか、狭いほうがよいか。数値実験で確かめる。
+
+---
+
+<!-- .slide: class="figure-plate" -->
+
+<img class="plate" src="assets/images/F3_waveform_and_windows.svg" alt="F3 二槽の同時信号と遅延同時計測。左槽と右槽の模式波形と、窓幅 2 マイクロ秒では不受理、4 マイクロ秒では受理になる選別の例">
+
+Note:
+持ち時間 1:30。
+F3（手製の模式例、8 µs の 1 区間）。波形は説明用で、選別器が受け取るのは離散的なヒットの時刻とエネルギーだけ。
+両槽に 1 µs で出たヒットが即発候補、5 µs が遅延候補。左槽だけに出た 2.5 µs のヒットは相手がいないので候補にならない。
+時間差は 4 µs。窓幅 2 µs では不受理、4 µs では受理。
+図の文字が小さいので、読み上げて補う。
+
+---
+
+<!-- .slide: data-chapter="数値実験" -->
+
+### Python で「正解つきの記録」を作る
+
+<svg class="diagram" viewBox="0 0 1152 312" width="1152" height="312" role="img" aria-label="数値実験の流れ。信号と背景を生成して観測ヒットにし、選別器が候補を作って遅延同時計測を行い、受理ペアを出す。真値は選別器に渡さず、選別のあとの採点にだけ使う">
+<defs>
+<marker id="s13-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E2A24"/></marker>
+<marker id="s13-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<rect x="556" y="44" width="424" height="132" rx="10" fill="none" stroke="#3C5840" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="768" y="32" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">選別器：観測だけを見る</text>
+<g fill="#FCF8F0" stroke="#6A5A48" stroke-width="2">
+<rect x="10" y="40" width="190" height="56" rx="8"/>
+<rect x="10" y="124" width="190" height="56" rx="8"/>
+<rect x="260" y="62" width="262" height="96" rx="8"/>
+<rect x="574" y="82" width="180" height="56" rx="8"/>
+<rect x="790" y="82" width="176" height="56" rx="8"/>
+<rect x="1020" y="82" width="122" height="56" rx="8"/>
+<rect x="10" y="244" width="190" height="56" rx="8"/>
+<rect x="1010" y="244" width="132" height="56" rx="8" fill="#E3EDE7" stroke="#3C5840"/>
+</g>
+<g font-size="24" text-anchor="middle" fill="#2E2A24">
+<text x="105" y="77">信号を生成</text>
+<text x="105" y="161">背景を生成</text>
+<text x="391" y="102" font-weight="700">観測ヒット</text>
+<text x="391" y="136">時刻・槽・エネルギー</text>
+<text x="664" y="119">候補をつくる</text>
+<text x="878" y="119">遅延同時計測</text>
+<text x="1081" y="119">受理ペア</text>
+<text x="105" y="281" font-weight="700">真値（正解）</text>
+<text x="1076" y="281" font-weight="700" fill="#3C5840">採点</text>
+</g>
+<g fill="none" stroke="#2E2A24" stroke-width="3">
+<path d="M200 68L256 92" marker-end="url(#s13-ink)"/>
+<path d="M200 152L256 128" marker-end="url(#s13-ink)"/>
+<path d="M522 110H570" marker-end="url(#s13-ink)"/>
+<path d="M754 110H786" marker-end="url(#s13-ink)"/>
+<path d="M966 110H1016" marker-end="url(#s13-ink)"/>
+<path d="M1081 138V240" marker-end="url(#s13-ink)"/>
+</g>
+<g fill="none" stroke="#6A5A48" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round">
+<path d="M105 180V240" marker-end="url(#s13-muted)"/>
+<path d="M200 272H1006" marker-end="url(#s13-muted)"/>
+</g>
+<text x="120" y="220" font-size="24" fill="#6A5A48">由来を記録</text>
+<text x="604" y="258" font-size="24" text-anchor="middle" fill="#6A5A48">正解は、選別が終わってから照らし合わせる</text>
+</svg>
+
+<div class="simple-box dense">
+
+* 遅延は平均 $\tau = 4$ µs の指数分布。検出もれと測定誤差はなし
+* 背景は、信号と無関係な時刻にランダムに発生
+* 率・エネルギー・時定数は**教育用の合成値**（当時の実測値ではない）
+
+</div>
+
+Note:
+持ち時間 1:30（#6 モデルは 2 枚で計 3:00）。
+選別器に渡すのは観測ヒットだけ。どのヒットがどの反応に由来するかという真値は別に保存し、選別のあとの採点で初めて使う。
+即発候補は両槽が同時刻でエネルギー条件を満たすもの。遅延候補も同じ考え方。
+単一の指数分布は「一定の確率で捕獲される」とした教育用の近似で、実際の減速・逃失・装置の応答は入っていない。
+乱数の種は 3 通り（42 / 43 / 44）、窓幅は 1〜32 µs の 6 通り。同じ記録に対して窓幅だけを変える。
+
+---
+
+### 採点のものさし：受理率と純度
+
+<div class="box-row">
+<div class="simple-box"><p class="box-title">真の受理率</p><p class="ratio-line"><span class="ratio"><span>正しく受理したペアの数</span><span>生成した信号の数</span></span></p><p class="dense">取りこぼしの少なさ</p></div>
+<div class="simple-box"><p class="box-title">純度</p><p class="ratio-line"><span class="ratio"><span>正しく受理したペアの数</span><span>受理したペアの総数</span></span></p><p class="dense">混じり物の少なさ</p></div>
+</div>
+
+<div class="simple-box dense">
+
+準備運動（E01）: 生成した遅延 300,000 件の平均は **4.0075 µs**（設定は $\tau = 4$ µs）。事前に決めた判定を通過
+
+</div>
+
+Note:
+持ち時間 1:30。
+受理率は「生成した信号のうち、正しいペアとして受理できた割合」。純度は「受理したペアのうち、本当に同じ反応だった割合」。
+どちらも真値がないと計算できない。数値実験だからできる採点。
+E01: 選別の前に、作った遅延が設定どおりの分布かを確かめた。平均と累積分布の両方を、実行前に決めた基準で判定している。
+分布の図（F4）は Appendix。
+
+---
+
+### 背景だけでも、ペアはできる
+
+<div class="two-column">
+<div class="column-figure">
+<div class="figure-crop figure-crop-2d" style="width: 500px; aspect-ratio: 876 / 790;"><img src="assets/images/F5_reference_checks.svg" alt="E02 背景だけの偶発ペア数。窓幅を広げると、条件に合う対の数が理論どおりにほぼ比例して増える" style="width: 219.178%; margin-left: -4.338%; margin-top: -22.603%;"></div>
+<p class="caption small">E02・3 回の合計。帯は理論値 ± 4 SD</p>
+</div>
+<div class="column-text">
+<div class="simple-box dense">
+
+* 信号は入れない。背景の候補だけ
+  * 各 200 Hz、1,000 s を 3 回
+* $W = 8$ µs で、条件に合う対は <span class="big-number">960</span> 組
+  * 理論の期待値も 960.0 組
+* 窓幅を 2 倍にすると、ほぼ 2 倍
+
+</div>
+<div class="highlight-box dense">
+
+偶発のペアは、窓幅にほぼ比例して増える
+
+</div>
+</div>
+</div>
+
+Note:
+持ち時間 2:00（#7 結果は 5 枚で計 8:00。E02 2:00、E03 2:00、E04 4:00）。
+E02: 信号を入れなくても、独立な背景どうしが偶然に窓へ入る。
+全 6 窓で、条件に合う対の数が理論の ± 4 SD の範囲に入った（事前に決めた判定）。
+8 µs では条件に合う対が 960 組、一対一で実際に受理したのは 957 組。差の 3 組は、同じ候補を取り合った分。
+ここでの「理論」は、独立なポアソン過程どうしの対の期待値。
+
+---
+
+### 信号だけなら、窓は広いほどよい
+
+<div class="two-column">
+<div class="column-figure">
+<div class="figure-crop figure-crop-2d" style="width: 500px; aspect-ratio: 876 / 790;"><img src="assets/images/F5_reference_checks.svg" alt="E03 信号だけの真の受理率。窓幅を広げると、理論の 1 マイナス指数関数の曲線に沿って 100 パーセントに近づく" style="width: 219.178%; margin-left: -110.959%; margin-top: -22.603%;"></div>
+<p class="caption small">E03・3 回の合計 300,000 件</p>
+</div>
+<div class="column-text">
+<div class="simple-box dense">
+
+* 背景は入れない。信号だけ
+  * 100,000 件を 3 回
+* 受理率は $1 - e^{-W/\tau}$ のとおり
+  * $W = 8$ µs で <span class="big-number">86.5%</span>
+  * 16 µs なら 98.2%
+
+</div>
+<div class="highlight-box dense">
+
+では、信号と背景を**混ぜる**と？
+
+</div>
+</div>
+</div>
+
+Note:
+持ち時間 2:00。
+E03: 信号を一つずつ独立な区間に置き、競合も背景もない条件で選別した。
+8 µs の実行値は 86.49%、理論は 86.47%。全 6 窓で、事前に決めた二項分布の予測範囲に入った。
+ここまでで、選別器が「背景だけ」「信号だけ」の両方で期待どおりに動くことを確かめた。
+次が本題: 両方を混ぜたとき、窓幅をどう選ぶか。
+
+---
+
+<!-- .slide: class="figure-plate" -->
+
+<img class="plate" src="assets/images/F6_mixed_tradeoff.svg" alt="F6 窓を広げる利点と誤ペアの増加。窓幅を広げると真の受理率は上がるが、純度は下がり、誤ペア数は増える。32 マイクロ秒では真の受理率もわずかに下がる">
+
+Note:
+持ち時間 1:30。
+F6（E04、主図）。信号 100 Hz に、合成の背景を各 2,000 Hz 混ぜた 100 s の記録を 3 通り。
+左: 真の受理率。窓を広げると上がるが、16 µs から 32 µs で少し下がる。
+中: 純度。窓を広げるほど下がる。
+右: 誤ペアの数。窓幅にほぼ比例して増える。
+薄い記号は乱数の種ごとの結果、濃い点は 3 回の平均。エラーバーは 3 回の標本 SD で、信頼区間ではない。
+背景は合成で、実機の背景ではないことを一言添える。
+
+---
+
+### 窓を広げると、受理率は上がり、純度は下がる
+
+<div class="results-box nowrap-table numeric-table">
+<table>
+<tr><th>窓幅 W</th><th>真の受理率</th><th>純度</th><th>誤ペアの数</th></tr>
+<tr><td>1 µs</td><td>22.46%</td><td>84.02%</td><td>1,281</td></tr>
+<tr><td>4 µs</td><td>62.85%</td><td>78.87%</td><td>5,049</td></tr>
+<tr><td>16 µs</td><td>95.04%</td><td>59.52%</td><td>19,373</td></tr>
+<tr class="mark"><td>32 µs</td><td>94.03%</td><td>42.68%</td><td>37,861</td></tr>
+</table>
+</div>
+
+<p class="caption">E04・3 回の合計（信号 29,976 件、100 s × 3）。合成の背景を使った結果で、実測値ではない</p>
+
+<div class="highlight-box dense">
+
+16 → 32 µs では、誤ペアがほぼ倍になり、**真の受理率まで下がった**
+
+</div>
+
+Note:
+持ち時間 1:15。
+1 µs から 16 µs へ広げると、真の受理率は 22.46% から 95.04% へ上がり、純度は 84.02% から 59.52% へ下がる。これがトレードオフ。
+32 µs では誤ペアが 19,373 件から 37,861 件に増え、真の受理も 28,489 件から 28,186 件へ 303 件減った。3 通りの種すべてで減っている。
+16 µs は、試した 6 つの窓の中で真の受理率が最大だっただけ。最適な窓を求めたわけでも、当時の窓を推定したわけでもない。
+率は 3 回の件数を合計した分子 ÷ 分母で、種ごとの率の平均ではない。
+
+---
+
+### なぜ、広げすぎると真のペアまで減る？
+
+<svg class="diagram" viewBox="0 0 1152 290" width="1152" height="290" role="img" aria-label="三つの候補の手製例。窓幅 4 マイクロ秒では真の即発と真の遅延が組になる。窓幅 8 マイクロ秒では、先に来た背景の即発が真の遅延と組になり、真の即発は相手を失う">
+<defs>
+<marker id="s19-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<g fill="none" stroke="#6A5A48" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round">
+<path d="M300 72V262M540 72V262M780 72V262"/>
+</g>
+<g font-size="24" font-weight="700" text-anchor="middle">
+<text x="300" y="30" fill="#6A5A48">背景の即発</text>
+<text x="540" y="30" fill="#2367B8">真の即発</text>
+<text x="780" y="30" fill="#B9531D">真の遅延</text>
+</g>
+<circle cx="300" cy="54" r="11" fill="#FCF8F0" stroke="#6A5A48" stroke-width="3.5"/>
+<circle cx="540" cy="54" r="12" fill="#2367B8"/>
+<path d="M780 40L794 54L780 68L766 54z" fill="#B9531D"/>
+<text x="0" y="138" font-size="26" font-weight="700" fill="#2E2A24">W = 4 µs</text>
+<path d="M300 112H620" fill="none" stroke="#6A5A48" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11" opacity="0.8"/>
+<text x="640" y="120" font-size="24" fill="#6A5A48">相手なし</text>
+<path d="M540 146H780" fill="none" stroke="#1B7A6E" stroke-width="8" stroke-linecap="round"/>
+<circle cx="540" cy="146" r="9" fill="#1B7A6E"/>
+<circle cx="780" cy="146" r="9" fill="#1B7A6E"/>
+<text x="880" y="138" font-size="24" font-weight="700" fill="#1B7A6E">真のペアを受理</text>
+<text x="0" y="230" font-size="26" font-weight="700" fill="#2E2A24">W = 8 µs</text>
+<path d="M300 204H780" fill="none" stroke="#B9531D" stroke-width="8" stroke-linecap="round"/>
+<circle cx="300" cy="204" r="9" fill="#B9531D"/>
+<circle cx="780" cy="204" r="9" fill="#B9531D"/>
+<path d="M540 238H1020" fill="none" stroke="#6A5A48" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11" opacity="0.8"/>
+<text x="880" y="212" font-size="24" font-weight="700" fill="#B9531D">誤ペアを受理</text>
+<text x="1040" y="246" font-size="24" fill="#6A5A48">相手なし</text>
+<path d="M220 272H1060" fill="none" stroke="#6A5A48" stroke-width="2" marker-end="url(#s19-arrow)"/>
+<g font-size="24" text-anchor="end" fill="#6A5A48">
+<text x="290" y="264">1 µs</text>
+<text x="530" y="264">4 µs</text>
+<text x="770" y="264">7 µs</text>
+</g>
+<text x="1150" y="280" font-size="24" text-anchor="end" fill="#6A5A48">時刻</text>
+</svg>
+
+<div class="simple-box dense">
+
+選別の規則: 早い即発から順に、窓の中でいちばん早い**未使用**の遅延と組む（一度使った候補は使わない）
+
+</div>
+
+<div class="highlight-box dense">
+
+窓が広いと、先に来た背景が、真の遅延を**横取り**する
+
+</div>
+
+Note:
+持ち時間 1:15。
+手製の 3 候補の例。背景の即発が 1 µs、真の即発が 4 µs、真の遅延が 7 µs。
+窓幅 4 µs: 背景の即発の窓（1〜5 µs）には遅延がない。真の即発の窓（4〜8 µs）に真の遅延が入り、真のペアになる。
+窓幅 8 µs: 背景の即発の窓（1〜9 µs）に真の遅延が入るので、先にそちらと組になる。真の即発は相手がいなくなる。
+誤ペアが 1 つ増え、真のペアが 1 つ減る。これが 32 µs で起きたこと。
+この 3 候補を実際の選別器に通して、図と同じ組み合わせになることを確かめてある。
+
+---
+
+<!-- .slide: data-chapter="発見とは" -->
+
+### 数値実験が示したこと、示していないこと
+
+<div class="box-row">
+<div class="simple-box dense"><p class="box-title">示したこと</p><ul><li>時間差で選ぶと、真のペアを高い割合で拾える</li><li>窓幅には、受理率と純度のトレードオフがある</li><li>広すぎる窓は、真のペアを壊すこともある</li></ul></div>
+<div class="simple-box dense"><p class="box-title">示していないこと</p><ul><li>実機の検出効率・背景・計数率</li><li>時間差のある信号を生む、別の物理過程の影響</li><li>信号の正体が反ニュートリノであること</li></ul></div>
+</div>
+
+<div class="highlight-box dense">
+
+合成データには、自分で「正解」を入れている。実験では、誰も正解を教えてくれない
+
+</div>
+
+Note:
+持ち時間 1:15（#9 発見とは、は 2 枚で計 3:00）。
+数値実験は、選別の原理がなぜ効くのかを確かめる道具。発見の証明ではない。
+背景を独立と仮定したので、時間差のある相関背景は入っていない。検出効率は 1、測定誤差もなしとした。
+実験では、受理したペアのうちどれが本物かを直接は知ることができない。では、当時はどう確かめたか。
+
+---
+
+### 1956 年の実験は、何を確かめたのか
+
+<div class="results-box dense">
+<table>
+<tr><th>確かめたこと</th><th>支える主張</th></tr>
+<tr><td>原子炉の稼働・停止による信号の差</td><td>信号は原子炉に由来する</td></tr>
+<tr><td>標的の陽子の量への依存</td><td>反応の相手は陽子である</td></tr>
+<tr><td>第 1 パルスのエネルギー分布</td><td>陽電子の対消滅による信号と合う</td></tr>
+<tr><td>Cd への依存と、遅延時間の分布</td><td>第 2 パルスは Cd の中性子捕獲による</td></tr>
+<tr><td>他の放射線で説明できるかの対照測定</td><td>他の放射線では説明できない</td></tr>
+</table>
+</div>
+
+<p class="caption">出典: R2 p.104、R3 p.159、R4。当時の計数率と、今回の合成データの数値は比べない</p>
+
+<div class="highlight-box dense">
+
+時間差は有力な手掛かり。確証は、**独立した複数の根拠**が支えた
+
+</div>
+
+Note:
+持ち時間 1:45。
+時間差による選別は、候補を絞るための道具。信号の正体は、条件を変えたときの信号の変わり方で確かめた。
+原子炉を止める、標的の陽子の量を変える、Cd の量を変える、といった対照測定を組み合わせている（R2 p.104 の Experimental Results (1)〜(5)）。
+当時の計数率（毎時数カウント）と、今回の合成データの率を並べて比べない。条件も意味も違う。
+【要確認】各測定の具体的な方法は R2 / R3 を読み直してから書き足す。いまの表は物理メモ（正本）の整理の範囲。
 
 ---
 
@@ -103,9 +801,36 @@
 
 <div class="summary-list">
 
-1. TBA
+1. 見ているのは粒子そのものではなく、反応が残す**二つの信号**
+2. **時間差**は強い目印。ただし窓幅には、受理率と純度のトレードオフがある
+3. 時間差だけでは発見の証明にならない。**複数の対照測定**が確証を支えた
 
 </div>
+
+Note:
+持ち時間 0:40（#10 結論は 3 枚で計 1:00）。
+最初の問いに戻る: どれとどれが同じ反応か。時間差は強い手掛かりだが、単独では証明にならない。
+
+---
+
+### スライドと数値実験の置き場所
+
+<div class="simple-box dense link-list">
+
+* スライド・コード・数値実験の結果
+  * https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT
+* 主な文献
+  * Cowan ほか、Science 124, 103 (1956)
+  * Reines ほか、Physical Review 117, 159 (1960)
+  * Reines、ノーベル賞受賞講演 (1995)
+
+</div>
+
+<p class="caption">文献の一覧、数値実験の条件、再現の手順は Appendix に</p>
+
+Note:
+持ち時間 0:10。
+【未作成】QR コード。公開する URL（リポジトリか Speaker Deck）が決まってから作る。QR だけにせず、リンクも併記する。
 
 ---
 
@@ -121,11 +846,132 @@
 
 <img src="assets/images/qrcode.png" width="310" height="310" alt="物理学集会の Discord サーバーへの招待の QR コード" style="image-rendering: pixelated;">
 
+Note:
+持ち時間 0:10。テンプレートのまま。
+
 ---
 
 <!-- .slide: class="divider" data-chapter="Appendix" data-appendix="true" -->
 
 ## Appendix
+
+---
+
+<!-- .slide: class="figure-plate" -->
+
+<img class="plate" src="assets/images/F4_delay_distributions.svg" alt="F4 遅延時間分布は選別によってどう変わるか。E01 の生成段階、E03 の信号のみで窓打ち切り、E04 の混在での真ペアと誤ペアの分布">
+
+Note:
+F4（補足）。上: E01、選別前に生成した遅延。中: E03、窓幅 8 µs で受理した真ペア。下: E04、同じ窓幅で受理した真ペアと誤ペア。
+棒はそれぞれの分布の全標本で割った割合で、ビン幅が違うので確率密度ではない。
+E04 の真と誤は分母が違う。形を比べる図で、真偽の比率ではない。
+誤ペアは窓の端に向かって増える（偶発は時間差に対してほぼ一様なので、幅の広いビンほど多く入る）。
+
+---
+
+### 数値実験の条件
+
+<div class="results-box dense nowrap-first">
+<table>
+<tr><th>実験</th><th>確かめること</th><th>1 回の条件</th></tr>
+<tr><td>E01</td><td>遅延を設定どおりに生成できているか</td><td>信号 100,000 件（選別なし）</td></tr>
+<tr><td>E02</td><td>背景だけで生じる偶発ペアの数</td><td>背景の候補 各 200 Hz、1,000 s</td></tr>
+<tr><td>E03</td><td>信号だけのときの受理率</td><td>信号 100,000 件、各 64 µs の独立な区間</td></tr>
+<tr><td>E04</td><td>混在時の受理率・純度・誤ペア</td><td>信号 100 Hz、背景の候補 各 2,000 Hz、100 s</td></tr>
+</table>
+</div>
+
+<div class="simple-box dense">
+
+* $\tau = 4$ µs、乱数の種 42 / 43 / 44、窓幅 $W$ = 1, 2, 4, 8, 16, 32 µs
+* E01〜E03 は、実行前に決めた統計的な判定をすべて通過
+* E04 は決定的な整合条件を確認。理論値との一致判定は設けていない
+
+</div>
+
+Note:
+実行バッチは formal-v1（12 の生成実行、54 の窓別選別）。集計の正本は data/results/formal-v1/aggregate.json。
+背景の率は、即発同時計測とエネルギー条件を満たす候補の実効的な発生率。個々の槽の生のヒット率ではない。
+
+---
+
+### E04：全 6 窓の結果
+
+<div class="results-box dense nowrap-table numeric-table">
+<table>
+<tr><th>窓幅 W</th><th>真の受理</th><th>誤の受理</th><th>未検出</th><th>真の受理率</th><th>純度</th></tr>
+<tr><td>1 µs</td><td>6,733</td><td>1,281</td><td>23,243</td><td>22.46%</td><td>84.02%</td></tr>
+<tr><td>2 µs</td><td>11,820</td><td>2,582</td><td>18,156</td><td>39.43%</td><td>82.07%</td></tr>
+<tr><td>4 µs</td><td>18,841</td><td>5,049</td><td>11,135</td><td>62.85%</td><td>78.87%</td></tr>
+<tr><td>8 µs</td><td>25,549</td><td>9,908</td><td>4,427</td><td>85.23%</td><td>72.06%</td></tr>
+<tr><td>16 µs</td><td>28,489</td><td>19,373</td><td>1,487</td><td>95.04%</td><td>59.52%</td></tr>
+<tr><td>32 µs</td><td>28,186</td><td>37,861</td><td>1,790</td><td>94.03%</td><td>42.68%</td></tr>
+</table>
+</div>
+
+<p class="caption">3 回の合計（生成した信号 29,976 件、100 s × 3）。率は合計の分子 ÷ 合計の分母</p>
+
+Note:
+未検出は、生成した信号のうち正しいペアとして受理されなかった数。
+16 µs から 32 µs で、条件に合う真の対は 547 増えたのに、競合などで受理されなかった数がそれ以上に増え、真の受理は 303 件減った。
+
+---
+
+### モデルの仮定と限界
+
+<div class="simple-box dense">
+
+* 遅延は単一の指数分布（平均 4 µs）。実際の減速・逃失・複数の捕獲経路は入っていない
+* 検出効率は 1、時刻とエネルギーの測定誤差はなし
+* 背景は互いに独立なポアソン過程。時間差のある相関背景は入っていない
+* 即発同時計測は「両槽の時刻が完全に一致」。当時の回路の分解時間ではない
+* 率・エネルギー・時定数・窓幅は教育用の合成値で、1956 年の実測値や選別条件ではない
+* Geant4 による検出器応答は、今回の結果に含まれていない
+
+</div>
+
+Note:
+質問が出たときのための一覧。
+当時の選別の時間範囲は最大 17 µs（R2 p.103）。平均の遅延時間ではないので、モデルの 4 µs や窓幅の根拠にはしていない。
+
+---
+
+### 参考文献
+
+<div class="simple-box ref-list">
+
+* **R1** F. Reines, C. L. Cowan, Jr., <em>Detection of the Free Neutrino</em>, Physical Review 92, 830–831 (1953).
+* **R2** C. L. Cowan, Jr., F. Reines, F. B. Harrison, H. W. Kruse, A. D. McGuire, <em>Detection of the Free Neutrino: a Confirmation</em>, Science 124, 103–104 (1956).
+* **R3** F. Reines, C. L. Cowan, Jr., F. B. Harrison, A. D. McGuire, H. W. Kruse, <em>Detection of the Free Antineutrino</em>, Physical Review 117, 159–173 (1960).
+* **R4** F. Reines, <em>The Neutrino: From Poltergeist to Particle</em>, Nobel Lecture, 8 December 1995.
+* **R5** P. Vogel, J. F. Beacom, <em>Angular distribution of neutron inverse beta decay</em>, Physical Review D 60, 053003 (1999).
+* **R6** NIST, CODATA 2022 recommended values, electron mass energy equivalent in MeV.
+
+</div>
+
+Note:
+書誌・頁・参照先の正本は docs/physics_notes.md の参考文献。
+
+---
+
+### 再現の手順
+
+```bash
+# Install the locked dependencies and run the tests
+make install
+make test
+
+# Re-run the formal experiments E01-E04 into another directory
+.venv/bin/python -u scripts/run_formal_experiments.py --data-dir /tmp/cowan-reproduce
+
+# Regenerate the figures F3-F6 from the recorded results
+.venv/bin/python scripts/make_figures.py
+```
+
+<p class="caption">図は data/results/formal-v1 の集計から作る。生データの再生成は要らない</p>
+
+Note:
+既存の実行 ID は上書きしない。再実行は出力先を変える。
 
         </textarea>
       </section>

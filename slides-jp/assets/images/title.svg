@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!--
+    Title illustration of the talk: a hand-drawn schematic record of the two
+    scintillator tanks. One prompt pair (blue) and one delayed pair (orange)
+    share their times across both traces; the other pulses are unrelated.
+    It is a schematic, not measured or simulated data. The lower 192 px are
+    covered by the title band. No text, so no font is needed.
+  -->
+  <defs>
+    <filter id="wash" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#D9CBB0" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="#F6EFE2"/>
+  <g filter="url(#wash)">
+    <ellipse cx="250" cy="150" rx="300" ry="150" fill="#E3EDE7"/>
+    <ellipse cx="1010" cy="380" rx="330" ry="170" fill="#E3EDE7" opacity="0.9"/>
+    <ellipse cx="640" cy="250" rx="240" ry="120" fill="#EED6A6" opacity="0.45"/>
+  </g>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+
+  <!-- Time marks of the prompt and the delayed pair, and the gap between them -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M470 84V470" stroke="#2367B8" stroke-width="2.5" stroke-dasharray="2 9"/>
+    <path d="M760 84V470" stroke="#B9531D" stroke-width="2.5" stroke-dasharray="2 9"/>
+    <path d="M470 70V50M760 70V50M470 60H760" stroke="#3C5840" stroke-width="3.5"/>
+  </g>
+
+  <!-- Trace of the first tank -->
+  <path d="M0 210H90l4 -30c8 18 24 27.6 52 30H215l4 -55c8 33 24 50.6 52 55H330l4 -22c8 13.2 24 20.2 52 22H470l4 -40c8 24 24 36.8 52 40H610l4 -28c8 16.8 24 25.8 52 28H760l4 -120c8 72 24 110.4 52 120H930l4 -45c8 27 24 41.4 52 45H1060l4 -25c8 15 24 23 52 25H1170l4 -60c8 36 24 55.2 52 60H1280"
+        fill="none" stroke="#6A5A48" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M470 210l4 -40c8 24 24 36.8 52 40" fill="none" stroke="#2367B8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M760 210l4 -120c8 72 24 110.4 52 120" fill="none" stroke="#B9531D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Trace of the second tank -->
+  <path d="M0 430H150l4 -40c8 24 24 36.8 52 40H290l4 -24c8 14.4 24 22.1 52 24H470l4 -48c8 28.8 24 44.2 52 48H560l4 -62c8 37.2 24 57 52 62H760l4 -170c8 102 24 156.4 52 170H880l4 -26c8 15.6 24 23.9 52 26H1010l4 -50c8 30 24 46 52 50H1130l4 -30c8 18 24 27.6 52 30H1280"
+        fill="none" stroke="#6A5A48" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M470 430l4 -48c8 28.8 24 44.2 52 48" fill="none" stroke="#2367B8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M760 430l4 -170c8 102 24 156.4 52 170" fill="none" stroke="#B9531D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
