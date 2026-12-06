@@ -1,4 +1,4 @@
-"""Render slide figures F3–F6 from the completed formal experiment batch."""
+"""Render slide figures from a completed Python or E05 formal batch."""
 
 import argparse
 import csv
@@ -334,6 +334,71 @@ def figure_f6(output, results, experiment, windows, batch):
     save(fig, output, "F6_mixed_tradeoff")
 
 
+def figure_e05(output, data):
+    """Show the detector scale, all-event response and event-level acceptance."""
+    from matplotlib.colors import LogNorm
+    from matplotlib.patches import Rectangle
+
+    trials = data["runs"]
+    if [t["seed"] for t in trials] != [10501, 10502, 10503]:
+        raise ValueError("Expected the three E05 formal seeds")
+    stats, flow = data["prompt"], data["flow"]
+    n, k = stats["n"], stats["k"]
+    if n != 30000 or k != flow["prompt"] or sum(data["tank_classes"].values()) != n:
+        raise ValueError("Inconsistent formal E05 counts")
+    lo, hi = stats["wilson95"]
+    fig = layout("F7  陽電子から両槽の即発候補ができるまで",
+                 f"Geant4 11.4.3  |  標的内で一様・等方的に生成した 2 MeV の陽電子 {n:,} 件",
+                 f"{data['batch_id']}  ｜  槽への付与を観測量の代理とする  ｜  区間は乱数標本の統計的不確かさ")
+    geom = data["geometry"]
+    target, tank = geom["target_thickness_mm"], geom["tank_thickness_mm"]
+    ax = fig.add_axes([.06, .60, .37, .18])
+    ax.set_title("簡略検出器の断面（模式図）", loc="left", fontsize=17)
+    for start, width, color, label in [
+        (-tank-target/2, tank, BLUE, "左槽"), (-target/2, target, ORANGE, ""),
+        (target/2, tank, TEAL, "右槽"),
+    ]:
+        ax.add_patch(Rectangle((start, 0), width, 1, color=color))
+        ax.text(start + width/2, .5, label, ha="center", va="center", color="white")
+    ax.set_xlim(-tank-target/2, tank+target/2)
+    ax.set_ylim(-.3, 1.2)
+    ax.axis("off")
+    ax.text(.5, -.10, f"検出槽 {tank} mm  ／  水溶液標的 {target} mm  ／  検出槽 {tank} mm",
+            transform=ax.transAxes, ha="center", fontsize=13)
+
+    fig.text(.06, .47, f"即発候補あり   {k:,} / {n:,} 件", fontsize=21, weight="bold")
+    fig.text(.06, .40, f"{100*stats['fraction']:.2f}%    （95% 区間  {100*lo:.2f}–{100*hi:.2f}%）", color=TEAL)
+    for i, (label, key) in enumerate([("両槽に付与", "both_deposit"),
+                                      ("両槽で区間内に付与", "both_in_time"),
+                                      ("左右が同じビン", "same_bin"),
+                                      ("各槽 0.15〜0.50 MeV", "prompt")]):
+        fig.text(.065, .33-i*.055, label, fontsize=14)
+        fig.text(.40, .33-i*.055, f"{flow[key]:,} 件", ha="right", fontsize=14)
+    edges = np.asarray(data["energy_edges_mev"])
+    # Reserve one extra cell on each axis for exactly zero energy.
+    counts = np.zeros((len(edges), len(edges)), dtype=int)
+    counts[0, 0] = data["tank_classes"]["zero"]
+    counts[1:, 0] = data["axis_histograms"]["left_only"]
+    counts[0, 1:] = data["axis_histograms"]["right_only"]
+    for i, j, count in data["both_bins"]:
+        counts[i+1, j+1] = count
+    if counts.sum() != n:
+        raise ValueError("Incomplete E05 energy histogram")
+    hist_ax = fig.add_axes([.52, .24, .39, .55])
+    mesh_edges = np.r_[-edges[1], edges]
+    mesh = hist_ax.pcolormesh(mesh_edges, mesh_edges, np.ma.masked_equal(counts.T, 0),
+                              norm=LogNorm(vmin=1, vmax=counts.max()), cmap="viridis",
+                              rasterized=True)
+    hist_ax.set_title("イベントごとの全付与（両槽）", fontsize=17, loc="left")
+    hist_ax.set_xlabel("左槽の付与エネルギー [MeV]")
+    hist_ax.set_ylabel("右槽の付与エネルギー [MeV]")
+    hist_ax.grid(False)
+    fig.colorbar(mesh, cax=fig.add_axes([.925, .24, .014, .55]), label="件数 / ビン")
+    c = data["tank_classes"]
+    fig.text(.52, .12, f"ゼロ専用ビン   左のみ {c['left_only']:,} 件   右のみ {c['right_only']:,} 件   両方ゼロ {c['zero']:,} 件", fontsize=13)
+    save(fig, output, "F7_positron_response")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "data/results")
@@ -343,6 +408,9 @@ def main():
     args = parser.parse_args()
     set_style(args.font_family)
     data = read_json(args.results_dir / args.batch_id / "aggregate.json")
+    if data.get("experiment_id") == "E05":
+        figure_e05(args.output_dir, data)
+        return
     if (data["aggregation_version"], data["model"], data["tau_us"],
         data["seeds"], data["windows_us"], data["all_preregistered_checks_pass"]) != (
             "1.0.0", "python_ideal", 4.0, [42, 43, 44], [1, 2, 4, 8, 16, 32], True):

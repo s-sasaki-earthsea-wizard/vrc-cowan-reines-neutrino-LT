@@ -216,18 +216,12 @@ def analysis_bundle(args, source):
     return Bundle(derived, source.observed, source.truth)
 
 
-def provenance(raw, args, *, source=None):
-    """Record executed code, configuration and precise input artifact bytes."""
+def code_provenance(raw, sources):
+    """Record exact sources and save a reproducible copy of dirty code."""
     def git(*parts):
         return subprocess.check_output(["git", *parts], cwd=ROOT, text=True).strip()
 
     dirty = bool(git("status", "--porcelain"))
-    sources = [
-        *sorted((ROOT / "simulation/pylogic/src/cowan_reines").glob("*.py")),
-        Path(__file__).resolve(), ROOT / "pyproject.toml", ROOT / "uv.lock",
-        ROOT / "simulation/pylogic/pyproject.toml", ROOT / "docs/data_format.md",
-        ROOT / "docs/python_coincidence_model.md", ROOT / "docs/m1_03_generation.md",
-    ]
     result = {
         "command": [shlex.join(sys.orig_argv)],
         "git_commit": git("rev-parse", "HEAD"), "git_dirty": dirty,
@@ -244,6 +238,19 @@ def provenance(raw, args, *, source=None):
             dest = folder / "code" / path.relative_to(ROOT)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, dest)
+    return result
+
+
+def provenance(raw, args, *, source=None):
+    """Record executed code, configuration and precise input artifact bytes."""
+    sources = [
+        *sorted((ROOT / "simulation/pylogic/src/cowan_reines").glob("*.py")),
+        Path(__file__).resolve(), ROOT / "pyproject.toml", ROOT / "uv.lock",
+        ROOT / "simulation/pylogic/pyproject.toml", ROOT / "docs/data_format.md",
+        ROOT / "docs/python_coincidence_model.md", ROOT / "docs/m1_03_generation.md",
+    ]
+    result = code_provenance(raw, sources)
+    folder = raw / "source"
     if source is None:
         dest = folder / "config.json"
         shutil.copyfile(args.config, dest)
@@ -290,6 +297,21 @@ def output_paths(data_dir, run_id):
     return raw, results
 
 
+def publish_stages(raw_stage, res_stage, raw, results):
+    """Claim both output paths and publish the verified results last."""
+    claimed = []
+    try:
+        for path in (raw, results):
+            path.mkdir()
+            claimed.append(path)
+        raw_stage.rename(raw)
+        res_stage.rename(results)
+    except BaseException:
+        for path in reversed(claimed):
+            shutil.rmtree(path)
+        raise
+
+
 def publish(args, bundle, source=None):
     """Stage, validate and publish without overwriting an existing run.
 
@@ -314,17 +336,7 @@ def publish(args, bundle, source=None):
         verify = validate_bundle(raw_stage, res_stage)
         count = len(verify.summary["selections"])
         del verify
-        claimed = []
-        try:
-            for path in (raw, results):
-                path.mkdir()
-                claimed.append(path)
-            raw_stage.rename(raw)
-            res_stage.rename(results)
-        except BaseException:
-            for path in reversed(claimed):
-                shutil.rmtree(path)
-            raise
+        publish_stages(raw_stage, res_stage, raw, results)
     print(f"Published {bundle.metadata['run_id']}: {count} selections")
     print(f"Raw: {raw}\nResults: {results}")
 

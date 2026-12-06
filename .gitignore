@@ -35,6 +35,7 @@ simulation/geant4/CMakeCache.txt
 # Incomplete formal experiment result staging (publish only completed bundles)
 /data/results/.formal-*/
 /data/results/.m2-02-*/
+/data/results/.e05-*/
 simulation/geant4/output/
 *.root
 
