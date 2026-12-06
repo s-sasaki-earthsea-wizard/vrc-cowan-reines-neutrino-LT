@@ -389,6 +389,8 @@ def figure_e05(output, data):
     mesh = hist_ax.pcolormesh(mesh_edges, mesh_edges, np.ma.masked_equal(counts.T, 0),
                               norm=LogNorm(vmin=1, vmax=counts.max()), cmap="viridis",
                               rasterized=True)
+    hist_ax.axvline(0, color=GRAY, lw=0.8)
+    hist_ax.axhline(0, color=GRAY, lw=0.8)
     hist_ax.set_title("イベントごとの全付与（両槽）", fontsize=17, loc="left")
     hist_ax.set_xlabel("左槽の付与エネルギー [MeV]")
     hist_ax.set_ylabel("右槽の付与エネルギー [MeV]")
