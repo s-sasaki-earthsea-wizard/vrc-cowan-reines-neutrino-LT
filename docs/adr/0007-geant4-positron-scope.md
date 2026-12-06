@@ -1,7 +1,7 @@
 # ADR-0007: Geant4 の必須実験を陽電子の即発応答までとする
 
 - 日付: 2026-12-06
-- ステータス: Accepted（実験範囲について合意。Geant4 の実験は未実施）
+- ステータス: Accepted（E05 は正式 3 シードで検証済み、E06・E07 は未実施）。[E05 の検証報告](../e05_positron_response_results.md)
 - 更新対象: [ADR-0001 の実験優先度](0001-implementation-and-experiment-plan.md)、[ADR-0005 の発表範囲](0005-talk-goals-and-scope.md)
 
 ## 背景
