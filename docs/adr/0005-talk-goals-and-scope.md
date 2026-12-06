@@ -2,6 +2,7 @@
 
 - 日付: 2026-12-02
 - ステータス: Proposed（発表時間・実装優先順位は合意済み、構成の詳細は議論中）
+- 2026-12-06 の変更: 下記の決定案 3 を更新し、標準版の Geant4 パートは E05 の陽電子応答を目標とする。中性子応答とペア比較は余力があれば加える。[ADR-0007](0007-geant4-positron-scope.md)
 - 対応: [M0-05 / Issue #5](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/issues/5)
 - 関連: [ADR-0001](0001-implementation-and-experiment-plan.md)、[ADR-0002](0002-python-delayed-coincidence-model.md)、[ADR-0003](0003-common-data-format.md)
 - 正本: [発表目標](../project_overview.md) / [LT 構成](../talk_outline.md)
