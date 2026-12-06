@@ -18,6 +18,14 @@ Tool-specific guides (such as `CLAUDE.md`) supplement, but do not duplicate, the
 - C++: follow Geant4 examples (PascalCase classes, `f`-prefixed members).
 - HTML/JS: two-space indentation.
 
+## Slides
+
+- The deck is `slides-jp/index.html` (reveal.js 5.2.1, Markdown in a `<textarea>`), based on [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template). Follow [slides-jp/README.md](slides-jp/README.md) for the layout limits, components, math and SVG caveats, and how to measure the slides.
+- Do not edit `slides-jp/vendor/` (use `make update-reveal` and `make fonts`). Keep `slides-jp/styles/custom-style.css` identical to the template; rules that only this talk needs go in `slides-jp/styles/talk.css`.
+- After changing slide text, run `make fonts`, then check every slide in a browser (and `make pdf` when the PDF matters). Preview with `make serve`; no Node.js is needed for it.
+- Numbers on the slides come from `data/results/formal-v1/aggregate.json` and figures from `scripts/make_figures.py`; do not retype or redraw them by hand. Mark hand-drawn schematics as schematics, and items still to be checked against the primary sources with `【要確認】` in the speaker notes.
+- Credit third-party material in [NOTICE](NOTICE).
+
 ## Git and review
 
 - Use `feature/*`, `fix/*`, `refactor/*`; target `main` with PRs. Keep one major change per commit.
