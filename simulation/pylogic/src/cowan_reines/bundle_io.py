@@ -180,6 +180,22 @@ def _float(row, key, *, nullable=False):
     return validate_quantity(float(text), key)
 
 
+def read_transport_events(path):
+    """Yield the identifiers of completed positron calibration events."""
+    for row in read_rows(path, ("source_event_id", "capture_status", "capture_time_rel_us")):
+        _require(row["capture_status"] == "not_applicable" and row["capture_time_rel_us"] == "",
+                 "Unexpected E05 capture record")
+        yield _int(row, "source_event_id")
+
+
+def read_transport_deposits(path):
+    """Yield normalized v1 step deposits with their evaluation-only stage."""
+    columns = ("deposit_id", "source_event_id", "detector_id", "time_rel_us", "edep_mev", "stage")
+    for row in read_rows(path, columns):
+        yield (_int(row, "deposit_id"), _int(row, "source_event_id"), row["detector_id"],
+               _float(row, "time_rel_us"), _float(row, "edep_mev"), row["stage"])
+
+
 def energy_cuts_from_json(data, *, require_all=True):
     """Parse selection cuts and reject unsupported rule options."""
     names = {f.name for f in fields(EnergyCuts)}

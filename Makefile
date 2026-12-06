@@ -32,4 +32,4 @@ test:
 
 ## geant4-build: build the Geant4 detector response simulation via Docker
 geant4-build:
-	docker build -t cowan-reines-sim simulation/geant4
+	docker build --platform linux/arm64 -t cowan-reines-sim:11.4.3 simulation/geant4

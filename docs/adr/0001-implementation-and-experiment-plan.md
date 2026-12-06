@@ -2,6 +2,7 @@
 
 - 日付: 2026-11-29
 - ステータス: Proposed（実装・実験計画案。個別の物理モデルとパラメータは M0 で確定）
+- 2026-12-06 の変更: 以下は策定時の計画。Geant4 は E05 を必須、E06 と E07 を追加実験とし、M3〜M5 の範囲と工数を見直した。[ADR-0007](0007-geant4-positron-scope.md)
 - 関連資料: [実装・数値実験計画](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/blob/main/docs/implementation_plan.md)
 
 ## 背景
