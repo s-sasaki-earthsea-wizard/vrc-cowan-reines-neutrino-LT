@@ -116,3 +116,26 @@ Geant4 ビルドを Python 実装開始の条件にしない。Docker の調査�
 通常の sandbox では外部キャッシュ、ネットワーク、Git の書き込みが制限されるため、許可を得た環境で実行した。`npm ci` の監査出力には 41 件の指摘（low 1、moderate 9、high 28、critical 3）があり、非推奨・循環依存の警告も残る。依存更新・指摘の詳細調査は別タスクとし、外部への公開は行わない。
 
 この段階は環境 smoke test のみであり、信号生成・選別器、E01〜E04、Geant4、ブラウザでの表示・PDF、通常の install script を含むスライドのテスト、他 OS 上の実行は未検証。
+
+## 7. M2-05 スライド環境の置き換え
+
+2026-12-06（JST）、M2-05 のスライド下書きにあわせて、スライドの実行環境を [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) の `811d0cffb8994fed0600fe9b8f001eb8bf34d4ed` の構成に置き換えた。上記 §3 と §6 のスライドに関する記述（npm、Gulp、`package-lock.json`）は調査時・M1-01 時点の構成で、現行の手順は [slides-jp/README.md](../slides-jp/README.md) を参照。
+
+- reveal.js 5.1.0 のソース一式（`css/`、`js/`、`dist/`、`plugin/`、`test/`、`examples/`、`gulpfile.js`、`package.json`、`package-lock.json`）を外し、reveal.js 5.2.1 の npm の配布物の `dist/` と `plugin/` だけを `slides-jp/vendor/reveal.js/` に置いた。`scripts/update-reveal.sh` が integrity を照合して入れ直す。
+- preview は Gulp ではなく Python 3 の `http.server`（`make serve`、既定は 127.0.0.1:8000）。Node.js と npm は preview に使わない。`make install` は Python の依存関係だけを同期する。
+- フォント（Shippori Mincho B1、Zen Maru Gothic）は `scripts/subset-fonts.sh`（`make fonts`）で `index.html` の字に絞り、`slides-jp/vendor/fonts/` に同梱する。
+- PDF は decktape（`make pdf`）。Node.js はこの用途にだけ使う。`.mise.toml` の Node.js 24.23.0 は変更していない。
+- npm の依存を持たなくなったので、§6 に記録した `npm ci` の監査指摘 41 件の対象（開発用の依存）はリポジトリから無くなった。同梱した配布物そのものの監査は行っていない。
+
+| 実行した検証 | 結果 |
+| --- | --- |
+| `make install` | mise の Python 3.12.16、uv 0.9.18 で workspace を同期（npm は実行しない） |
+| `make test` | 399 件合格 |
+| `make serve PORT=8139` | `index.html`、`vendor/reveal.js/dist/reveal.js`、`styles/talk.css`、`assets/images/title.svg`、`vendor/fonts/ZenMaruGothic-Medium.woff2` が HTTP 200。確認後停止 |
+| `make fonts` | 4 つのサブセットを生成。`index.html` の字のうち、本文のフォント（Zen Maru Gothic）に無いのは自己紹介の絵文字だけ |
+| headless Chrome 158.0.8127.108 で全 31 枚を表示・計測 | 本文の下端は最大 635.9 px（上限 636 px）。横のはみ出し、SVG ラベルの重なり・24 px 未満、未読込の画像、未描画の数式はいずれも 0 件。エラーは `favicon.ico` の 404 だけ |
+| `PUPPETEER_EXECUTABLE_PATH=<手元の Chrome> make pdf` | decktape 3.16.1（Node.js 26.12.1 で起動）で 31 ページ、960 × 540 pt。同梱フォント以外は、自己紹介の絵文字（Apple Color Emoji）とコードブロック（Osaka-Mono）だけ |
+
+表示時の外部への要求は、数式の KaTeX 0.19.1（jsDelivr）と、reveal.js の sky テーマが `@import` する Google Fonts の CSS。後者のフォント（Quicksand、Open Sans）はテーマの上書きで使っておらず、読み込まれないことを確認した。外部への要求をすべて遮断して表示すると、31 枚とフッターは表示されるが、数式のある 8 枚で `$...$` が描画されずにそのまま出る。発表や書き出しはネットワークのある状態で行う。
+
+未検証: Puppeteer が自前でダウンロードする Chrome での PDF 書き出し（この Mac のキャッシュ `~/.cache/puppeteer` の Chrome は壊れていて起動しなかったため、手元の Chrome を指定した）、mise の Node.js 24.23.0 での decktape、`make update-reveal` の再実行、Linux など他の OS、VRChat の会場での表示。

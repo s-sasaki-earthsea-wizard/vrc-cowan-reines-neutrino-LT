@@ -1,0 +1,216 @@
+/*********************************************
+ * Additions for this talk (Cowan-Reines delayed coincidence)
+ *
+ * styles/custom-style.css is the theme of lt-slide-template and is kept
+ * identical to it, so that the template can be synced again. Rules that
+ * only this deck needs live here and are loaded after the theme.
+ *
+ * Diagram colours follow the figures made by scripts/make_figures.py:
+ * prompt = blue, delayed = orange. Shape tells them apart too (circle and
+ * diamond), so the colours are never the only cue.
+ *********************************************/
+
+:root {
+    --talk-prompt: var(--atlas-blue);
+    --talk-delayed: var(--atlas-orange);
+    --talk-accept: #1B7A6E;        /* 4.7:1 against the ground */
+}
+
+/* The title is 21 characters long: one line at 50 px, two at the theme's 54 px. */
+.reveal .title-band h1 {
+    font-size: 50px;
+}
+
+/*********************************************
+ * Full-slide figure plate
+ *
+ * The figures F3-F6 are 16:9 images that carry their own title, so each
+ * fills the slide. The neat line, the spacer and the footer are dropped;
+ * axis labels are small enough already.
+ *********************************************/
+
+.reveal .slides > section.figure-plate {
+    padding: 0;
+}
+
+.reveal .slides > section.figure-plate::before,
+.reveal .slides > section.figure-plate::after {
+    content: none;
+}
+
+.reveal .slides > section.figure-plate .slide-footer {
+    display: none;
+}
+
+.reveal .slides section img.plate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1280px;
+    height: 720px;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    background: #FFFFFF;
+    object-fit: contain;
+}
+
+/*********************************************
+ * A reaction written as a row of terms, each with its name and its role:
+ * .reaction > .term (.sym, .name, .role) and .op for "+" and the arrow.
+ *********************************************/
+
+.reveal .reaction {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.reveal .reaction .term {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 190px;
+}
+
+.reveal .reaction .sym,
+.reveal .reaction .op {
+    font-size: 64px;
+    line-height: 1.3;
+}
+
+.reveal .reaction .name {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.reveal .reaction .role {
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--atlas-ink-muted);
+}
+
+.reveal .reaction .term.prompt .sym,
+.reveal .reaction .term.prompt .name {
+    color: var(--talk-prompt);
+}
+
+.reveal .reaction .term.delayed .sym,
+.reveal .reaction .term.delayed .name {
+    color: var(--talk-delayed);
+}
+
+/*********************************************
+ * Boxes side by side
+ *********************************************/
+
+.reveal .box-row {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.reveal .box-row > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* Title line of a box in a row. */
+.reveal .box-title {
+    margin: 0;
+    font-family: var(--r-heading-font);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--atlas-forest);
+}
+
+.reveal .box-title.prompt {
+    color: var(--talk-prompt);
+}
+
+.reveal .box-title.delayed {
+    color: var(--talk-delayed);
+}
+
+/*********************************************
+ * A ratio written as a fraction in plain HTML (no KaTeX needed for
+ * Japanese terms): <span class="ratio"><span>..</span><span>..</span></span>
+ *********************************************/
+
+.reveal .ratio {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-size: 30px;
+    line-height: 1.35;
+}
+
+.reveal .ratio > span {
+    padding: 2px 10px;
+}
+
+.reveal .ratio > span + span {
+    border-top: 2px solid var(--atlas-ink);
+}
+
+/* "name = fraction" on one line. */
+.reveal .ratio-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+}
+
+/* A number the audience should take away. */
+.reveal .big-number {
+    font-family: var(--r-heading-font);
+    font-size: 1.5em;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--atlas-forest);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Right-aligned numeric columns of a result table. */
+.reveal .numeric-table table th:not(:first-child),
+.reveal .numeric-table table td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* A highlighted row of a result table. */
+.reveal .results-box table tr.mark td {
+    background: #F6E8C8;
+}
+
+/* Commands in the appendix. */
+.reveal .slides section pre {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+    box-shadow: none;
+}
+
+/* reveal.css gives the code min-height: 100%; with padding it would stick
+ * out of the pre and cover what follows. */
+.reveal .slides section pre code {
+    box-sizing: border-box;
+    min-height: 0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    max-height: none;
+}
+
+/* Long URLs in the reference slides may break anywhere. */
+.reveal .ref-list a,
+.reveal .link-list a {
+    overflow-wrap: anywhere;
+}

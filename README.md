@@ -6,7 +6,7 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 スライド本体は [reveal.js](https://github.com/hakimel/reveal.js) で構成し、
 [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) をベースにしている。
 
-**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・共通 v1 データの読み戻しを実装・検証済み。Geant4 の検出器応答は未実装。**
+**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・共通 v1 データの読み戻しを実装・検証済み。Python 優先版（30 分）のスライドの下書きを作成済み（史実の一部の確認と通しリハーサルは未実施）。Geant4 の検出器応答は未実装。**
 
 実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
 
@@ -28,6 +28,8 @@ Python の共通型、設定、入力検証、乱数系列の実装方針は [M1
 
 正式数値実験・統計判定は [M2-03 の結果](docs/m2_03_formal_experiments.md)、発表図・作図条件は [M2-04 の図の記録](docs/m2_04_presentation_figures.md) を参照。集計の正本は [formal-v1](data/results/formal-v1/aggregate.json)。
 
+スライドの構成、プレビュー・PDF 書き出しの手順、書き方の規約は [slides-jp/README.md](slides-jp/README.md) を参照。
+
 ## ドキュメントと Wiki の運用
 
 調査結果・設計メモ・ADR の詳細は `docs/` を正本とし、変更は PR でレビューする。[Wiki](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/wiki) は出典付きの要点と正本へのリンクを掲載する索引として運用する。
@@ -44,16 +46,16 @@ TODO — 発表の切り口、聞きどころを議論してから書く。
 ├── simulation/
 │   ├── pylogic/            # 遅延同時計測ロジック（Python、uv）
 │   └── geant4/              # 検出器応答シミュレーション（C++/CMake、Docker）
-├── scripts/                  # data/ の生成・スライド用図の生成（Python）
+├── scripts/                  # data/ の生成・スライド用図の生成（Python）、スライドのフォントと reveal.js の更新（sh）
 ├── data/                     # シミュレーション結果の要約データ
 ├── docs/                     # 構成メモ、物理メモ
-└── slides-jp/                # reveal.js スライド
+└── slides-jp/                # reveal.js スライド（reveal.js とフォントは vendor/ に同梱）
 ```
 
 ## 開発環境
 
 - Python 3.12（[uv](https://github.com/astral-sh/uv) で管理）
-- Node.js 24.23.0（M0-04 のスライド preview 検証版）
+- Node.js 24.23.0（スライドを PDF に書き出す decktape にだけ使う。preview には不要）
 - Geant4（`simulation/geant4/Dockerfile` でビルド予定。11.4.3 を候補とし M3-01 で固定）
 - [mise](https://mise.jdx.dev/) でツールチェーンのバージョンを管理（`.mise.toml`）
 
@@ -63,9 +65,11 @@ TODO — 発表の切り口、聞きどころを議論してから書く。
 
 ```bash
 mise install          # Python / Node.js / CMake / uv
-make install          # uv.lock と package-lock.json に従って依存関係を導入
+make install          # uv.lock に従って Python の依存関係を導入
 make test             # Python のテストを実行
-make serve            # http://127.0.0.1:8000 でスライドを preview
+make serve            # http://127.0.0.1:8000 でスライドを preview（Python 3 の http.server）
+make fonts            # スライドの文字を変えたあと、同梱フォントのサブセットを作り直す
+make pdf              # decktape で slides-jp/slides-jp.pdf に書き出す
 ```
 
 Python のみ作業する場合は、ルートで以下を実行する。通常のシェルの Python や uv 管理の別の Python ではなく、mise が選択した Python 3.12 を明示して使用する。
@@ -77,7 +81,7 @@ make test
 ```
 
 ルートプロジェクトは workspace member `cowan-reines` に依存するため、`--all-packages` は不要。依存関係を変更するときだけ `uv lock` でロックを更新してレビューする。
-Node.js の install script は preview のために無効化している。既存のスライド依存には npm audit の指摘が残っているため、preview はローカルに限定する（[環境整備の検証記録](docs/development_environment.md#6-m1-01-環境整備の検証記録)）。
+スライドは reveal.js 5.2.1 のビルド済みの配布物とフォントを `slides-jp/vendor/` に同梱しているので、preview に Node.js と npm は要らない。以前の npm と Gulp による構成（`package-lock.json`）は M2-05 で外した（[スライド環境の置き換えの記録](docs/development_environment.md#7-m2-05-スライド環境の置き換え)）。`make serve` は既定でループバック（127.0.0.1）だけに公開する。
 
 Geant4 のビルドは Docker で行う想定（詳細未確定）:
 
@@ -121,4 +125,5 @@ docker build -t cowan-reines-sim simulation/geant4
 
 ## その他
 
-本プロジェクトは [reveal.js](https://github.com/hakimel/reveal.js)（MIT License）を利用している。
+スライドは [reveal.js](https://github.com/hakimel/reveal.js)（MIT License）と [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template)（Apache License 2.0）を利用している。
+同梱している第三者の著作物（reveal.js、highlight.js、marked、フォント）とテンプレート由来の部分の条件は [NOTICE](NOTICE) を参照。

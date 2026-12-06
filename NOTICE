@@ -1,0 +1,78 @@
+vrc-cowan-reines-neutrino-LT
+
+This file lists the parts of this repository that come from other works.
+Each of them keeps its own terms. The license of the repository's own
+content is not stated in this file.
+
+--------------------------------------------------------------------------
+lt-slide-template (slide theme, build scripts, page skeleton)
+--------------------------------------------------------------------------
+https://github.com/s-sasaki-earthsea-wizard/lt-slide-template
+at commit 811d0cffb8994fed0600fe9b8f001eb8bf34d4ed
+Copyright 2026 Syota Sasaki
+Licensed under the Apache License, Version 2.0, or (at your option) any
+later version; see
+https://github.com/s-sasaki-earthsea-wizard/lt-slide-template/blob/811d0cffb8994fed0600fe9b8f001eb8bf34d4ed/LICENSE
+
+Copied without changes:
+  slides-jp/styles/custom-style.css
+  slides-jp/Makefile
+  scripts/subset-fonts.sh
+  scripts/update-reveal.sh
+Based on the template, with changes:
+  slides-jp/index.html   the page skeleton, the footer script and the two
+                         slides marked as the template's are kept; the
+                         other slides and the notes are written for this
+                         talk
+  Makefile               the targets serve, fonts, pdf and update-reveal
+
+--------------------------------------------------------------------------
+reveal.js (slides-jp/vendor/reveal.js)
+--------------------------------------------------------------------------
+https://github.com/hakimel/reveal.js
+reveal.js 5.2.1: the dist/ and plugin/ directories of its npm release,
+unmodified, copied by scripts/update-reveal.sh.
+Copyright (C) 2011-2024 Hakim El Hattab, http://hakim.se, and reveal.js
+contributors
+Licensed under the MIT License; see slides-jp/vendor/reveal.js/LICENSE.
+
+The plugins bundle two other libraries, whose licenses the same script
+copies from their npm releases:
+
+highlight.js 11.9.0 (in plugin/highlight)
+  https://github.com/highlightjs/highlight.js
+  Copyright (c) 2006, Ivan Sagalaev.
+  Licensed under the BSD 3-Clause License; see
+  slides-jp/vendor/reveal.js/LICENSE-highlight.js.txt.
+marked 4.3.0 (in plugin/markdown and plugin/notes)
+  https://github.com/markedjs/marked
+  Copyright (c) 2018+, MarkedJS
+  Copyright (c) 2011-2018, Christopher Jeffrey
+  Licensed under the MIT License; it also carries the license of the
+  original Markdown (Copyright (c) 2004, John Gruber). See
+  slides-jp/vendor/reveal.js/LICENSE-marked.md.
+
+--------------------------------------------------------------------------
+Fonts (slides-jp/vendor/fonts)
+--------------------------------------------------------------------------
+Shippori Mincho B1
+  Copyright 2021 The Shippori Mincho Project Authors
+  (https://github.com/fontdasu/ShipporiMincho)
+Zen Maru Gothic
+  Copyright 2021 The Zen Maru Gothic Project Authors
+  (https://github.com/googlefonts/zen-marugothic)
+Licensed under the SIL Open Font License, Version 1.1; see
+slides-jp/vendor/fonts/OFL-ShipporiMinchoB1.txt and OFL-ZenMaruGothic.txt.
+The files are subsets holding only the glyphs the slides use, made by
+scripts/subset-fonts.sh from the TTFs in https://github.com/google/fonts.
+
+--------------------------------------------------------------------------
+Images (slides-jp/assets/images/)
+--------------------------------------------------------------------------
+F3_*, F4_*, F5_* and F6_* are made by scripts/make_figures.py from the
+results in data/results/formal-v1. Their text is drawn as outlines of the
+font recorded in docs/m2_04_presentation_figures.md.
+title.svg is a schematic drawn for this talk; it holds no text.
+icon_circle.png and qrcode.png are carried over unchanged from
+lt-slide-template, whose NOTICE describes its images as samples from
+earlier talks that its license does not cover.

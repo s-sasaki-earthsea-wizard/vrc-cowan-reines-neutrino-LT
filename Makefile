@@ -1,13 +1,30 @@
-.PHONY: install serve test geant4-build
+.PHONY: install serve fonts pdf update-reveal test geant4-build
 
-## install: sync locked Python and slide dependencies
+# Where `make serve` listens; override on the command line, e.g. `make serve PORT=8080`.
+# HOST=0.0.0.0 exposes the deck to the local network. These use `=`, not `?=`, so a
+# HOST or PORT exported for another tool does not change where the deck is served.
+PORT = 8000
+HOST = 127.0.0.1
+
+## install: sync locked Python dependencies (the slides need no install)
 install:
 	mise exec -- sh -c 'uv sync --locked --python "$$(command -v python)"'
-	cd slides-jp && mise exec -- npm ci --ignore-scripts
 
-## serve: preview slides locally
+## serve: preview slides at http://127.0.0.1:8000 (PORT=, HOST= to change; Ctrl-C to stop)
 serve:
-	cd slides-jp && mise exec -- npm start -- --host 127.0.0.1
+	python3 -m http.server $(PORT) --bind $(HOST) --directory slides-jp
+
+## fonts: subset the vendored web fonts to the characters used in slides-jp/index.html
+fonts:
+	scripts/subset-fonts.sh
+
+## pdf: export the slides to slides-jp/slides-jp.pdf with decktape (DECKTAPE_ARGS to change its options)
+pdf:
+	$(MAKE) -C slides-jp slides-jp
+
+## update-reveal: vendor reveal.js's dist/ and plugin/ from its npm release into slides-jp/vendor/reveal.js
+update-reveal:
+	scripts/update-reveal.sh
 
 ## test: run pylogic unit tests
 test:

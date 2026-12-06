@@ -19,6 +19,9 @@ __pycache__/
 # Generated PDF
 slides-jp/*.pdf
 
+# Sources fetched by scripts/subset-fonts.sh and scripts/update-reveal.sh
+.cache/
+
 # Geant4 / CMake build artifacts
 simulation/geant4/build/
 simulation/geant4/CMakeFiles/
