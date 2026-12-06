@@ -76,3 +76,14 @@ title.svg is a schematic drawn for this talk; it holds no text.
 icon_circle.png and qrcode.png are carried over unchanged from
 lt-slide-template, whose NOTICE describes its images as samples from
 earlier talks that its license does not cover.
+
+--------------------------------------------------------------------------
+Geant4 (E05 transport and the B1 build check)
+--------------------------------------------------------------------------
+The E05 detector uses the Geant4 toolkit and its data libraries.
+The container builds the upstream B1 example as a smoke test.
+Geant4 version 11.4.3, source commit 2ee379e6843e55b9c6bbb835d2a2b03cc998fef0.
+Geant4 Software License:
+https://github.com/Geant4/geant4/blob/2ee379e6843e55b9c6bbb835d2a2b03cc998fef0/LICENSE
+Dataset references and acknowledgments:
+https://geant4.web.cern.ch/download/data_files_citations

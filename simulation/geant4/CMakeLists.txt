@@ -1,11 +1,14 @@
-# Cowan-Reines detector response simulation (Geant4).
-#
-# TODO: not yet implemented — placeholder for directory layout only.
-# Expected shape, to be filled in once the physics design is settled:
-#
-# cmake_minimum_required(VERSION 3.20)
-# project(CowanReinesSim)
-# find_package(Geant4 REQUIRED ui_all vis_all)
-# include(${Geant4_USE_FILE})
-# add_executable(cowan_reines_sim cowan_reines_sim.cc ${sources} ${headers})
-# target_link_libraries(cowan_reines_sim ${Geant4_LIBRARIES})
+cmake_minimum_required(VERSION 3.20)
+project(CowanReinesSim LANGUAGES CXX)
+find_package(Geant4 11.4.3 EXACT REQUIRED)
+include(GNUInstallDirs)
+add_executable(cowan_reines_sim cowan_reines_sim.cc
+  src/DetectorConstruction.cc src/PhysicsList.cc src/PrimaryGeneratorAction.cc
+  src/RunAction.cc src/ResponseActions.cc)
+target_include_directories(cowan_reines_sim PRIVATE include ${Geant4_INCLUDE_DIRS})
+target_compile_features(cowan_reines_sim PRIVATE cxx_std_17)
+target_compile_definitions(cowan_reines_sim PRIVATE
+  E05_MACRO="${CMAKE_INSTALL_FULL_DATADIR}/e05/run.mac")
+target_link_libraries(cowan_reines_sim PRIVATE ${Geant4_LIBRARIES})
+install(TARGETS cowan_reines_sim)
+install(FILES macros/run.mac DESTINATION ${CMAKE_INSTALL_DATADIR}/e05)

@@ -1,0 +1,11 @@
+*
+!CMakeLists.txt
+!cowan_reines_sim.cc
+!include/
+!include/**
+!src/
+!src/**
+!macros/
+!macros/**
+!Dockerfile
+!.dockerignore

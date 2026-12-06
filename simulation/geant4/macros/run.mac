@@ -1,3 +1,5 @@
-# Geant4 UI macro for batch runs.
-#
-# TODO: not yet implemented — placeholder for directory layout only.
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+/run/initialize
+/run/dumpCouples

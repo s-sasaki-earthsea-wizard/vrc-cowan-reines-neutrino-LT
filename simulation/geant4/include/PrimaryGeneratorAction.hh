@@ -1,4 +1,13 @@
-// Primary event generation: positron + neutron pair from inverse beta decay
-// (or antineutrino source, depending on which stage of the chain we simulate).
-//
-// TODO: not yet implemented — placeholder for directory layout only.
+#pragma once
+
+#include "G4ParticleGun.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
+
+class PrimaryGeneratorAction final : public G4VUserPrimaryGeneratorAction {
+public:
+  explicit PrimaryGeneratorAction(bool atRest);
+  void GeneratePrimaries(G4Event* event) override;
+private:
+  bool fAtRest;
+  G4ParticleGun fGun{1};
+};

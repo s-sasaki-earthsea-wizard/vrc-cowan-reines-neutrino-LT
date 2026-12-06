@@ -1,4 +1,13 @@
-// Physics processes needed: positron annihilation, neutron capture on Cd,
-// gamma transport/scintillation.
-//
-// TODO: not yet implemented — placeholder for directory layout only.
+#pragma once
+
+#include "G4VModularPhysicsList.hh"
+
+class RunAction;
+class PhysicsList final : public G4VModularPhysicsList {
+public:
+  PhysicsList();
+  void SetOutput(RunAction& output) { fOutput = &output; }
+  void ConstructProcess() override;
+private:
+  RunAction* fOutput = nullptr;
+};
