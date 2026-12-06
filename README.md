@@ -6,7 +6,7 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 スライド本体は [reveal.js](https://github.com/hakimel/reveal.js) で構成し、
 [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) をベースにしている。
 
-**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・共通 v1 データの読み戻しを実装・検証済み。Python 優先版（30 分）のスライドの下書きを作成済み（史実の一部の確認と通しリハーサルは未実施）。Geant4 の検出器応答は未実装。**
+**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・共通 v1 データの読み戻しを実装・検証済み。Python 優先版（30 分）のスライドの下書きを作成済み（史実の一部の確認と通しリハーサルは未実施）。Geant4 の陽電子即発応答（E05）も正式 3 シードで検証し、発表図 F7 を生成済み。**
 
 実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
 
@@ -52,11 +52,13 @@ TODO — 発表の切り口、聞きどころを議論してから書く。
 └── slides-jp/                # reveal.js スライド（reveal.js とフォントは vendor/ に同梱）
 ```
 
+E05 の成立割合・物理検算・発表図は [陽電子の即発応答の結果](docs/e05_positron_response_results.md) に記録した。
+
 ## 開発環境
 
 - Python 3.12（[uv](https://github.com/astral-sh/uv) で管理）
 - Node.js 24.23.0（スライドを PDF に書き出す decktape にだけ使う。preview には不要）
-- Geant4（`simulation/geant4/Dockerfile` でビルド予定。11.4.3 を候補とし M3-01 で固定）
+- Geant4 11.4.3（Ubuntu 24.04 / Linux arm64 の Docker バッチ）
 - [mise](https://mise.jdx.dev/) でツールチェーンのバージョンを管理（`.mise.toml`）
 
 環境調査・スモークテスト結果と未検証事項は [M0-04 の開発環境調査](docs/development_environment.md) と [ADR-0004](docs/adr/0004-development-environment.md) を参照。
@@ -83,10 +85,10 @@ make test
 ルートプロジェクトは workspace member `cowan-reines` に依存するため、`--all-packages` は不要。依存関係を変更するときだけ `uv lock` でロックを更新してレビューする。
 スライドは reveal.js 5.2.1 のビルド済みの配布物とフォントを `slides-jp/vendor/` に同梱しているので、preview に Node.js と npm は要らない。以前の npm と Gulp による構成（`package-lock.json`）は M2-05 で外した（[スライド環境の置き換えの記録](docs/development_environment.md#7-m2-05-スライド環境の置き換え)）。`make serve` は既定でループバック（127.0.0.1）だけに公開する。
 
-Geant4 のビルドは Docker で行う想定（詳細未確定）:
+Geant4 をビルドして公式 B1 の 3 イベントを確認する。E05 の実行・変換・再検証手順は [シミュレーションの手順](simulation/README.md) を参照。
 
 ```bash
-docker build -t cowan-reines-sim simulation/geant4
+make geant4-build
 ```
 
 ## 使い方

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "e05-v1-s10503",
+  "generation_statistics": null,
+  "selections": [
+    {
+      "selection_id": "w0",
+      "counts": {
+        "prompt_candidates": 1673,
+        "delayed_candidates": 0,
+        "rejected_candidates": 4021,
+        "eligible_pairs": 0,
+        "conflicts": 0,
+        "accepted_pairs": 0,
+        "generated_signal_events": null,
+        "eligible_true_pairs": null,
+        "eligible_false_pairs": null,
+        "true_pairs": null,
+        "false_pairs": null,
+        "missed_signal_events": null,
+        "false_by_category": {
+          "mixed_or_stage_mismatch": null,
+          "background_background": null,
+          "signal_background": null,
+          "different_signal_events": null
+        }
+      },
+      "metrics": {
+        "true_acceptance": {
+          "numerator": null,
+          "denominator": null,
+          "value": null,
+          "unit": "1"
+        },
+        "purity": {
+          "numerator": null,
+          "denominator": 0,
+          "value": null,
+          "unit": "1"
+        },
+        "false_pair_rate_hz": {
+          "numerator": null,
+          "denominator": null,
+          "value": null,
+          "unit": "Hz"
+        }
+      },
+      "validation": {
+        "has_unused_eligible_pair": false,
+        "truth_evaluation_status": "not_applicable",
+        "truth_unavailable_reason": "calibration_run"
+      }
+    }
+  ]
+}
