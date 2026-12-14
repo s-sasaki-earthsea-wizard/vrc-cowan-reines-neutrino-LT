@@ -1,4 +1,4 @@
-"""Render slide figures from a completed Python or E05 formal batch."""
+"""Render slide figures from the formal Python and Geant4 experiments."""
 
 import argparse
 import csv
@@ -401,6 +401,53 @@ def figure_e05(output, data):
     save(fig, output, "F7_positron_response")
 
 
+def figure_e06(output, data):
+    """Show the distribution of capture times and the capture-photon response."""
+    n = data["generated"]
+    groups = data["tank_counts"]
+    if sum(sum(group.values()) for group in groups.values()) != n:
+        raise ValueError("E06 tank classes do not cover all generated neutrons")
+    upper = min(1, max(sum(group.values()) for group in groups.values()) / n + .08)
+    energy = data["runs"][0]["conditions"]["energy_keV"]
+    fig = layout("中性子はいつ捕獲され、どの槽にエネルギーを渡すか",
+                 f"Geant4 11.4.3  ｜  標的内で一様・等方的に発生させた {energy:g} keV の中性子 {n:,} 件",
+                 "簡略検出器のシミュレーション  ｜  捕獲時刻は輸送の真値  ｜  槽への付与は閾値なし")
+    timing = fig.add_axes([.10, .22, .40, .52])
+    timing.set_title("捕獲時刻の累積分布", loc="left", fontsize=17, pad=14)
+    edges = data["capture_time_edges_us"]
+    for category, label, color in [
+        ("cadmium", "Cd 捕獲", BLUE),
+        ("other", "その他の捕獲", ORANGE),
+    ]:
+        distribution = data["capture_timing"][category]
+        if sum(distribution["bins"]) + distribution["overflow"] != sum(groups[category].values()):
+            raise ValueError("E06 timing histogram does not match the capture count")
+        timing.step(edges[1:], np.cumsum(distribution["bins"]) / n, where="post",
+                    label=label, color=color, lw=3)
+    timing.set(xscale="log", xlim=(edges[1], edges[-1]), ylim=(0, upper),
+               xlabel="生成から捕獲まで [µs]", ylabel="全生成に占める割合")
+    timing.set_xticks([.5, 1, 4, 16, 64, 256, 1024], ["0.5", "1", "4", "16", "64", "256", "1,024"])
+    timing.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    timing.legend(loc="upper left")
+
+    response = fig.add_axes([.66, .22, .27, .52])
+    response.set_title("捕獲ガンマ線による槽への付与", loc="left", fontsize=17, pad=14)
+    categories = ("uncaptured", "other", "cadmium")
+    no_deposits = np.array([groups[key]["none"] for key in categories])
+    one_tank = np.array([groups[key]["left"] + groups[key]["right"] for key in categories])
+    both_tanks = np.array([groups[key]["both"] for key in categories])
+    response.barh(categories, no_deposits / n, color="#c7d1da", label="付与ゼロ")
+    response.barh(categories, one_tank / n, left=no_deposits / n, color="#74628c", label="片槽のみ")
+    response.barh(categories, both_tanks / n, left=(no_deposits + one_tank) / n,
+                  color=TEAL, label="両槽")
+    response.set_yticks(range(len(categories)), ["未捕獲", "その他の捕獲", "Cd 捕獲"])
+    response.set(xlim=(0, upper), xlabel="全生成に占める割合")
+    response.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    response.yaxis.grid(False)
+    response.legend(loc="lower center", ncol=3, bbox_to_anchor=(.5, -.26), fontsize=11)
+    save(fig, output, "F7b_neutron_capture")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "data/results")
@@ -412,6 +459,9 @@ def main():
     data = read_json(args.results_dir / args.batch_id / "aggregate.json")
     if data.get("experiment_id") == "E05":
         figure_e05(args.output_dir, data)
+        return
+    if data.get("experiment_id") == "E06":
+        figure_e06(args.output_dir, data)
         return
     if (data["aggregation_version"], data["model"], data["tau_us"],
         data["seeds"], data["windows_us"], data["all_preregistered_checks_pass"]) != (
