@@ -1,6 +1,7 @@
 *
 !CMakeLists.txt
 !cowan_reines_sim.cc
+!cowan_reines_neutron.cc
 !include/
 !include/**
 !src/

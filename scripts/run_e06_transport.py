@@ -1,0 +1,65 @@
+"""Run serial E06 neutron transport and save the native output."""
+
+import argparse
+import json
+import shlex
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+
+def run(seed, count, output, image):
+    """Publish only completed transport with its conditions and image provenance."""
+    if min(seed, count) < 1 or max(seed, count) > 2**31 - 1:
+        raise ValueError("Seed and count must be positive 32-bit integers")
+    if output.exists():
+        raise FileExistsError(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    image_id = subprocess.check_output(
+        ["docker", "image", "inspect", "--format", "{{.Id}}", image], text=True,
+    ).strip()
+    start = time.monotonic()
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".e06-") as tmp:
+        stage = Path(tmp).resolve()
+        native = stage / "native"
+        native_args = ["cowan_reines_neutron", str(seed), str(count), "/data/native"]
+        cmd = [
+            "docker", "run", "--rm", "--network", "none",
+            "--mount", f"type=bind,src={stage},dst=/data", "--entrypoint", "sh",
+            image_id, "-ec", '"$@" && cp -r /opt/e05-build /data/native/build',
+            "e06", *native_args,
+        ]
+        log = stage / "transport.log"
+        with log.open("wb") as stream:
+            proc = subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT)
+        if proc.returncode:
+            print(log.read_text(errors="replace")[-6000:], file=sys.stderr)
+            raise RuntimeError(f"Transport failed with exit status {proc.returncode}")
+        conditions = json.loads((native / "conditions.json").read_text())
+        if (conditions["seed"], conditions["completed"]) != (seed, count):
+            raise ValueError("Transport completion manifest mismatch")
+        log.rename(native / log.name)
+        elapsed = time.monotonic() - start
+        execution = {
+            "image_id": image_id,
+            "image_tag": image,
+            "elapsed_s": elapsed,
+            "command": shlex.join([Path(sys.executable).name, *sys.argv]),
+            "native_command": shlex.join(native_args),
+        }
+        (native / "execution.json").write_text(json.dumps(execution, indent=2) + "\n")
+        output.mkdir()
+        native.replace(output)
+    print(f"Completed {count} neutron events, seed {seed}, in {elapsed:.2f} s: {output}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("seed", type=int)
+    parser.add_argument("count", type=int)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--image", default="cowan-reines-e06:11.4.3")
+    args = parser.parse_args()
+    run(args.seed, args.count, args.output, args.image)
