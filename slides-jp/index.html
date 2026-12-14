@@ -137,6 +137,152 @@ Geant4 による検出器応答は今回は扱わない（未実装。Python 優
 
 <!-- .slide: data-chapter="歴史" -->
 
+### ベータ崩壊の謎：電子のエネルギーがそろわない
+
+<div class="two-column">
+<div class="column-figure">
+<svg class="diagram" viewBox="0 0 540 372" width="540" height="372" role="img" aria-label="ベータ崩壊で出る電子のエネルギー分布の模式図。電子だけが出るなら最大値の位置に一本の線が立つはずだが、実際は 0 から最大値まで連続に広がる">
+<defs>
+<marker id="beta-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<path d="M60 300C100 190 150 120 210 120S360 230 420 300Z" fill="#E3EDE7" stroke="#3C5840" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M420 300V76" fill="none" stroke="#6A5A48" stroke-width="4" stroke-dasharray="10 7"/>
+<g fill="none" stroke="#6A5A48" stroke-width="2.5">
+<path d="M60 300H520"/>
+<path d="M60 300V36" marker-end="url(#beta-arrow)"/>
+<path d="M420 300V312"/>
+</g>
+<g font-size="24" fill="#6A5A48">
+<text x="74" y="30">電子の数</text>
+<text x="520" y="366" text-anchor="end">電子のエネルギー →</text>
+<text x="60" y="332" text-anchor="middle">0</text>
+<text x="420" y="332" text-anchor="middle">最大値</text>
+<text x="408" y="66" text-anchor="end">予想：ここに 1 本だけ</text>
+</g>
+<text x="200" y="104" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">観測：連続した分布</text>
+</svg>
+<p class="caption small">模式図（実測データではない）</p>
+</div>
+<div class="column-text">
+<div class="simple-box dense">
+
+* 原子核が電子を出して、別の原子核に変わる（**ベータ崩壊**）
+* 出てくるのが電子だけなら、電子のエネルギーは**毎回同じ**になるはず
+* 実際は、0 から最大値まで**ばらばら**
+
+</div>
+<div class="highlight-box dense">
+
+足りない分のエネルギーは、どこへ？
+ボーアは、原子核の中では**エネルギー保存則が成り立たない**可能性まで考えた
+
+</div>
+</div>
+</div>
+
+<p class="caption">出典: R4、R7</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+ベータ崩壊の電子のエネルギーが一定でなく、連続したスペクトルになることが 1930 年当時の大きな謎だった。
+始めと終わりの原子核のエネルギー差は決まっているので、電子だけが出るなら電子のエネルギーは一つの値に決まるはず（二体崩壊）。
+ボーアは、原子核の領域ではエネルギー保存則を捨てる可能性まで考えていた（R4 が Bohr, J. Chem. Soc. 349 (1932) を引いて紹介）。
+図は形だけの模式図。特定の核種のスペクトルではない。
+連続スペクトルを熱量測定で確かめた Ellis と Wooster の論文（Proc. R. Soc. A 117, 109 (1927)）は書誌だけ確認した。本文は未読なので、スライドの出典にはしていない。
+
+---
+
+### パウリの「窮余の策」（1930 年）
+
+<svg class="diagram" viewBox="0 0 1152 236" width="1152" height="236" role="img" aria-label="パウリの案の模式図。原子核が別の原子核に変わるとき、電子と一緒に見えない粒子も出ると考える。二つで分けるエネルギーの合計は毎回同じで、分け方が毎回ちがう">
+<defs>
+<marker id="pauli-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E2A24"/></marker>
+<marker id="pauli-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<g fill="#EED6A6" stroke="#6A5A48" stroke-width="2.5">
+<circle cx="80" cy="110" r="46"/>
+<circle cx="290" cy="110" r="46"/>
+</g>
+<g font-size="24" text-anchor="middle" fill="#2E2A24">
+<text x="80" y="118">原子核</text>
+<text x="290" y="118">原子核</text>
+<text x="80" y="188">崩壊の前</text>
+<text x="290" y="188">崩壊の後</text>
+</g>
+<path d="M134 110H226" fill="none" stroke="#2E2A24" stroke-width="3.5" marker-end="url(#pauli-ink)"/>
+<path d="M332 90L444 54" fill="none" stroke="#2E2A24" stroke-width="3.5" marker-end="url(#pauli-ink)"/>
+<path d="M332 130L444 166" fill="none" stroke="#6A5A48" stroke-width="3.5" stroke-dasharray="8 7" marker-end="url(#pauli-muted)"/>
+<circle cx="466" cy="48" r="16" fill="#3C5840"/>
+<circle cx="466" cy="172" r="16" fill="#FCF8F0" stroke="#6A5A48" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="494" y="57" font-size="26" font-weight="700" fill="#3C5840">電子</text>
+<text x="494" y="181" font-size="26" font-weight="700" fill="#6A5A48">見えない粒子</text>
+<path d="M710 46V36H1140V46" fill="none" stroke="#3C5840" stroke-width="2.5"/>
+<text x="925" y="26" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">合計はいつも同じ、分け方は毎回ちがう</text>
+<g stroke-width="2.5">
+<g fill="#E3EDE7" stroke="#3C5840">
+<rect x="710" y="54" width="320" height="34"/>
+<rect x="710" y="100" width="120" height="34"/>
+<rect x="710" y="146" width="230" height="34"/>
+</g>
+<g fill="#FCF8F0" stroke="#6A5A48" stroke-dasharray="6 5">
+<rect x="1030" y="54" width="110" height="34"/>
+<rect x="830" y="100" width="310" height="34"/>
+<rect x="940" y="146" width="200" height="34"/>
+</g>
+</g>
+<g font-size="24" fill="#2E2A24">
+<rect x="710" y="200" width="26" height="26" fill="#E3EDE7" stroke="#3C5840" stroke-width="2.5"/>
+<text x="746" y="222">電子</text>
+<rect x="840" y="200" width="26" height="26" fill="#FCF8F0" stroke="#6A5A48" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="876" y="222">見えない粒子</text>
+</g>
+</svg>
+
+<div class="box-row">
+<div class="simple-box dense"><p class="box-title">エネルギー</p><p>見えない粒子と分け合うので、電子のエネルギーは毎回ちがう。だから<strong>連続した分布</strong>になる</p></div>
+<div class="simple-box dense"><p class="box-title">スピン（角運動量）</p><p>見えない粒子に<strong>スピン 1/2</strong> を持たせると、角運動量の勘定も合う</p></div>
+</div>
+
+<p class="caption">パウリは「中性子」と呼んだ。いまのニュートリノ（出典: R7、R4）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+1930 年 12 月 4 日、パウリはテュービンゲンの会合に集まった研究者たちへ手紙を送った（「親愛なる放射能の紳士淑女の皆さん」で始まる）。
+手紙では、電気的に中性でスピン 1/2 の軽い粒子が原子核から電子と一緒に出て、二つのエネルギーの和が一定になる、と考えた。これで連続スペクトルが説明できる。
+手紙そのものの言葉では、救いたかったのは「エネルギー定理」と「統計の交換定理」。後者は N と Li-6 の原子核の「間違った」統計の問題。スライドでは、いまの言い方で角運動量（スピン）の勘定とした。
+パウリ自身、「窮余の策」で、すぐには発表しなかった。手紙では、そんな粒子がいればとっくに見つかっていたはずだ、とも書いている。
+パウリの呼び名は「中性子」。チャドウィックがいまの中性子を発見したあと、フェルミが「ニュートリノ」と呼び直した（R4 の脚注）。
+いまの言葉で書くと、中性子のベータ崩壊は n → p + e⁻ + 電子反ニュートリノ。
+出典: R7（CERN Pauli Archive の手紙の写し）、R4。
+
+---
+
+### 見つける方法は「ない」？
+
+<div class="box-row">
+<div class="simple-box"><p class="box-title">反応の起こりやすさ</p><p>断面積は <span class="big-number">$10^{-44}\ \mathrm{cm}^2$</span> 程度</p><p class="dense">ベーテとパイエルス（1934 年）</p></div>
+<div class="simple-box"><p class="box-title">どれだけ素通りする？</p><p>液体水素の中を</p><p><span class="big-number">約 1000 光年</span></p><p class="dense">進んで、やっと 1 回反応する程度</p></div>
+</div>
+
+<div class="highlight-box dense">
+
+二人の結論は「実際に観測する方法はない」。パウリも「検出できない粒子を仮定してしまった」と語ったという
+
+</div>
+
+<p class="caption">出典: R4（ベーテとパイエルスの論文 Nature 133, 532 (1934) とパウリの発言は、R4 の引用による）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+フェルミの理論（1934 年）の直後、ベーテとパイエルスが、数 MeV のニュートリノが物質と反応する断面積を 10⁻⁴⁴ cm² 程度と見積もった。
+R4 によれば、平均自由行程は液体水素で約 1000 光年。それで「実際に観測する方法はない」と結論した。
+桁の確認: 液体水素の陽子の数密度は約 4×10²² 個/cm³。断面積 10⁻⁴⁴ cm² なら平均自由行程は約 2×10²¹ cm（数千光年）で、R4 の「約 1000 光年」と同じ桁。
+パウリの発言は、カリフォルニア工科大学を訪れたときのものとして R4 が紹介している。
+理論はベータ崩壊をうまく説明し、存在は広く信じられた。でも証拠はすべて「崩壊の現場」で得たもので、離れた場所で自由なニュートリノが物質と反応するところを見た人はいなかった（R4）。だから、ライネスとコーワンは直接の検出を目指した。
+ベーテとパイエルスの原論文は未読。R4 の引用に頼っている。
+
+---
+
 ### 提案から検出まで
 
 <svg class="diagram" viewBox="0 0 1152 300" width="1152" height="300" role="img" aria-label="年表。1930 年パウリの提案、1934 年フェルミの理論、1953 年ハンフォードの先行実験、1956 年サバンナリバーでの確証、1960 年の詳細報告">
@@ -191,30 +337,57 @@ Note:
 パウリはベータ崩壊でエネルギーと運動量の保存を守るために未観測の粒子を提案し、フェルミがベータ崩壊の理論に組み込んだ。
 1953 年のハンフォードは先行実験、1956 年のサバンナリバーで検出を確証（Science 誌、1956 年 7 月 20 日）。1960 年の詳細報告では題も antineutrino。
 ライネスは 1995 年にノーベル物理学賞（R4 はその受賞講演）。
-出典: R1、R2、R3、R4。
-【要確認】1930 年と 1934 年の年は物理メモ（正本）に記載がない。R4 で確かめてから確定する。
+出典: R1、R2、R3、R4、R7。
+1930 年はパウリの手紙の日付（1930 年 12 月 4 日、R7）。1934 年はフェルミのベータ崩壊の理論（Z. Physik 88, 161 (1934)。R2 と R4 の文献欄）。
 
 ---
 
-### 1953 年と 1956 年、何を変えた？
+### 素通りする粒子を、どう捕まえる？
 
-<div class="results-box dense">
-<table>
-<tr><th></th><th>1953 年 ハンフォード</th><th>1956 年 サバンナリバー</th></tr>
-<tr><td>標的と検出器</td><td>Cd 入りの液体シンチレータが、標的と検出器を兼ねる</td><td>水に CdCl<sub>2</sub> を溶かした標的槽と、液体シンチレータの検出槽を分ける</td></tr>
-<tr><td>手掛かり</td><td>時間差のある 2 つのパルス</td><td>時間差に加えて、標的の<strong>両側の槽の同時信号</strong>とエネルギー</td></tr>
-<tr><td>結果</td><td>微弱な信号。背景に対して確証に至らず</td><td>複数の対照測定で信号の起源を検証し、検出を確証</td></tr>
-</table>
+<svg class="diagram" viewBox="0 0 1152 190" width="1152" height="190" role="img" aria-label="原子炉から大量の反ニュートリノが出て、水の標的と検出槽を通り抜ける。ほとんどは素通りし、ごくまれに一つが反応する">
+<defs>
+<marker id="catch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+<g id="catch-flash" stroke-width="3.5" stroke-linecap="round"><path d="M0 -10V-22M0 10V22M-10 0H-22M10 0H22M-7 -7L-15.5 -15.5M7 -7L15.5 -15.5M-7 7L-15.5 15.5M7 7L15.5 15.5"/><circle r="6" stroke="none"/></g>
+</defs>
+<rect x="10" y="30" width="180" height="130" rx="10" fill="#E7DCC8" stroke="#6A5A48" stroke-width="2.5"/>
+<text x="100" y="92" font-size="28" font-weight="700" text-anchor="middle" fill="#2E2A24">原子炉</text>
+<text x="100" y="128" font-size="24" text-anchor="middle" fill="#2E2A24">核分裂</text>
+<rect x="600" y="30" width="200" height="130" rx="6" fill="#E3EDE7" stroke="#3C5840" stroke-width="3"/>
+<text x="700" y="20" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">水の標的と検出槽</text>
+<g fill="none" stroke="#6A5A48" stroke-width="2.5" marker-end="url(#catch-arrow)">
+<path d="M200 50H1130"/>
+<path d="M200 72H1130"/>
+<path d="M200 118H1130"/>
+<path d="M200 140H1130"/>
+<path d="M200 95H668"/>
+</g>
+<use href="#catch-flash" x="700" y="95" stroke="#3C5840" fill="#3C5840"/>
+<text x="1130" y="24" font-size="24" text-anchor="end" fill="#6A5A48">ほとんどは素通り</text>
+<text x="700" y="186" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">ごくまれに反応</text>
+</svg>
+
+<div class="box-row">
+<div class="simple-box dense"><p class="box-title">数を増やす</p><p>原子炉のそば。$1.2\times10^{13}$ 個/cm²/s が通る</p></div>
+<div class="simple-box dense"><p class="box-title">相手を増やす</p><p>大量の水を並べる（陽子が反応の相手）</p></div>
+<div class="simple-box dense"><p class="box-title">見分ける</p><p>反応だけが残す<strong>目印</strong>で、背景の中から選ぶ</p></div>
 </div>
 
-<p class="caption">出典: R1、R2、R3、R4（文献は Appendix）</p>
+<div class="highlight-box dense">
+
+それでも、とらえた反応は **1 時間に約 3 回**（1956 年、二つの標的の合計）
+
+</div>
+
+<p class="caption">模式図。粒子束は 1956 年の検出器の位置での値（出典: R3、R4）</p>
 
 Note:
-持ち時間 2:00。
-1953 年は「時間差のある 2 つのパルス」だけが手掛かりで、背景に埋もれた。
-1956 年は標的と検出器を分け、標的を両側から挟む槽の同時信号とエネルギーを条件に加えた。
-このあと説明する「二種類の同時」は、この作り直しで得た手掛かり。
-二つの実験は装置も選別条件も単位も違うので、計数率どうしを比べて優劣を言わない。
+持ち時間: 未配分（全体の時間調整で決める）。
+一つ一つは素通りしても、数を増やせば反応は起きる。反応の数は「通り抜ける数 × 反応の相手の数 × 反応の起こりやすさ」で決まる。
+原子炉では、核分裂でできた原子核がベータ崩壊し、電子反ニュートリノを大量に出す。
+1956 年の検出器の位置（炉心から約 11 m）での粒子束は 1.2×10¹³ 個/cm²/s（R4）。
+ライネスとコーワンは、はじめ核爆発を線源に考えていた。遅延同時計測の目印で背景を大きく減らせると気づいて、原子炉に切り替えた（R4、1952 年 10 月 4 日のフェルミ宛ての手紙）。
+それでも、反応として数えられたのは二つの標的の合計で約 3.0 ± 0.2 回/時（R3 Abstract、R4）。
+三つ目の「目印」が、このあと話す時間差と、両側の槽の同時信号。
 
 ---
 
@@ -309,7 +482,248 @@ Note:
 
 ---
 
-### 1956 年型の検出器
+### 1953 年：時間差だけでは、見分けられなかった
+
+<svg class="diagram" viewBox="0 0 1152 306" width="1152" height="306" role="img" aria-label="1953 年の検出器の模式図。原子炉のそばに大きな槽が一つあり、標的と検出器を兼ねる。反ニュートリノの反応も、宇宙線が起こす事象も、一度光って少し遅れてもう一度光るので、記録の形が同じになる">
+<defs>
+<marker id="h53-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+<g id="h53-flash" stroke-width="3" stroke-linecap="round"><path d="M0 -8V-17M0 8V17M-8 0H-17M8 0H17M-5.5 -5.5L-12 -12M5.5 -5.5L12 -12M-5.5 5.5L-12 12M5.5 5.5L12 12"/></g>
+</defs>
+<rect x="10" y="110" width="130" height="110" rx="10" fill="#E7DCC8" stroke="#6A5A48" stroke-width="2.5"/>
+<text x="75" y="173" font-size="26" font-weight="700" text-anchor="middle" fill="#2E2A24">原子炉</text>
+<g fill="none" stroke="#6A5A48" stroke-width="2.5" marker-end="url(#h53-arrow)">
+<path d="M148 150H262"/>
+<path d="M148 180H262"/>
+</g>
+<rect x="276" y="60" width="300" height="220" rx="24" fill="#E3EDE7" stroke="#3C5840" stroke-width="3"/>
+<g fill="#6A5A48">
+<rect x="262" y="90" width="12" height="22" rx="3"/>
+<rect x="262" y="160" width="12" height="22" rx="3"/>
+<rect x="262" y="230" width="12" height="22" rx="3"/>
+<rect x="578" y="90" width="12" height="22" rx="3"/>
+<rect x="578" y="160" width="12" height="22" rx="3"/>
+<rect x="578" y="230" width="12" height="22" rx="3"/>
+</g>
+<text x="426" y="44" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">一つの大きな槽</text>
+<text x="426" y="266" font-size="24" text-anchor="middle" fill="#2E2A24">標的 ＝ 検出器</text>
+<circle cx="340" cy="150" r="8" fill="#2367B8"/>
+<use href="#h53-flash" x="340" y="150" stroke="#2367B8"/>
+<path d="M376 196L388 208L376 220L364 208z" fill="#B9531D"/>
+<text x="356" y="114" font-size="24" font-weight="700" text-anchor="middle" fill="#2E2A24">反応</text>
+<path d="M540 0L494 112" fill="none" stroke="#2E2A24" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#h53-arrow)"/>
+<circle cx="488" cy="130" r="8" fill="#2367B8"/>
+<use href="#h53-flash" x="488" y="130" stroke="#2367B8"/>
+<path d="M512 190L524 202L512 214L500 202z" fill="#B9531D"/>
+<text x="560" y="26" font-size="24" font-weight="700" fill="#2E2A24">宇宙線</text>
+<text x="656" y="96" font-size="24" font-weight="700" fill="#2E2A24">反応</text>
+<text x="656" y="206" font-size="24" font-weight="700" fill="#2E2A24">宇宙線</text>
+<g fill="none" stroke-width="3.5" stroke-linejoin="round">
+<path d="M770 100H1130M770 210H1130" stroke="#2E2A24"/>
+<path d="M820 100l4 -50c6 30 18 46 42 50" stroke="#2367B8"/>
+<path d="M960 100l4 -58c6 34 18 52 42 58" stroke="#B9531D"/>
+<path d="M850 210l4 -50c6 30 18 46 42 50" stroke="#2367B8"/>
+<path d="M1010 210l4 -58c6 34 18 52 42 58" stroke="#B9531D"/>
+</g>
+<path d="M770 262H1080" fill="none" stroke="#6A5A48" stroke-width="2" marker-end="url(#h53-arrow)"/>
+<text x="1146" y="270" font-size="24" text-anchor="end" fill="#6A5A48">時刻</text>
+<text x="950" y="300" font-size="24" font-weight="700" text-anchor="middle" fill="#B9531D">記録の形は、同じ</text>
+</svg>
+
+<div class="simple-box dense">
+
+* どちらも「光って、少し遅れてもう 1 回」。槽が一つで、**どこで光ったか**も使えない
+* 原子炉と無関係な背景（宇宙線由来）が大きく、炉の有無による差は 0.4 ± 0.2 回/分
+
+</div>
+
+<p class="caption">1953 年、ハンフォード。Cd 入り液体シンチレータ 300 L と光電子増倍管 90 本。模式図（出典: R1、R2、R4）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+1953 年の検出器は、Cd を溶かした液体シンチレータの大きな槽が一つ。液体の水素が反応の相手で、同じ液体が光って信号も出す（標的＝検出器）。
+手掛かりは、時間差のある 2 つのパルスとそのエネルギー。設計の段階で、事象の位置にはあまり敏感でないと書いている（R4 に引用された 1952 年 10 月 4 日の手紙）。
+遮蔽のために数百トンの鉛を積み直したが、原子炉と無関係な背景が大きかった。帰ってから地下で試験して、背景が宇宙線由来だと確かめた（R4）。
+宇宙線がどうやって遅延ペアに似た事象を作ったか（たとえば宇宙線ミューオンの原子核捕獲で出る速い中性子）は、R4 では候補として挙げられているだけ。図では仕組みを描かず、「宇宙線が起こす事象」とした。
+原子炉の運転時と停止時の差は 0.41 ± 0.20 count/min（R1 p.831。R4 では 0.4 ± 0.2 events/min）。信号の痕跡はあったが、確証には届かなかった（R2 の冒頭は「おそらく同定できた」という書き方）。
+右の波形は説明用の模式図で、実測の波形ではない。
+
+---
+
+### 1956 年：「どこで光ったか」も手掛かりにする
+
+<svg class="diagram" viewBox="0 0 1152 314" width="1152" height="314" role="img" aria-label="1956 年の検出器の積層で起きる三つの場合。反ニュートリノの反応では、標的の両側の検出槽が同時に光り、数マイクロ秒後にもう一度光るので候補にする。外から来たガンマ線などは片側の槽だけを光らせるので候補にしない。突き抜ける宇宙線は三つの検出槽を同時に光らせるので除く">
+<defs>
+<marker id="sr56-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E2A24"/></marker>
+<marker id="sr56-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2367B8"/></marker>
+<g id="sr56-flash" stroke-width="3" stroke-linecap="round"><path d="M0 -7V-14M0 7V14M-7 0H-14M7 0H14M-5 -5L-10 -10M5 -5L10 -10M-5 5L-10 10M5 5L10 10"/><circle r="4" stroke="none"/></g>
+<g id="sr56-stack" stroke="#6A5A48" stroke-width="2">
+<rect x="0" y="0" width="200" height="42" fill="#E3EDE7"/>
+<rect x="0" y="42" width="200" height="18" fill="#EED6A6"/>
+<rect x="0" y="60" width="200" height="42" fill="#E3EDE7"/>
+<rect x="0" y="102" width="200" height="18" fill="#EED6A6"/>
+<rect x="0" y="120" width="200" height="42" fill="#E3EDE7"/>
+</g>
+</defs>
+<g font-size="24" font-weight="700" text-anchor="middle" fill="#2E2A24">
+<text x="192" y="26">反ニュートリノの反応</text>
+<text x="576" y="26">外から来たγ線など</text>
+<text x="960" y="26">突き抜ける宇宙線</text>
+</g>
+<use href="#sr56-stack" x="92" y="50"/>
+<use href="#sr56-stack" x="476" y="50"/>
+<use href="#sr56-stack" x="860" y="50"/>
+<g font-size="24" text-anchor="end" fill="#6A5A48">
+<text x="84" y="80">検出槽</text>
+<text x="84" y="110">標的</text>
+<text x="84" y="140">検出槽</text>
+<text x="84" y="170">標的</text>
+<text x="84" y="200">検出槽</text>
+</g>
+<circle cx="192" cy="101" r="6" fill="#2367B8"/>
+<g fill="none" stroke="#2367B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sr56-blue)">
+<path d="M192 94q5 -3 0 -6t0 -6l0 -2"/>
+<path d="M192 108q5 3 0 6t0 6l0 2"/>
+</g>
+<use href="#sr56-flash" x="192" y="68" stroke="#2367B8" fill="#2367B8"/>
+<use href="#sr56-flash" x="192" y="134" stroke="#2367B8" fill="#2367B8"/>
+<path d="M420 40L520 64" fill="none" stroke="#2E2A24" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#sr56-ink)"/>
+<use href="#sr56-flash" x="540" y="71" stroke="#2E2A24" fill="#2E2A24"/>
+<path d="M1010 36V216" fill="none" stroke="#2E2A24" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#sr56-ink)"/>
+<use href="#sr56-flash" x="1010" y="71" stroke="#2E2A24" fill="#2E2A24"/>
+<use href="#sr56-flash" x="1010" y="131" stroke="#2E2A24" fill="#2E2A24"/>
+<use href="#sr56-flash" x="1010" y="191" stroke="#2E2A24" fill="#2E2A24"/>
+<g font-size="24" text-anchor="middle" fill="#2E2A24">
+<text x="192" y="244">両側が同時に光り、</text>
+<text x="192" y="272" fill="#B9531D">数 µs 後にもう一度</text>
+<text x="576" y="244">片側の槽だけが光る</text>
+<text x="960" y="244">3 つの槽が同時に光る</text>
+</g>
+<g font-size="26" font-weight="700" text-anchor="middle">
+<text x="192" y="306" fill="#1B7A6E">→ 候補にする</text>
+<text x="576" y="306" fill="#6A5A48">→ 候補にしない</text>
+<text x="960" y="306" fill="#6A5A48">→ 除く</text>
+</g>
+</svg>
+
+<div class="simple-box dense">
+
+* 標的を**薄い水の層**にして、両側を検出槽で挟んだ
+* 置き場所も変えた。原子炉建屋の**地下 約 12 m**（炉心から約 11 m）で、宇宙線が減る
+
+</div>
+
+<p class="caption">1956 年、サバンナリバー。模式図（寸法は省略。出典: R2 pp.103–104、R4）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+1953 年の結果を受けて、背景をもっとよく見分けられる検出器を作った。陽電子と中性子のはっきりした特徴を、もっとうまく使う（R4）。
+標的（水と CdCl₂）を薄い層にして、両側を液体シンチレータの検出槽で挟んだ（R2 は「クラブサンドイッチ」と呼ぶ）。
+陽電子の対消滅で出る 2 本のγ線は、ほぼ反対向きに飛ぶので、両側の槽に同時に届く。中性子の捕獲で出るγ線群も、両側の槽で同時に見える。R2 はこれを「即発の空間的な同時」と書いている。
+外から入ってきたγ線などは、片側の槽だけを光らせることが多い。両側の同時を条件にすれば、候補から外せる。ただし、外からの速い中性子や高エネルギーのγ線が本物に似た事象を作る可能性は残るので、遮蔽を増やす対照測定で確かめた（R2 p.104 (5)）。
+3 つの槽の出力を同時に記録したので、突き抜ける宇宙線も除けた。2 組の triad が、互いの遮蔽にもなった（R2 p.104）。
+検出器はパラフィンと鉛の遮蔽で囲み、原子炉建屋の地下室に置いた（R2）。炉心から約 11 m、地下約 12 m（R4）。
+このあとの 2 枚で、検出器の部品と積み方を見ていく。
+
+---
+
+### 1953 年と 1956 年、何を変えた？
+
+<div class="results-box dense">
+<table>
+<tr><th></th><th>1953 年 ハンフォード</th><th>1956 年 サバンナリバー</th></tr>
+<tr><td>標的と検出器</td><td>Cd 入りの液体シンチレータが、標的と検出器を兼ねる</td><td>水に CdCl<sub>2</sub> を溶かした標的槽と、液体シンチレータの検出槽を分ける</td></tr>
+<tr><td>手掛かり</td><td>時間差のある 2 つのパルス</td><td>時間差に加えて、標的の<strong>両側の槽の同時信号</strong>とエネルギー</td></tr>
+<tr><td>結果</td><td>微弱な信号。背景に対して確証に至らず</td><td>複数の対照測定で信号の起源を検証し、検出を確証</td></tr>
+</table>
+</div>
+
+<p class="caption">出典: R1、R2、R3、R4（文献は Appendix）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。前の 2 枚のまとめ。時間が足りなければ、この表は Appendix に回す。
+1953 年は「時間差のある 2 つのパルス」だけが手掛かりで、背景に埋もれた。
+1956 年は標的と検出器を分け、標的を両側から挟む槽の同時信号とエネルギーを条件に加えた。
+このあと説明する「二種類の同時」は、この作り直しで得た手掛かり。
+二つの実験は装置も選別条件も単位も違うので、計数率どうしを比べて優劣を言わない。
+
+---
+
+### 1956 年の検出器：何が、どこにある？
+
+<svg class="diagram" viewBox="0 0 1152 330" width="1152" height="330" role="img" aria-label="1956 年の検出器の一組を簡略にした図。左の原子炉から反ニュートリノが届く。水の標的を、液体シンチレータの検出槽が上下から挟み、検出槽の両端に光電子増倍管が並ぶ。全体は地下の遮蔽の中にある">
+<defs>
+<marker id="parts-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<rect x="10" y="90" width="150" height="130" rx="10" fill="#E7DCC8" stroke="#6A5A48" stroke-width="2.5"/>
+<text x="85" y="163" font-size="28" font-weight="700" text-anchor="middle" fill="#2E2A24">原子炉</text>
+<g fill="none" stroke="#6A5A48" stroke-width="2.5" marker-end="url(#parts-arrow)">
+<path d="M168 125H400"/>
+<path d="M168 155H400"/>
+<path d="M168 185H400"/>
+</g>
+<text x="284" y="250" font-size="24" text-anchor="middle" fill="#6A5A48">反ニュートリノ</text>
+<rect x="346" y="24" width="440" height="266" rx="8" fill="none" stroke="#6A5A48" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="566" y="320" font-size="24" text-anchor="middle" fill="#6A5A48">地下の遮蔽の中（鉛とパラフィン）</text>
+<g stroke="#6A5A48" stroke-width="2">
+<rect x="430" y="46" width="272" height="96" fill="#E3EDE7"/>
+<rect x="430" y="142" width="272" height="30" fill="#EED6A6"/>
+<rect x="430" y="172" width="272" height="96" fill="#E3EDE7"/>
+</g>
+<g fill="#6A5A48">
+<rect x="408" y="58" width="20" height="18" rx="4"/>
+<rect x="408" y="85" width="20" height="18" rx="4"/>
+<rect x="408" y="112" width="20" height="18" rx="4"/>
+<rect x="704" y="58" width="20" height="18" rx="4"/>
+<rect x="704" y="85" width="20" height="18" rx="4"/>
+<rect x="704" y="112" width="20" height="18" rx="4"/>
+<rect x="408" y="184" width="20" height="18" rx="4"/>
+<rect x="408" y="211" width="20" height="18" rx="4"/>
+<rect x="408" y="238" width="20" height="18" rx="4"/>
+<rect x="704" y="184" width="20" height="18" rx="4"/>
+<rect x="704" y="211" width="20" height="18" rx="4"/>
+<rect x="704" y="238" width="20" height="18" rx="4"/>
+</g>
+<g font-size="24" text-anchor="middle" fill="#2E2A24">
+<text x="566" y="102">検出槽</text>
+<text x="566" y="166" font-weight="700">標的</text>
+<text x="566" y="228">検出槽</text>
+</g>
+<g fill="none" stroke="#6A5A48" stroke-width="2">
+<path d="M826 70L704 94"/>
+<path d="M826 150L704 157"/>
+<path d="M826 232L726 220"/>
+</g>
+<g font-size="24" fill="#2E2A24">
+<text x="834" y="66" font-weight="700" fill="#3C5840">検出槽</text>
+<text x="834" y="96">液体シンチレータ 1400 L</text>
+<text x="834" y="146" font-weight="700" fill="#3C5840">標的</text>
+<text x="834" y="176">水と塩化カドミウム 200 L</text>
+<text x="834" y="226" font-weight="700" fill="#3C5840">光電子増倍管</text>
+<text x="834" y="256">光を電気信号に</text>
+<text x="834" y="286">（1 槽に 110 本）</text>
+</g>
+</svg>
+
+<div class="highlight-box dense">
+
+反応は**標的の水**の中で起きる。出てきたγ線を、**両側の検出槽**が光に変える
+
+</div>
+
+<p class="caption">模式図（原子炉の向き、寸法と縮尺は省略。出典: R2 p.103、R4 Fig. 5）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+次の積層図の前に、一組だけを取り出して、原子炉と部品の関係を見せる。
+標的: 水に CdCl₂ を溶かしたもの。厚さ約 7.6 cm（3 in）、約 200 L。CdCl₂ は最大 40 kg（R2 p.103、R4 Fig. 5）。水の水素（陽子）が反応の相手で、Cd が中性子を捕獲してガンマ線を出す。
+検出槽: 液体シンチレータ（トリエチルベンゼンにターフェニルと POPOP）。厚さ約 2 ft（約 58 cm）、約 1400 L。γ線のエネルギーを受け取ると光る（R2 p.103、R4 Fig. 5）。
+光電子増倍管: 槽の内側は白く塗ってあり、5 インチの光電子増倍管 110 本で光を見る（R2 p.103）。R4 の Fig. 5 では、槽の両端に 55 本ずつ。
+図の光電子増倍管は、両端に並ぶことだけを示す記号。本数と配置は正確ではない。
+原子炉は炉心から約 11 m、検出器は地下約 12 m（R4）。図の原子炉の向きは模式。
+
+---
+
+### 実物は、この組を 2 つ重ねた
 
 <div class="two-column">
 <div class="column-figure">
@@ -344,22 +758,23 @@ Note:
 <div class="column-text">
 <div class="simple-box dense">
 
-* **標的**: 水に CdCl<sub>2</sub> を溶かしたもの
-  * 水の水素（陽子）が、反応の相手
-  * Cd が中性子を捕獲して、ガンマ線を出す
-* **検出槽**: 液体シンチレータ
-  * ガンマ線のエネルギーを光に変え、光電子増倍管で電気信号にする
-* 標的 1 つと両側の検出槽で一組（**triad**）
+* 前の図の一組（標的 1 つと両側の検出槽）を **triad** と呼ぶ
+* 検出槽 3 つと標的 2 つを交互に重ねて、triad が 2 組
+* 真ん中の検出槽 II は、上下の組で**共有**
+* 3 つの槽を同時に記録して、突き抜ける宇宙線を除く。2 組が互いの遮蔽になる
 
 </div>
 </div>
 </div>
 
-<p class="caption">出典: R2 p.103、R3 Figs. 1–2、R4 Figs. 4–5</p>
+<p class="caption">出典: R2 pp.103–104、R3 Figs. 1–2、R4 Figs. 4–5</p>
 
 Note:
-持ち時間 1:30（#4 検出器は 2 枚で計 3:00）。
+持ち時間 1:30（#4 検出器は 2 枚で計 3:00）。全体の時間調整で見直す。
+前のスライドの一組（triad）が、実物ではどう並んでいるかを示す。
 水の標的 2 槽とシンチレータ 3 槽を重ね、中央のシンチレータを共有する二組の triad になる。
+2 組は別々の電子回路で記録し、結果はよく一致した（R2 p.103）。
+宇宙線が積層を突き抜けると 3 つの槽が同時に光るので、本物の事象と区別できる（R2 p.104）。
 標的槽の厚さは約 7.6 cm、シンチレータ槽は約 58 cm（R2 p.103、R3 p.160）。
 1953 年は標的と検出器が同じ液体だった。1956 年は分けたので、標的で起きた反応のガンマ線が両側の槽に届くかを条件にできる。
 数値実験では、一組の triad の両側の槽を L / R と呼ぶ。
@@ -946,6 +1361,7 @@ Note:
 * **R4** F. Reines, <em>The Neutrino: From Poltergeist to Particle</em>, Nobel Lecture, 8 December 1995.
 * **R5** P. Vogel, J. F. Beacom, <em>Angular distribution of neutron inverse beta decay</em>, Physical Review D 60, 053003 (1999).
 * **R6** NIST, CODATA 2022 recommended values, electron mass energy equivalent in MeV.
+* **R7** W. Pauli, open letter to the group of radioactive people at the Gauverein meeting in Tübingen, 4 December 1930. Typed copy, CERN Archives, Pauli Letter Collection, Letter-0259.
 
 </div>
 
