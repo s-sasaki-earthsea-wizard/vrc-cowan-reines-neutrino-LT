@@ -55,6 +55,7 @@ for seed in 10601 10602 10603; do
 done
 .venv/bin/python scripts/summarize_e06_neutron.py "$work_dir/results/e06-v1/aggregate.json" \
   "$work_dir/e06-v1-s10601" "$work_dir/e06-v1-s10602" "$work_dir/e06-v1-s10603"
+.venv/bin/python scripts/make_figures.py --batch-id e06-v1 --results-dir "$work_dir/results" --output-dir "$work_dir/figures"
 ```
 
 生の `events.csv` は一次中性子の終了台帳で、時刻と捕獲核種を保存する。`detector_deposits.csv` は左右の槽への正の付与を記録し、`capture_photons.csv` と `capture_deposit_ids.csv` で由来を別に照合できる。輸送時の条件、ログ、ビルドに含めたソースとデータセット一覧は各 run に保存する。集計は3シードの台帳・参照・時刻を検証し、全生成数を分母とした指標を出力する。
