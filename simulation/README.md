@@ -34,3 +34,27 @@ done
 ```
 
 単一 run の再検証には `scripts/extract_geant4_data.py verify RAW_DIR RESULTS_DIR` を使う。元の輸送表、モデルとビルドの情報、材料別の生成閾値を含むログは `raw/<run_id>/source/native/` にある。シード別の `response.json` には分子・分母と Wilson 95% 区間、段階別件数、消滅・収支の検算、左右の付与度数を保存する。E05 のゼロ窓は v1 で候補表を保存するための設定で、左右の時間条件は同じ 0.125 µs ビンに入ることとする。
+
+## E06 を再現する
+
+中性子の捕獲過程、捕獲由来の検出槽への付与、未捕獲・付与ゼロを集計する。実行条件と事前の判定基準は [E06 の計画](../docs/e06_neutron_response_plan.md) を参照。
+
+```sh
+docker build --platform linux/arm64 --tag cowan-reines-e06:11.4.3 simulation/geant4
+work_dir=$(mktemp -d)
+for trial in a b; do
+  .venv/bin/python scripts/run_e06_transport.py 9061 1000 "$work_dir/pilot-$trial" || exit 1
+done
+for table in events.csv capture_photons.csv detector_deposits.csv capture_deposit_ids.csv conditions.json; do
+  cmp "$work_dir/pilot-a/$table" "$work_dir/pilot-b/$table" || exit 1
+done
+.venv/bin/python scripts/summarize_e06_neutron.py --pilot "$work_dir/pilot.json" "$work_dir/pilot-a"
+
+for seed in 10601 10602 10603; do
+  .venv/bin/python scripts/run_e06_transport.py "$seed" 10000 "$work_dir/e06-v1-s$seed" || exit 1
+done
+.venv/bin/python scripts/summarize_e06_neutron.py "$work_dir/results/e06-v1/aggregate.json" \
+  "$work_dir/e06-v1-s10601" "$work_dir/e06-v1-s10602" "$work_dir/e06-v1-s10603"
+```
+
+生の `events.csv` は一次中性子の終了台帳で、時刻と捕獲核種を保存する。`detector_deposits.csv` は左右の槽への正の付与を記録し、`capture_photons.csv` と `capture_deposit_ids.csv` で由来を別に照合できる。輸送時の条件、ログ、ビルドに含めたソースとデータセット一覧は各 run に保存する。集計は3シードの台帳・参照・時刻を検証し、全生成数を分母とした指標を出力する。

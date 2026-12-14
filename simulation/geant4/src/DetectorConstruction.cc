@@ -1,11 +1,30 @@
 #include "DetectorConstruction.hh"
 
 #include "G4Box.hh"
+#include "G4Isotope.hh"
 #include "G4LogicalVolume.hh"
 #include "G4Material.hh"
 #include "G4NistManager.hh"
 #include "G4PVPlacement.hh"
 #include <stdexcept>
+
+namespace {
+void AddIsotopeComponents(G4Material& material, const G4Element& element, double massFraction) {
+  const auto& isotopes = *element.GetIsotopeVector();
+  const auto abundances = element.GetRelativeAbundanceVector();
+  double meanMass = 0;
+  for (std::size_t i = 0; i < isotopes.size(); ++i) {
+    meanMass += abundances[i] * isotopes[i]->GetA();
+  }
+  if (meanMass <= 0) throw std::runtime_error("Expected natural isotope abundances");
+  for (std::size_t i = 0; i < isotopes.size(); ++i) {
+    auto isotope = isotopes[i];
+    auto component = new G4Element(isotope->GetName(), element.GetSymbol(), 1);
+    component->AddIsotope(isotope, 1.0);
+    material.AddElement(component, massFraction * abundances[i] * isotope->GetA() / meanMass);
+  }
+}
+}
 
 G4VPhysicalVolume* DetectorConstruction::Construct() {
   auto nist = G4NistManager::Instance();
@@ -13,10 +32,21 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
   auto cd = nist->FindOrBuildElement("Cd");
   auto cl = nist->FindOrBuildElement("Cl");
   const double saltMass = cd->GetA() + 2 * cl->GetA();
-  auto solution = new G4Material("CdCl2Solution", 1.00 * g/cm3, 3, kStateLiquid);
+  const bool useIsotopes = fComposition == TargetComposition::IsotopeComponents;
+  const auto components = useIsotopes ? 1 + cd->GetNumberOfIsotopes() + cl->GetNumberOfIsotopes() : 3;
+  auto solution = new G4Material("CdCl2Solution", 1.00 * g/cm3, components, kStateLiquid);
   solution->AddMaterial(water, 0.995);
-  solution->AddElement(cd, 0.005 * cd->GetA() / saltMass);
-  solution->AddElement(cl, 0.005 * 2 * cl->GetA() / saltMass);
+  const double cdFraction = 0.005 * cd->GetA() / saltMass;
+  const double clFraction = 0.005 * 2 * cl->GetA() / saltMass;
+  if (useIsotopes) {
+    // Geant4 11.4.3 HP capture takes the element-wide cross section from its data set.
+    // One isotope per component weights the sampled target by its own cross section.
+    AddIsotopeComponents(*solution, *cd, cdFraction);
+    AddIsotopeComponents(*solution, *cl, clFraction);
+  } else {
+    solution->AddElement(cd, cdFraction);
+    solution->AddElement(cl, clFraction);
+  }
 
   auto world = new G4LogicalVolume(new G4Box("World", m, m, m),
       nist->FindOrBuildMaterial("G4_AIR"), "World");

@@ -10,5 +10,11 @@ target_compile_features(cowan_reines_sim PRIVATE cxx_std_17)
 target_compile_definitions(cowan_reines_sim PRIVATE
   E05_MACRO="${CMAKE_INSTALL_FULL_DATADIR}/e05/run.mac")
 target_link_libraries(cowan_reines_sim PRIVATE ${Geant4_LIBRARIES})
-install(TARGETS cowan_reines_sim)
+
+add_executable(cowan_reines_neutron cowan_reines_neutron.cc src/DetectorConstruction.cc)
+target_include_directories(cowan_reines_neutron PRIVATE include ${Geant4_INCLUDE_DIRS})
+target_compile_features(cowan_reines_neutron PRIVATE cxx_std_17)
+target_link_libraries(cowan_reines_neutron PRIVATE ${Geant4_LIBRARIES})
+
+install(TARGETS cowan_reines_sim cowan_reines_neutron)
 install(FILES macros/run.mac DESTINATION ${CMAKE_INSTALL_DATADIR}/e05)
