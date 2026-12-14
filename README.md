@@ -53,6 +53,7 @@ TODO — 発表の切り口、聞きどころを議論してから書く。
 ```
 
 E05 の成立割合・物理検算・発表図は [陽電子の即発応答の結果](docs/e05_positron_response_results.md) に記録した。
+E06 では捕獲時刻・核種・検出槽への付与を記録した。[中性子の捕獲と遅延応答の結果](docs/e06_neutron_response_results.md)
 
 ## 開発環境
 
