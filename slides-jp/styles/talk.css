@@ -242,6 +242,11 @@
     width: 38%;
 }
 
+/* A table that follows a sentence in the same box. */
+.reveal .results-box p + table {
+    margin-top: 14px;
+}
+
 /* Marker samples in a caption, in the colours of the plotted candidates. */
 .reveal .prompt-mark {
     color: var(--talk-prompt);
