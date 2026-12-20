@@ -1,0 +1,1898 @@
+{
+  "aggregate": "data/results/e09-v1/aggregate.json",
+  "all_match": true,
+  "checks": [
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": 212692,
+      "summarizer": 212692
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": 212476,
+      "summarizer": 212476
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": {
+        "cosmic": 2357
+      },
+      "summarizer": {
+        "cosmic": 2357
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": {
+        "accepted_pairs": 3259,
+        "classes": {
+          "accidental": 436,
+          "correlated:cosmic": 540,
+          "signal": 2283
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 3259,
+        "classes": {
+          "accidental": 436,
+          "correlated:cosmic": 540,
+          "signal": 2283
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": {
+        "accepted_pairs": 5867,
+        "classes": {
+          "accidental": 876,
+          "correlated:cosmic": 964,
+          "signal": 4027
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 5867,
+        "classes": {
+          "accidental": 876,
+          "correlated:cosmic": 964,
+          "signal": 4027
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": {
+        "accepted_pairs": 9589,
+        "classes": {
+          "accidental": 1736,
+          "correlated:cosmic": 1485,
+          "signal": 6368
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 9589,
+        "classes": {
+          "accidental": 1736,
+          "correlated:cosmic": 1485,
+          "signal": 6368
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": {
+        "accepted_pairs": 13987,
+        "classes": {
+          "accidental": 3304,
+          "correlated:cosmic": 2051,
+          "signal": 8632
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 13987,
+        "classes": {
+          "accidental": 3304,
+          "correlated:cosmic": 2051,
+          "signal": 8632
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": {
+        "accepted_pairs": 18370,
+        "classes": {
+          "accidental": 6498,
+          "correlated:cosmic": 2259,
+          "signal": 9613
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 18370,
+        "classes": {
+          "accidental": 6498,
+          "correlated:cosmic": 2259,
+          "signal": 9613
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s42",
+      "sqlite": {
+        "accepted_pairs": 24440,
+        "classes": {
+          "accidental": 12694,
+          "correlated:cosmic": 2230,
+          "signal": 9516
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 24440,
+        "classes": {
+          "accidental": 12694,
+          "correlated:cosmic": 2230,
+          "signal": 9516
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": 213134,
+      "summarizer": 213134
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": 212506,
+      "summarizer": 212506
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": {
+        "cosmic": 2600
+      },
+      "summarizer": {
+        "cosmic": 2600
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": {
+        "accepted_pairs": 3231,
+        "classes": {
+          "accidental": 440,
+          "correlated:cosmic": 570,
+          "signal": 2221
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 3231,
+        "classes": {
+          "accidental": 440,
+          "correlated:cosmic": 570,
+          "signal": 2221
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": {
+        "accepted_pairs": 5813,
+        "classes": {
+          "accidental": 892,
+          "correlated:cosmic": 997,
+          "signal": 3924
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 5813,
+        "classes": {
+          "accidental": 892,
+          "correlated:cosmic": 997,
+          "signal": 3924
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": {
+        "accepted_pairs": 9567,
+        "classes": {
+          "accidental": 1728,
+          "correlated:cosmic": 1625,
+          "signal": 6214
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 9567,
+        "classes": {
+          "accidental": 1728,
+          "correlated:cosmic": 1625,
+          "signal": 6214
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": {
+        "accepted_pairs": 14017,
+        "classes": {
+          "accidental": 3397,
+          "correlated:cosmic": 2201,
+          "signal": 8419
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 14017,
+        "classes": {
+          "accidental": 3397,
+          "correlated:cosmic": 2201,
+          "signal": 8419
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": {
+        "accepted_pairs": 18440,
+        "classes": {
+          "accidental": 6587,
+          "correlated:cosmic": 2466,
+          "signal": 9387
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 18440,
+        "classes": {
+          "accidental": 6587,
+          "correlated:cosmic": 2466,
+          "signal": 9387
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s43",
+      "sqlite": {
+        "accepted_pairs": 24579,
+        "classes": {
+          "accidental": 12845,
+          "correlated:cosmic": 2440,
+          "signal": 9294
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 24579,
+        "classes": {
+          "accidental": 12845,
+          "correlated:cosmic": 2440,
+          "signal": 9294
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": 212490,
+      "summarizer": 212490
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": 212221,
+      "summarizer": 212221
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": {
+        "cosmic": 2571
+      },
+      "summarizer": {
+        "cosmic": 2571
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": {
+        "accepted_pairs": 3224,
+        "classes": {
+          "accidental": 434,
+          "correlated:cosmic": 561,
+          "signal": 2229
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 3224,
+        "classes": {
+          "accidental": 434,
+          "correlated:cosmic": 561,
+          "signal": 2229
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": {
+        "accepted_pairs": 5739,
+        "classes": {
+          "accidental": 871,
+          "correlated:cosmic": 1000,
+          "signal": 3868
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 5739,
+        "classes": {
+          "accidental": 871,
+          "correlated:cosmic": 1000,
+          "signal": 3868
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": {
+        "accepted_pairs": 9545,
+        "classes": {
+          "accidental": 1682,
+          "correlated:cosmic": 1605,
+          "signal": 6258
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 9545,
+        "classes": {
+          "accidental": 1682,
+          "correlated:cosmic": 1605,
+          "signal": 6258
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": {
+        "accepted_pairs": 14040,
+        "classes": {
+          "accidental": 3346,
+          "correlated:cosmic": 2198,
+          "signal": 8496
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 14040,
+        "classes": {
+          "accidental": 3346,
+          "correlated:cosmic": 2198,
+          "signal": 8496
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": {
+        "accepted_pairs": 18456,
+        "classes": {
+          "accidental": 6539,
+          "correlated:cosmic": 2432,
+          "signal": 9485
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 18456,
+        "classes": {
+          "accidental": 6539,
+          "correlated:cosmic": 2432,
+          "signal": 9485
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos25-s44",
+      "sqlite": {
+        "accepted_pairs": 24563,
+        "classes": {
+          "accidental": 12787,
+          "correlated:cosmic": 2403,
+          "signal": 9373
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 24563,
+        "classes": {
+          "accidental": 12787,
+          "correlated:cosmic": 2403,
+          "signal": 9373
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": 220049,
+      "summarizer": 220049
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": 219833,
+      "summarizer": 219833
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": {
+        "cosmic": 9714
+      },
+      "summarizer": {
+        "cosmic": 9714
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": {
+        "accepted_pairs": 4926,
+        "classes": {
+          "accidental": 465,
+          "correlated:cosmic": 2178,
+          "signal": 2283
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 4926,
+        "classes": {
+          "accidental": 465,
+          "correlated:cosmic": 2178,
+          "signal": 2283
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": {
+        "accepted_pairs": 8834,
+        "classes": {
+          "accidental": 933,
+          "correlated:cosmic": 3875,
+          "signal": 4026
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 8834,
+        "classes": {
+          "accidental": 933,
+          "correlated:cosmic": 3875,
+          "signal": 4026
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": {
+        "accepted_pairs": 14338,
+        "classes": {
+          "accidental": 1844,
+          "correlated:cosmic": 6127,
+          "signal": 6367
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 14338,
+        "classes": {
+          "accidental": 1844,
+          "correlated:cosmic": 6127,
+          "signal": 6367
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": {
+        "accepted_pairs": 20380,
+        "classes": {
+          "accidental": 3470,
+          "correlated:cosmic": 8278,
+          "signal": 8632
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 20380,
+        "classes": {
+          "accidental": 3470,
+          "correlated:cosmic": 8278,
+          "signal": 8632
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": {
+        "accepted_pairs": 25597,
+        "classes": {
+          "accidental": 6765,
+          "correlated:cosmic": 9221,
+          "signal": 9611
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 25597,
+        "classes": {
+          "accidental": 6765,
+          "correlated:cosmic": 9221,
+          "signal": 9611
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s42",
+      "sqlite": {
+        "accepted_pairs": 31806,
+        "classes": {
+          "accidental": 13198,
+          "correlated:cosmic": 9093,
+          "signal": 9515
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 31806,
+        "classes": {
+          "accidental": 13198,
+          "correlated:cosmic": 9093,
+          "signal": 9515
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": 220735,
+      "summarizer": 220735
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": 220107,
+      "summarizer": 220107
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": {
+        "cosmic": 10201
+      },
+      "summarizer": {
+        "cosmic": 10201
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": {
+        "accepted_pairs": 4946,
+        "classes": {
+          "accidental": 480,
+          "correlated:cosmic": 2245,
+          "signal": 2221
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 4946,
+        "classes": {
+          "accidental": 480,
+          "correlated:cosmic": 2245,
+          "signal": 2221
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": {
+        "accepted_pairs": 8786,
+        "classes": {
+          "accidental": 954,
+          "correlated:cosmic": 3909,
+          "signal": 3923
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 8786,
+        "classes": {
+          "accidental": 954,
+          "correlated:cosmic": 3909,
+          "signal": 3923
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": {
+        "accepted_pairs": 14381,
+        "classes": {
+          "accidental": 1817,
+          "correlated:cosmic": 6351,
+          "signal": 6213
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 14381,
+        "classes": {
+          "accidental": 1817,
+          "correlated:cosmic": 6351,
+          "signal": 6213
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": {
+        "accepted_pairs": 20558,
+        "classes": {
+          "accidental": 3546,
+          "correlated:cosmic": 8594,
+          "signal": 8418
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 20558,
+        "classes": {
+          "accidental": 3546,
+          "correlated:cosmic": 8594,
+          "signal": 8418
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": {
+        "accepted_pairs": 25874,
+        "classes": {
+          "accidental": 6835,
+          "correlated:cosmic": 9654,
+          "signal": 9385
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 25874,
+        "classes": {
+          "accidental": 6835,
+          "correlated:cosmic": 9654,
+          "signal": 9385
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s43",
+      "sqlite": {
+        "accepted_pairs": 32186,
+        "classes": {
+          "accidental": 13324,
+          "correlated:cosmic": 9571,
+          "signal": 9291
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 32186,
+        "classes": {
+          "accidental": 13324,
+          "correlated:cosmic": 9571,
+          "signal": 9291
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": 220060,
+      "summarizer": 220060
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": 219791,
+      "summarizer": 219791
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": {
+        "cosmic": 10141
+      },
+      "summarizer": {
+        "cosmic": 10141
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": {
+        "accepted_pairs": 4932,
+        "classes": {
+          "accidental": 464,
+          "correlated:cosmic": 2239,
+          "signal": 2229
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 4932,
+        "classes": {
+          "accidental": 464,
+          "correlated:cosmic": 2239,
+          "signal": 2229
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": {
+        "accepted_pairs": 8723,
+        "classes": {
+          "accidental": 922,
+          "correlated:cosmic": 3933,
+          "signal": 3868
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 8723,
+        "classes": {
+          "accidental": 922,
+          "correlated:cosmic": 3933,
+          "signal": 3868
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": {
+        "accepted_pairs": 14300,
+        "classes": {
+          "accidental": 1760,
+          "correlated:cosmic": 6282,
+          "signal": 6258
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 14300,
+        "classes": {
+          "accidental": 1760,
+          "correlated:cosmic": 6282,
+          "signal": 6258
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": {
+        "accepted_pairs": 20599,
+        "classes": {
+          "accidental": 3490,
+          "correlated:cosmic": 8616,
+          "signal": 8493
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 20599,
+        "classes": {
+          "accidental": 3490,
+          "correlated:cosmic": 8616,
+          "signal": 8493
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": {
+        "accepted_pairs": 25905,
+        "classes": {
+          "accidental": 6779,
+          "correlated:cosmic": 9643,
+          "signal": 9483
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 25905,
+        "classes": {
+          "accidental": 6779,
+          "correlated:cosmic": 9643,
+          "signal": 9483
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-s44",
+      "sqlite": {
+        "accepted_pairs": 32141,
+        "classes": {
+          "accidental": 13249,
+          "correlated:cosmic": 9522,
+          "signal": 9370
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 32141,
+        "classes": {
+          "accidental": 13249,
+          "correlated:cosmic": 9522,
+          "signal": 9370
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": 222553,
+      "summarizer": 222553
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": 222337,
+      "summarizer": 222337
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": {
+        "cosmic": 9714,
+        "reactor": 2504
+      },
+      "summarizer": {
+        "cosmic": 9714,
+        "reactor": 2504
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": {
+        "accepted_pairs": 5443,
+        "classes": {
+          "accidental": 471,
+          "correlated:cosmic": 2177,
+          "correlated:reactor": 512,
+          "signal": 2283
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 5443,
+        "classes": {
+          "accidental": 471,
+          "correlated:cosmic": 2177,
+          "correlated:reactor": 512,
+          "signal": 2283
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": {
+        "accepted_pairs": 9789,
+        "classes": {
+          "accidental": 942,
+          "correlated:cosmic": 3874,
+          "correlated:reactor": 948,
+          "signal": 4025
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 9789,
+        "classes": {
+          "accidental": 942,
+          "correlated:cosmic": 3874,
+          "correlated:reactor": 948,
+          "signal": 4025
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": {
+        "accepted_pairs": 15912,
+        "classes": {
+          "accidental": 1859,
+          "correlated:cosmic": 6126,
+          "correlated:reactor": 1561,
+          "signal": 6366
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 15912,
+        "classes": {
+          "accidental": 1859,
+          "correlated:cosmic": 6126,
+          "correlated:reactor": 1561,
+          "signal": 6366
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": {
+        "accepted_pairs": 22541,
+        "classes": {
+          "accidental": 3499,
+          "correlated:cosmic": 8277,
+          "correlated:reactor": 2134,
+          "signal": 8631
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 22541,
+        "classes": {
+          "accidental": 3499,
+          "correlated:cosmic": 8277,
+          "correlated:reactor": 2134,
+          "signal": 8631
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": {
+        "accepted_pairs": 28057,
+        "classes": {
+          "accidental": 6850,
+          "correlated:cosmic": 9220,
+          "correlated:reactor": 2377,
+          "signal": 9610
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 28057,
+        "classes": {
+          "accidental": 6850,
+          "correlated:cosmic": 9220,
+          "correlated:reactor": 2377,
+          "signal": 9610
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s42",
+      "sqlite": {
+        "accepted_pairs": 34316,
+        "classes": {
+          "accidental": 13372,
+          "correlated:cosmic": 9090,
+          "correlated:reactor": 2340,
+          "signal": 9514
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 34316,
+        "classes": {
+          "accidental": 13372,
+          "correlated:cosmic": 9090,
+          "correlated:reactor": 2340,
+          "signal": 9514
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": 223221,
+      "summarizer": 223221
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": 222593,
+      "summarizer": 222593
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": {
+        "cosmic": 10201,
+        "reactor": 2486
+      },
+      "summarizer": {
+        "cosmic": 10201,
+        "reactor": 2486
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": {
+        "accepted_pairs": 5517,
+        "classes": {
+          "accidental": 491,
+          "correlated:cosmic": 2245,
+          "correlated:reactor": 560,
+          "signal": 2221
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 5517,
+        "classes": {
+          "accidental": 491,
+          "correlated:cosmic": 2245,
+          "correlated:reactor": 560,
+          "signal": 2221
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": {
+        "accepted_pairs": 9832,
+        "classes": {
+          "accidental": 973,
+          "correlated:cosmic": 3908,
+          "correlated:reactor": 1028,
+          "signal": 3923
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 9832,
+        "classes": {
+          "accidental": 973,
+          "correlated:cosmic": 3908,
+          "correlated:reactor": 1028,
+          "signal": 3923
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": {
+        "accepted_pairs": 16026,
+        "classes": {
+          "accidental": 1838,
+          "correlated:cosmic": 6351,
+          "correlated:reactor": 1624,
+          "signal": 6213
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 16026,
+        "classes": {
+          "accidental": 1838,
+          "correlated:cosmic": 6351,
+          "correlated:reactor": 1624,
+          "signal": 6213
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": {
+        "accepted_pairs": 22741,
+        "classes": {
+          "accidental": 3588,
+          "correlated:cosmic": 8593,
+          "correlated:reactor": 2143,
+          "signal": 8417
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 22741,
+        "classes": {
+          "accidental": 3588,
+          "correlated:cosmic": 8593,
+          "correlated:reactor": 2143,
+          "signal": 8417
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": {
+        "accepted_pairs": 28318,
+        "classes": {
+          "accidental": 6917,
+          "correlated:cosmic": 9653,
+          "correlated:reactor": 2364,
+          "signal": 9384
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 28318,
+        "classes": {
+          "accidental": 6917,
+          "correlated:cosmic": 9653,
+          "correlated:reactor": 2364,
+          "signal": 9384
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s43",
+      "sqlite": {
+        "accepted_pairs": 34675,
+        "classes": {
+          "accidental": 13482,
+          "correlated:cosmic": 9569,
+          "correlated:reactor": 2335,
+          "signal": 9289
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 34675,
+        "classes": {
+          "accidental": 13482,
+          "correlated:cosmic": 9569,
+          "correlated:reactor": 2335,
+          "signal": 9289
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": 222552,
+      "summarizer": 222552
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": 222283,
+      "summarizer": 222283
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": {
+        "cosmic": 10141,
+        "reactor": 2492
+      },
+      "summarizer": {
+        "cosmic": 10141,
+        "reactor": 2492
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": {
+        "accepted_pairs": 5520,
+        "classes": {
+          "accidental": 474,
+          "correlated:cosmic": 2239,
+          "correlated:reactor": 579,
+          "signal": 2228
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 5520,
+        "classes": {
+          "accidental": 474,
+          "correlated:cosmic": 2239,
+          "correlated:reactor": 579,
+          "signal": 2228
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": {
+        "accepted_pairs": 9735,
+        "classes": {
+          "accidental": 939,
+          "correlated:cosmic": 3933,
+          "correlated:reactor": 996,
+          "signal": 3867
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 9735,
+        "classes": {
+          "accidental": 939,
+          "correlated:cosmic": 3933,
+          "correlated:reactor": 996,
+          "signal": 3867
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": {
+        "accepted_pairs": 15921,
+        "classes": {
+          "accidental": 1792,
+          "correlated:cosmic": 6282,
+          "correlated:reactor": 1590,
+          "signal": 6257
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 15921,
+        "classes": {
+          "accidental": 1792,
+          "correlated:cosmic": 6282,
+          "correlated:reactor": 1590,
+          "signal": 6257
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": {
+        "accepted_pairs": 22778,
+        "classes": {
+          "accidental": 3542,
+          "correlated:cosmic": 8616,
+          "correlated:reactor": 2128,
+          "signal": 8492
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 22778,
+        "classes": {
+          "accidental": 3542,
+          "correlated:cosmic": 8616,
+          "correlated:reactor": 2128,
+          "signal": 8492
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": {
+        "accepted_pairs": 28359,
+        "classes": {
+          "accidental": 6857,
+          "correlated:cosmic": 9643,
+          "correlated:reactor": 2377,
+          "signal": 9482
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 28359,
+        "classes": {
+          "accidental": 6857,
+          "correlated:cosmic": 9643,
+          "correlated:reactor": 2377,
+          "signal": 9482
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-cos100-rx25-s44",
+      "sqlite": {
+        "accepted_pairs": 34637,
+        "classes": {
+          "accidental": 13409,
+          "correlated:cosmic": 9522,
+          "correlated:reactor": 2337,
+          "signal": 9369
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 34637,
+        "classes": {
+          "accidental": 13409,
+          "correlated:cosmic": 9522,
+          "correlated:reactor": 2337,
+          "signal": 9369
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": 209305,
+      "summarizer": 209305
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": 210530,
+      "summarizer": 210530
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": {
+        "cosmic": 10109
+      },
+      "summarizer": {
+        "cosmic": 10109
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": {
+        "accepted_pairs": 2704,
+        "classes": {
+          "accidental": 443,
+          "correlated:cosmic": 2261
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 2704,
+        "classes": {
+          "accidental": 443,
+          "correlated:cosmic": 2261
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": {
+        "accepted_pairs": 4905,
+        "classes": {
+          "accidental": 865,
+          "correlated:cosmic": 4040
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 4905,
+        "classes": {
+          "accidental": 865,
+          "correlated:cosmic": 4040
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": {
+        "accepted_pairs": 8037,
+        "classes": {
+          "accidental": 1687,
+          "correlated:cosmic": 6350
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 8037,
+        "classes": {
+          "accidental": 1687,
+          "correlated:cosmic": 6350
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": {
+        "accepted_pairs": 12005,
+        "classes": {
+          "accidental": 3380,
+          "correlated:cosmic": 8625
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 12005,
+        "classes": {
+          "accidental": 3380,
+          "correlated:cosmic": 8625
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": {
+        "accepted_pairs": 16165,
+        "classes": {
+          "accidental": 6554,
+          "correlated:cosmic": 9611
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 16165,
+        "classes": {
+          "accidental": 6554,
+          "correlated:cosmic": 9611
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s45",
+      "sqlite": {
+        "accepted_pairs": 22225,
+        "classes": {
+          "accidental": 12718,
+          "correlated:cosmic": 9507
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 22225,
+        "classes": {
+          "accidental": 12718,
+          "correlated:cosmic": 9507
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": 209692,
+      "summarizer": 209692
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": 209968,
+      "summarizer": 209968
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": {
+        "cosmic": 9883
+      },
+      "summarizer": {
+        "cosmic": 9883
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": {
+        "accepted_pairs": 2574,
+        "classes": {
+          "accidental": 435,
+          "correlated:cosmic": 2139
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 2574,
+        "classes": {
+          "accidental": 435,
+          "correlated:cosmic": 2139
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": {
+        "accepted_pairs": 4704,
+        "classes": {
+          "accidental": 881,
+          "correlated:cosmic": 3823
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 4704,
+        "classes": {
+          "accidental": 881,
+          "correlated:cosmic": 3823
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": {
+        "accepted_pairs": 7889,
+        "classes": {
+          "accidental": 1684,
+          "correlated:cosmic": 6205
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 7889,
+        "classes": {
+          "accidental": 1684,
+          "correlated:cosmic": 6205
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": {
+        "accepted_pairs": 11722,
+        "classes": {
+          "accidental": 3355,
+          "correlated:cosmic": 8367
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 11722,
+        "classes": {
+          "accidental": 3355,
+          "correlated:cosmic": 8367
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": {
+        "accepted_pairs": 15868,
+        "classes": {
+          "accidental": 6506,
+          "correlated:cosmic": 9362
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 15868,
+        "classes": {
+          "accidental": 6506,
+          "correlated:cosmic": 9362
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s46",
+      "sqlite": {
+        "accepted_pairs": 21862,
+        "classes": {
+          "accidental": 12603,
+          "correlated:cosmic": 9259
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 21862,
+        "classes": {
+          "accidental": 12603,
+          "correlated:cosmic": 9259
+        }
+      },
+      "window_us": 32
+    },
+    {
+      "match": true,
+      "quantity": "prompt_candidates",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": 209204,
+      "summarizer": 209204
+    },
+    {
+      "match": true,
+      "quantity": "delayed_candidates",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": 209547,
+      "summarizer": 209547
+    },
+    {
+      "match": true,
+      "quantity": "correlated_parents",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": {
+        "cosmic": 9891
+      },
+      "summarizer": {
+        "cosmic": 9891
+      }
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": {
+        "accepted_pairs": 2540,
+        "classes": {
+          "accidental": 383,
+          "correlated:cosmic": 2157
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 2540,
+        "classes": {
+          "accidental": 383,
+          "correlated:cosmic": 2157
+        }
+      },
+      "window_us": 1
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": {
+        "accepted_pairs": 4660,
+        "classes": {
+          "accidental": 814,
+          "correlated:cosmic": 3846
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 4660,
+        "classes": {
+          "accidental": 814,
+          "correlated:cosmic": 3846
+        }
+      },
+      "window_us": 2
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": {
+        "accepted_pairs": 7883,
+        "classes": {
+          "accidental": 1669,
+          "correlated:cosmic": 6214
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 7883,
+        "classes": {
+          "accidental": 1669,
+          "correlated:cosmic": 6214
+        }
+      },
+      "window_us": 4
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": {
+        "accepted_pairs": 11729,
+        "classes": {
+          "accidental": 3319,
+          "correlated:cosmic": 8410
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 11729,
+        "classes": {
+          "accidental": 3319,
+          "correlated:cosmic": 8410
+        }
+      },
+      "window_us": 8
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": {
+        "accepted_pairs": 15868,
+        "classes": {
+          "accidental": 6444,
+          "correlated:cosmic": 9424
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 15868,
+        "classes": {
+          "accidental": 6444,
+          "correlated:cosmic": 9424
+        }
+      },
+      "window_us": 16
+    },
+    {
+      "match": true,
+      "quantity": "pair_classes",
+      "run_id": "e09-v1-off-cos100-s47",
+      "sqlite": {
+        "accepted_pairs": 21719,
+        "classes": {
+          "accidental": 12414,
+          "correlated:cosmic": 9305
+        }
+      },
+      "summarizer": {
+        "accepted_pairs": 21719,
+        "classes": {
+          "accidental": 12414,
+          "correlated:cosmic": 9305
+        }
+      },
+      "window_us": 32
+    }
+  ],
+  "sqlite_version": "3.54.1",
+  "study": "E09"
+}

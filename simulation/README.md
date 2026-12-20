@@ -93,3 +93,56 @@ done
 ```
 
 `conditions.json` に質量比、溶液の密度、Cd/H 原子数比を記録する。溶液の密度は、水の分を 0.995 g/cm³ に固定して決めた仮定の値である。
+
+## E11・E12 を再現する
+
+外から入る中性子（E11）と宇宙線ミューオン（E12）は、別のプログラム `cowan_reines_external` で輸送する。world を一辺 5,000 mm に広げるのはこのプログラムだけで、E05・E06・E10 の既定（一辺 2,000 mm）は変えない。
+条件・事前の予想は [E11 の計画](../docs/e11_external_neutron_shield_plan.md)・[E12 の計画](../docs/e12_cosmic_muon_veto_plan.md)、結果は [E11 の結果](../docs/e11_external_neutron_shield_results.md)・[E12 の結果](../docs/e12_cosmic_muon_veto_results.md) を参照。
+
+まず、新しいイメージでも既定の設定の出力が保存済みのものとバイト単位で一致することを確かめる。
+
+```sh
+docker build --platform linux/arm64 --tag cowan-reines-e11:11.4.3 simulation/geant4
+work_dir=$(mktemp -d)
+.venv/bin/python scripts/run_e05_transport.py moving 10501 10000 "$work_dir/e05" --image cowan-reines-e11:11.4.3 || exit 1
+.venv/bin/python scripts/run_e06_transport.py 10601 10000 "$work_dir/e06" --image cowan-reines-e11:11.4.3 || exit 1
+.venv/bin/python scripts/run_e06_transport.py 11301 10000 "$work_dir/e10" --image cowan-reines-e11:11.4.3 \
+  --cdcl2-mass-fraction 0.1691 || exit 1
+.venv/bin/python - "$work_dir" <<'PY' || exit 1
+import hashlib, json, pathlib, sys
+work = pathlib.Path(sys.argv[1])
+digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+e05 = json.loads(pathlib.Path("data/results/e05-v1-s10501/metadata.json").read_text())
+for item in e05["provenance"]["input_artifacts"]:
+    name = item["path"].removeprefix("source/native/")
+    if name.endswith(".csv") or name == "run.json":
+        assert digest(work / "e05" / name) == item["sha256"], name
+for batch, seed, run in (("e06-v1", 10601, "e06"), ("e10-v1", 11301, "e10")):
+    data = json.loads(pathlib.Path(f"data/results/{batch}/aggregate.json").read_text())
+    runs = data.get("runs") or [r for level in data["levels"] for r in level["runs"]]
+    recorded = next(r["raw_sha256"] for r in runs if r["conditions"]["seed"] == seed)
+    names = ["events.csv", "capture_photons.csv", "detector_deposits.csv", "capture_deposit_ids.csv"]
+    for name in names + (["conditions.json"] if batch == "e10-v1" else []):
+        assert digest(work / run / name) == recorded[name], (batch, name)
+print("E05, E06 and E10 outputs reproduced")
+PY
+```
+
+正式試行のコマンドは、それぞれの結果の文書の「検算と再現」にある。輸送の出力は `primaries.csv`（一次粒子）、`fates.csv`（一次粒子の終わり方）、`entries.csv`（一次粒子が各層に最初に入った時刻）、`captures.csv`（すべての中性子捕獲）、`deposits.csv`（槽ごと・0.125 µs のビンごとに合計した付与）と `conditions.json`。
+`scripts/summarize_external.py` が全表を検証して合算し、`scripts/verify_external_sqlite.py` が集計コードを通さずに SQLite で数え直す。
+
+Docker のバインドマウントを NAS（SMB）に直接向けると、削除できない一時ファイルが残ることがあった。輸送は SSD の作業領域で行い、全ファイルの SHA-256 を照合してから NAS へコピーする。
+
+## E06 の同位体ごとの登録をやめた確認
+
+`run_e06_transport.py --target-composition natural` で、標的の Cd と Cl を天然組成の元素のまま登録する（既定は `isotopes`）。Geant4 11.4.3 の HP 捕獲の同位体選択の不具合を確かめるためだけのもので、正式試行には使わない。[E06 の結果の付録](../docs/e06_neutron_response_results.md#付録-同位体ごとの登録をやめた確認2026-12-21)
+
+```sh
+.venv/bin/python scripts/run_e06_transport.py 10601 10000 "$work_dir/natural-s10601" \
+  --image cowan-reines-e11:11.4.3 --target-composition natural || exit 1
+PYTHONPATH=scripts .venv/bin/python scripts/summarize_e06_natural.py "$work_dir/e06-natural-check.json" "$work_dir/natural-s10601" "$work_dir/e06"
+```
+
+## E09 を再現する（Python）
+
+E09 は Geant4 を使わない。E04 と同じ生成器に相関背景を足し、相関背景なしの設定が保存済みの formal-v1 E04 とバイト単位で一致することを確かめてから、正式の 12 run を実行する。手順は [E09 の結果](../docs/e09_correlated_background_results.md#検算と再現) を参照。

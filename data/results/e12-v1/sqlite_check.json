@@ -1,0 +1,69 @@
+{
+  "aggregate": "data/results/e12-v1/aggregate.json",
+  "all_match": true,
+  "checks": [
+    {
+      "match": true,
+      "quantity": "events",
+      "sqlite": {
+        "coincidence": 14968,
+        "energy_pass": 4,
+        "surviving": 4,
+        "vetoed": 7424
+      },
+      "summarizer": {
+        "coincidence": 14968,
+        "energy_pass": 4,
+        "surviving": 4,
+        "vetoed": 7424
+      }
+    },
+    {
+      "match": true,
+      "quantity": "coincidence_bins",
+      "sqlite": {
+        "fail_kept": 7540,
+        "fail_vetoed": 7424,
+        "pass_kept": 4,
+        "pass_vetoed": 0
+      },
+      "summarizer": {
+        "fail_kept": 7540,
+        "fail_vetoed": 7424,
+        "pass_kept": 4,
+        "pass_vetoed": 0
+      }
+    },
+    {
+      "match": true,
+      "quantity": "entered",
+      "sqlite": {
+        "A": 15882,
+        "B": 7698,
+        "S1": 30000,
+        "S2": 14590,
+        "S3": 7102
+      },
+      "summarizer": {
+        "A": 15882,
+        "B": 7698,
+        "S1": 30000,
+        "S2": 14590,
+        "S3": 7102
+      }
+    },
+    {
+      "match": true,
+      "quantity": "neutron_captures",
+      "sqlite": 3,
+      "summarizer": 3
+    }
+  ],
+  "runs": [
+    "data/raw/e12-v1/e12-v1-s112001",
+    "data/raw/e12-v1/e12-v1-s112002",
+    "data/raw/e12-v1/e12-v1-s112003"
+  ],
+  "sqlite_version": "3.54.1",
+  "study": "E12"
+}

@@ -1,0 +1,3033 @@
+{
+  "analysis_sha256": {
+    "summarize_e06_neutron.py": "03436205495ec5631b83720ee9e834a6bd755fec7c67f94c8f8b6b4a177818d4",
+    "summarize_external.py": "4705d16a59a5305e5ea04a36ba80021701a3f0b5ef645546a9a983584f9b5117"
+  },
+  "analysis_version": "1.0.0",
+  "batch_id": "e11-v1",
+  "bin_width_us": 0.125,
+  "delayed_times_us": {
+    "nocd": [
+      0.0,
+      18.25,
+      22.125,
+      31.875,
+      66.0,
+      108.125,
+      118.0,
+      162.0,
+      175.25,
+      232.5,
+      275.0,
+      327.875,
+      398.0,
+      584.25,
+      981.25
+    ],
+    "t0": [
+      0.0,
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.375,
+      0.375,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.625,
+      0.625,
+      0.625,
+      0.625,
+      0.625,
+      0.625,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.125,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.375,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.625,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.75,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      1.875,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.125,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.25,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.375,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.625,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.75,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      2.875,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.0,
+      3.125,
+      3.125,
+      3.125,
+      3.125,
+      3.125,
+      3.125,
+      3.125,
+      3.125,
+      3.125,
+      3.125,
+      3.25,
+      3.25,
+      3.25,
+      3.25,
+      3.25,
+      3.25,
+      3.25,
+      3.25,
+      3.25,
+      3.25,
+      3.375,
+      3.375,
+      3.375,
+      3.375,
+      3.375,
+      3.375,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.625,
+      3.625,
+      3.625,
+      3.625,
+      3.625,
+      3.625,
+      3.625,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.75,
+      3.875,
+      3.875,
+      3.875,
+      3.875,
+      3.875,
+      3.875,
+      4.0,
+      4.125,
+      4.125,
+      4.125,
+      4.125,
+      4.25,
+      4.25,
+      4.25,
+      4.25,
+      4.25,
+      4.25,
+      4.375,
+      4.375,
+      4.375,
+      4.375,
+      4.375,
+      4.375,
+      4.375,
+      4.375,
+      4.375,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.75,
+      4.75,
+      4.75,
+      4.75,
+      4.75,
+      4.75,
+      4.75,
+      4.875,
+      4.875,
+      4.875,
+      4.875,
+      4.875,
+      4.875,
+      4.875,
+      4.875,
+      4.875,
+      5.0,
+      5.0,
+      5.0,
+      5.125,
+      5.125,
+      5.125,
+      5.125,
+      5.25,
+      5.25,
+      5.25,
+      5.375,
+      5.375,
+      5.375,
+      5.375,
+      5.5,
+      5.5,
+      5.625,
+      5.625,
+      5.625,
+      5.625,
+      5.625,
+      5.625,
+      5.75,
+      5.875,
+      5.875,
+      5.875,
+      6.0,
+      6.125,
+      6.125,
+      6.125,
+      6.25,
+      6.25,
+      6.25,
+      6.5,
+      6.5,
+      6.5,
+      6.625,
+      6.625,
+      6.75,
+      6.75,
+      6.75,
+      6.75,
+      6.875,
+      7.0,
+      7.0,
+      7.0,
+      7.125,
+      7.25,
+      7.25,
+      7.25,
+      7.25,
+      7.5,
+      7.5,
+      7.625,
+      7.625,
+      7.75,
+      7.75,
+      7.75,
+      7.875,
+      7.875,
+      7.875,
+      8.0,
+      8.0,
+      8.125,
+      8.125,
+      8.375,
+      8.375,
+      8.5,
+      8.5,
+      8.5,
+      8.5,
+      8.5,
+      8.625,
+      8.625,
+      8.75,
+      8.75,
+      8.75,
+      8.75,
+      9.0,
+      9.25,
+      9.5,
+      9.5,
+      9.5,
+      9.75,
+      10.125,
+      10.25,
+      10.375,
+      10.5,
+      10.5,
+      10.75,
+      10.75,
+      10.875,
+      11.0,
+      11.0,
+      11.125,
+      11.25,
+      11.625,
+      11.75,
+      12.125,
+      12.25,
+      12.375,
+      12.5,
+      12.625,
+      12.75,
+      12.875,
+      13.125,
+      13.375,
+      13.625,
+      14.0,
+      14.375,
+      14.625,
+      15.625,
+      15.625,
+      15.875,
+      16.125,
+      16.125,
+      16.25,
+      16.375,
+      16.75,
+      17.125,
+      17.625,
+      17.625,
+      17.75,
+      17.75,
+      18.125,
+      18.875,
+      19.0,
+      19.375,
+      19.875,
+      20.25,
+      20.25,
+      20.375,
+      20.875,
+      21.75,
+      21.875,
+      22.125,
+      22.5,
+      22.75,
+      22.875,
+      23.75,
+      23.75,
+      23.875,
+      24.875,
+      25.0,
+      26.0,
+      26.125,
+      26.75,
+      26.75,
+      27.0,
+      27.5,
+      27.625,
+      27.625,
+      29.125,
+      29.5,
+      30.0,
+      30.625,
+      31.125,
+      32.0,
+      32.75,
+      32.875,
+      33.0,
+      33.0,
+      33.125,
+      33.25,
+      33.375,
+      33.625,
+      33.75,
+      34.0,
+      34.75,
+      35.0,
+      35.125,
+      35.5,
+      35.625,
+      35.75,
+      36.5,
+      37.0,
+      38.125,
+      38.25,
+      39.5,
+      39.5,
+      39.625,
+      40.0,
+      41.25,
+      41.25,
+      41.25,
+      42.75,
+      42.875,
+      43.125,
+      43.375,
+      43.75,
+      43.875,
+      44.75,
+      45.0,
+      46.375,
+      46.5,
+      46.625,
+      46.75,
+      47.125,
+      48.5,
+      48.75,
+      49.25,
+      49.25,
+      49.375,
+      49.375,
+      49.5,
+      49.5,
+      50.375,
+      51.0,
+      51.125,
+      51.25,
+      52.125,
+      52.125,
+      52.5,
+      53.75,
+      57.0,
+      57.125,
+      57.5,
+      57.875,
+      58.5,
+      60.25,
+      60.375,
+      60.5,
+      60.5,
+      60.75,
+      60.875,
+      61.0,
+      61.0,
+      61.25,
+      61.5,
+      61.875,
+      62.0,
+      62.25,
+      63.625,
+      64.125,
+      65.75,
+      65.875,
+      67.0,
+      67.125,
+      67.375,
+      67.625,
+      68.375,
+      68.875,
+      72.375,
+      72.625,
+      73.0,
+      73.25,
+      73.5,
+      73.5,
+      75.125,
+      75.25,
+      75.625,
+      76.375,
+      76.875,
+      77.875,
+      78.5,
+      78.75,
+      80.0,
+      80.375,
+      80.625,
+      81.0,
+      82.875,
+      84.625,
+      85.875,
+      86.0,
+      88.75,
+      89.75,
+      90.25,
+      90.75,
+      91.375,
+      92.0,
+      92.375,
+      92.625,
+      92.75,
+      93.5,
+      93.75,
+      93.875,
+      94.75,
+      96.0,
+      100.375,
+      100.75,
+      101.125,
+      101.25,
+      103.0,
+      105.75,
+      108.0,
+      108.875,
+      111.0,
+      111.125,
+      111.875,
+      112.125,
+      112.25,
+      113.375,
+      115.125,
+      115.375,
+      116.0,
+      117.0,
+      117.375,
+      118.125,
+      120.5,
+      121.5,
+      121.875,
+      123.0,
+      123.625,
+      127.125,
+      129.875,
+      130.625,
+      132.0,
+      133.0,
+      133.875,
+      134.25,
+      134.5,
+      135.625,
+      139.625,
+      139.75,
+      141.875,
+      143.5,
+      147.625,
+      154.125,
+      157.25,
+      160.125,
+      161.125,
+      161.25,
+      161.75,
+      164.0,
+      167.625,
+      167.75,
+      170.625,
+      170.75,
+      171.875,
+      172.625,
+      173.25,
+      173.875,
+      175.25,
+      177.0,
+      177.875,
+      178.875,
+      179.125,
+      179.875,
+      180.875,
+      181.5,
+      182.625,
+      183.125,
+      183.25,
+      184.375,
+      184.5,
+      186.0,
+      187.625,
+      190.125,
+      191.0,
+      194.625,
+      195.25,
+      195.5,
+      199.375,
+      200.25,
+      200.375,
+      205.375,
+      210.375,
+      210.875,
+      216.625,
+      219.125,
+      224.5,
+      229.25,
+      230.25,
+      231.375,
+      234.75,
+      234.875,
+      235.625,
+      247.625,
+      248.375,
+      250.125,
+      255.75,
+      256.125,
+      261.0,
+      268.25,
+      271.75,
+      277.75,
+      278.5,
+      279.25,
+      280.5,
+      282.0,
+      282.5,
+      283.0,
+      290.0,
+      294.625,
+      296.75,
+      303.625,
+      306.5,
+      311.5,
+      312.5,
+      313.5,
+      313.625,
+      319.625,
+      320.75,
+      322.125,
+      326.875,
+      328.25,
+      334.5,
+      341.625,
+      346.625,
+      350.0,
+      352.875,
+      354.0,
+      355.25,
+      373.375,
+      377.375,
+      378.25,
+      378.25,
+      381.75,
+      394.625,
+      395.875,
+      397.0,
+      411.75,
+      416.875,
+      423.375,
+      431.0,
+      431.875,
+      437.0,
+      441.25,
+      444.25,
+      446.125,
+      446.875,
+      452.25,
+      453.0,
+      457.0,
+      462.5,
+      466.25,
+      473.5,
+      476.375,
+      484.375,
+      496.5,
+      529.125,
+      536.375,
+      538.125,
+      539.125,
+      541.0,
+      542.375,
+      562.125,
+      577.5,
+      579.75,
+      583.625,
+      606.875,
+      612.5,
+      619.25,
+      667.375,
+      672.75,
+      684.5,
+      723.875,
+      737.125,
+      781.375,
+      796.25,
+      826.25,
+      841.375,
+      868.375,
+      933.875,
+      961.375,
+      1070.625,
+      1308.125,
+      1334.75,
+      1472.0,
+      1785.0
+    ],
+    "t1016": [],
+    "t500": [
+      0.625,
+      0.875,
+      1.5,
+      2.25,
+      2.875,
+      5.75,
+      18.375,
+      52.875,
+      55.375,
+      57.75,
+      68.875,
+      81.0,
+      129.25,
+      137.5,
+      155.0,
+      156.625,
+      225.5,
+      247.0,
+      253.5,
+      264.5,
+      283.75,
+      293.75,
+      308.625,
+      365.375,
+      440.75,
+      553.75,
+      599.0,
+      693.375,
+      702.375,
+      870.625,
+      933.25,
+      1052.375,
+      1081.875,
+      1173.0,
+      1210.0,
+      1318.625,
+      1696.375
+    ]
+  },
+  "energy_cuts": {
+    "delayed_each_positive": true,
+    "delayed_sum_max_mev": 11.0,
+    "delayed_sum_min_mev": 3.0,
+    "prompt_max_mev": 0.5,
+    "prompt_min_mev": 0.15
+  },
+  "experiment_id": "E11",
+  "levels": [
+    {
+      "cadmium_captures": {
+        "cadmium": 2614,
+        "thermal": 862,
+        "thermal_cd113": 860
+      },
+      "cdcl2_mass_fraction": 0.1691,
+      "delayed_events": {
+        "fraction": 0.029833333333333333,
+        "k": 895,
+        "n": 30000,
+        "wilson95": [
+          0.027967575601427687,
+          0.03181948404167447
+        ]
+      },
+      "delayed_events_by_primary_fate": {
+        "captured:T0:L:Z1A1": 1,
+        "captured:T0:L:Z1A2": 1,
+        "captured:T0:L:Z6A12": 1,
+        "captured:T0:R:Z6A12": 6,
+        "captured:Target:Z17A35": 14,
+        "captured:Target:Z48A111": 1,
+        "captured:Target:Z48A113": 862,
+        "captured:Target:Z48A114": 1,
+        "captured:Target:Z48A116": 1,
+        "stopped:Target": 7
+      },
+      "delayed_events_per_seed": {
+        "mean": 0.029833333333333333,
+        "sample_sd": 0.0010408329997330659,
+        "values": [
+          0.0295,
+          0.029,
+          0.031
+        ]
+      },
+      "detector_entry_below_1ev": 0,
+      "entered_detector": {
+        "fraction": 0.9931333333333333,
+        "k": 29794,
+        "n": 30000,
+        "wilson95": [
+          0.9921336580217551,
+          0.9940067347212401
+        ]
+      },
+      "entered_shield": {
+        "fraction": 0.0,
+        "k": 0,
+        "n": 30000,
+        "wilson95": [
+          0.0,
+          0.0001280322330047772
+        ]
+      },
+      "entered_target": {
+        "fraction": 0.13653333333333334,
+        "k": 4096,
+        "n": 30000,
+        "wilson95": [
+          0.13269449373150222,
+          0.14046524383307674
+        ]
+      },
+      "fake_pair_events": [
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 1
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 2
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 4
+        },
+        {
+          "fraction": 3.3333333333333335e-05,
+          "k": 1,
+          "n": 30000,
+          "wilson95": [
+            5.88417606494466e-06,
+            0.00018880618812429888
+          ],
+          "window_us": 8
+        },
+        {
+          "fraction": 3.3333333333333335e-05,
+          "k": 1,
+          "n": 30000,
+          "wilson95": [
+            5.88417606494466e-06,
+            0.00018880618812429888
+          ],
+          "window_us": 16
+        },
+        {
+          "fraction": 3.3333333333333335e-05,
+          "k": 1,
+          "n": 30000,
+          "wilson95": [
+            5.88417606494466e-06,
+            0.00018880618812429888
+          ],
+          "window_us": 32
+        }
+      ],
+      "fates": {
+        "captured:T0:L:Z1A1": 6216,
+        "captured:T0:L:Z1A2": 1,
+        "captured:T0:L:Z6A12": 36,
+        "captured:T0:R:Z1A1": 6297,
+        "captured:T0:R:Z6A12": 58,
+        "captured:Target:Z17A35": 57,
+        "captured:Target:Z1A1": 36,
+        "captured:Target:Z48A110": 3,
+        "captured:Target:Z48A111": 6,
+        "captured:Target:Z48A113": 2592,
+        "captured:Target:Z48A114": 1,
+        "captured:Target:Z48A116": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 2,
+        "escaped:World": 14570,
+        "stopped:Target": 29,
+        "stopped:World": 94
+      },
+      "generated": 30000,
+      "level": "t0",
+      "median_detector_entry_mev": 2.0,
+      "median_first_delayed_us": 5.375,
+      "neutron_captures": 15321,
+      "prompt_events": {
+        "fraction": 0.0020666666666666667,
+        "k": 62,
+        "n": 30000,
+        "wilson95": [
+          0.0016126176770605448,
+          0.002648218689381146
+        ]
+      },
+      "runs": [
+        {
+          "cadmium_captures": {
+            "cadmium": 829,
+            "isotopes": {
+              "110": 2,
+              "111": 2,
+              "113": 825
+            },
+            "thermal": 290,
+            "thermal_cd113": 288
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111001,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 0,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 295,
+          "delayed_events_by_primary_fate": {
+            "captured:T0:L:Z1A1": 1,
+            "captured:T0:L:Z1A2": 1,
+            "captured:T0:R:Z6A12": 2,
+            "captured:Target:Z17A35": 8,
+            "captured:Target:Z48A111": 1,
+            "captured:Target:Z48A113": 282
+          },
+          "entered_detector": 9931,
+          "entered_shield": 0,
+          "entered_target": 1292,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:T0:L:Z1A1": 2066,
+            "captured:T0:L:Z1A2": 1,
+            "captured:T0:L:Z6A12": 14,
+            "captured:T0:R:Z1A1": 2114,
+            "captured:T0:R:Z6A12": 21,
+            "captured:Target:Z17A35": 22,
+            "captured:Target:Z1A1": 12,
+            "captured:Target:Z48A110": 2,
+            "captured:Target:Z48A111": 2,
+            "captured:Target:Z48A113": 823,
+            "captured:World:Z7A14": 1,
+            "escaped:World": 4879,
+            "stopped:Target": 7,
+            "stopped:World": 36
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t0",
+          "native_command": "cowan_reines_external e11 111001 10000 /data/native 0.0 0.1691",
+          "neutron_captures": 5080,
+          "primary_captures": 5078,
+          "prompt_events": 17,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "180fc138179aad146ac1dbf4d84a2ca611cdfdc1e3a9dd3d5bfb809168812151",
+            "conditions.json": "856ed3a3b6ad4d8716272ed4ff9e3075be2e5bd56d4a81d07ff0d97f83a848d6",
+            "deposits.csv": "be748afe97ec68e8ddf8fd2c7993e59b3ba3883265ccaa77ec67eed59b69ffcd",
+            "entries.csv": "ebda27b9d6d435e1018a171fe8106c2d020698904b26c170ec4bb08ee6f3330a",
+            "fates.csv": "248ea35691ba448d3a92ff7863003c0894a1eacc231f6f40bb86202ea1131cd9",
+            "primaries.csv": "9329d0ae5ef1441d204a79868371687392de3d869294f2f95da84f2384fbac35"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": -2.208497378404808,
+              "quantity": "mean x",
+              "z": -0.6189692019061158
+            },
+            {
+              "expected": 127308.0,
+              "mean": 128505.44727978387,
+              "quantity": "mean x^2",
+              "z": 1.0516124348308584
+            },
+            {
+              "expected": 0,
+              "mean": 4.9694355179982095,
+              "quantity": "mean z",
+              "z": 1.721462960422052
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 84255.91398684315,
+              "quantity": "mean z^2",
+              "z": 1.2377718335844872
+            }
+          ]
+        },
+        {
+          "cadmium_captures": {
+            "cadmium": 866,
+            "isotopes": {
+              "110": 1,
+              "111": 2,
+              "113": 861,
+              "114": 1,
+              "116": 1
+            },
+            "thermal": 283,
+            "thermal_cd113": 283
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111002,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 0,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 290,
+          "delayed_events_by_primary_fate": {
+            "captured:T0:R:Z6A12": 2,
+            "captured:Target:Z17A35": 3,
+            "captured:Target:Z48A113": 282,
+            "captured:Target:Z48A114": 1,
+            "captured:Target:Z48A116": 1,
+            "stopped:Target": 1
+          },
+          "entered_detector": 9943,
+          "entered_shield": 0,
+          "entered_target": 1368,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "fates": {
+            "captured:T0:L:Z1A1": 2152,
+            "captured:T0:L:Z6A12": 13,
+            "captured:T0:R:Z1A1": 2048,
+            "captured:T0:R:Z6A12": 23,
+            "captured:Target:Z17A35": 19,
+            "captured:Target:Z1A1": 13,
+            "captured:Target:Z48A110": 1,
+            "captured:Target:Z48A111": 2,
+            "captured:Target:Z48A113": 858,
+            "captured:Target:Z48A114": 1,
+            "captured:Target:Z48A116": 1,
+            "escaped:World": 4830,
+            "stopped:Target": 9,
+            "stopped:World": 30
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t0",
+          "native_command": "cowan_reines_external e11 111002 10000 /data/native 0.0 0.1691",
+          "neutron_captures": 5136,
+          "primary_captures": 5131,
+          "prompt_events": 19,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "b004504edc8a942f02fcc9d518cb2628b0242b1420902c2a6c62965be0d71d61",
+            "conditions.json": "6f0e18940207e62a8ea688ad48c4138cde510b7ba935e116c02ca7ebc216c229",
+            "deposits.csv": "8cfa7bb865a278cb2495850f93e28a6869ccc4a3702d4058484d1f211e852a30",
+            "entries.csv": "6dd378d47a33bdf71ff612088f6ea2285795d81d020ac674a64c051eb5c3911e",
+            "fates.csv": "9c2f3051fb07dbd6238f683a322942580a041fb181ce21c3e72d4db316aa6077",
+            "primaries.csv": "656a308763594165d72c632621096f567381940d907b6525988a8611949cab8c"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": -2.6869396303837583,
+              "quantity": "mean x",
+              "z": -0.753060834416668
+            },
+            {
+              "expected": 127308.0,
+              "mean": 126786.05132303885,
+              "quantity": "mean x^2",
+              "z": -0.45838153236686563
+            },
+            {
+              "expected": 0,
+              "mean": 0.6243360786174044,
+              "quantity": "mean z",
+              "z": 0.21627636183273224
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 83204.58267610708,
+              "quantity": "mean z^2",
+              "z": -0.17273713302340174
+            }
+          ]
+        },
+        {
+          "cadmium_captures": {
+            "cadmium": 919,
+            "isotopes": {
+              "111": 2,
+              "113": 917
+            },
+            "thermal": 289,
+            "thermal_cd113": 289
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111003,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 0,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 310,
+          "delayed_events_by_primary_fate": {
+            "captured:T0:L:Z6A12": 1,
+            "captured:T0:R:Z6A12": 2,
+            "captured:Target:Z17A35": 3,
+            "captured:Target:Z48A113": 298,
+            "stopped:Target": 6
+          },
+          "entered_detector": 9920,
+          "entered_shield": 0,
+          "entered_target": 1436,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:T0:L:Z1A1": 1998,
+            "captured:T0:L:Z6A12": 9,
+            "captured:T0:R:Z1A1": 2135,
+            "captured:T0:R:Z6A12": 14,
+            "captured:Target:Z17A35": 16,
+            "captured:Target:Z1A1": 11,
+            "captured:Target:Z48A111": 2,
+            "captured:Target:Z48A113": 911,
+            "captured:World:Z18A40": 1,
+            "captured:World:Z7A14": 1,
+            "escaped:World": 4861,
+            "stopped:Target": 13,
+            "stopped:World": 28
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t0",
+          "native_command": "cowan_reines_external e11 111003 10000 /data/native 0.0 0.1691",
+          "neutron_captures": 5105,
+          "primary_captures": 5098,
+          "prompt_events": 26,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "ac8f3e52e9f6b865eb876cf32de731165eea96969af04e242fc63304bc04b9eb",
+            "conditions.json": "2b428bd83768a9236c3ea15083c0656128e18035184d667fc439d117fdbfaa5d",
+            "deposits.csv": "a24a5816111271d16c8a474c91fd7dd4f071870850ef7b4e368bf426b2670914",
+            "entries.csv": "b53ae8e0e59ec6116fe60aee424fe6393943c9aa603021462683c45ce5c81333",
+            "fates.csv": "279f791123893400e2222801937e9d2a8c3946742529bf761b7e83c280f5ab4d",
+            "primaries.csv": "ee28180d09fd5f069cf6ba7dfc4e1c58de15c037902c0609a2deb8719e8f5fe2"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": 2.3422937001692725,
+              "quantity": "mean x",
+              "z": 0.6564679118028611
+            },
+            {
+              "expected": 127308.0,
+              "mean": 127308.05255605273,
+              "quantity": "mean x^2",
+              "z": 4.615535022783404e-05
+            },
+            {
+              "expected": 0,
+              "mean": -1.2422507622617038,
+              "quantity": "mean z",
+              "z": -0.43032828719568744
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 83321.97049376674,
+              "quantity": "mean z^2",
+              "z": -0.01524484901298814
+            }
+          ]
+        }
+      ],
+      "seeds": [
+        111001,
+        111002,
+        111003
+      ],
+      "shield_thickness_mm": 0
+    },
+    {
+      "cadmium_captures": {
+        "cadmium": 110,
+        "thermal": 52,
+        "thermal_cd113": 52
+      },
+      "cdcl2_mass_fraction": 0.1691,
+      "delayed_events": {
+        "fraction": 0.0012333333333333332,
+        "k": 37,
+        "n": 30000,
+        "wilson95": [
+          0.0008949608379131558,
+          0.0016994222489168766
+        ]
+      },
+      "delayed_events_by_primary_fate": {
+        "captured:Target:Z48A113": 37
+      },
+      "delayed_events_per_seed": {
+        "mean": 0.0012333333333333332,
+        "sample_sd": 0.0006429100507328637,
+        "values": [
+          0.0017,
+          0.0005,
+          0.0015
+        ]
+      },
+      "delayed_ratio_to_unshielded": {
+        "ci95": [
+          0.02976770624453707,
+          0.05741323340447665
+        ],
+        "method": "Katz log interval",
+        "ratio": 0.041340782122905026
+      },
+      "detector_entry_below_1ev": 563,
+      "entered_detector": {
+        "fraction": 0.0378,
+        "k": 1134,
+        "n": 30000,
+        "wilson95": [
+          0.0357004308693324,
+          0.04001792212685722
+        ]
+      },
+      "entered_shield": {
+        "fraction": 0.9966,
+        "k": 29898,
+        "n": 30000,
+        "wilson95": [
+          0.9958747001752204,
+          0.9971981382109592
+        ]
+      },
+      "entered_target": {
+        "fraction": 0.0046,
+        "k": 138,
+        "n": 30000,
+        "wilson95": [
+          0.0038951419897705485,
+          0.005431712346690586
+        ]
+      },
+      "fake_pair_events": [
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 1
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 2
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 4
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 8
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 16
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 32
+        }
+      ],
+      "fates": {
+        "captured:Shield:Z1A1": 13252,
+        "captured:Shield:Z8A16": 6,
+        "captured:T0:L:Z1A1": 249,
+        "captured:T0:L:Z6A12": 2,
+        "captured:T0:R:Z1A1": 263,
+        "captured:T0:R:Z1A2": 1,
+        "captured:T0:R:Z6A12": 2,
+        "captured:Target:Z17A35": 2,
+        "captured:Target:Z1A1": 1,
+        "captured:Target:Z48A110": 1,
+        "captured:Target:Z48A113": 109,
+        "captured:World:Z7A14": 3,
+        "escaped:World": 16016,
+        "stopped:Shield": 5,
+        "stopped:World": 88
+      },
+      "generated": 30000,
+      "level": "t500",
+      "median_detector_entry_mev": 1.7794145037441922e-06,
+      "median_first_delayed_us": 253.5,
+      "neutron_captures": 13891,
+      "prompt_events": {
+        "fraction": 0.0005,
+        "k": 15,
+        "n": 30000,
+        "wilson95": [
+          0.0003030421933530105,
+          0.000824862007418762
+        ]
+      },
+      "runs": [
+        {
+          "cadmium_captures": {
+            "cadmium": 44,
+            "isotopes": {
+              "110": 1,
+              "113": 43
+            },
+            "thermal": 22,
+            "thermal_cd113": 22
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111101,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 500,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 17,
+          "delayed_events_by_primary_fate": {
+            "captured:Target:Z48A113": 17
+          },
+          "entered_detector": 371,
+          "entered_shield": 9969,
+          "entered_target": 51,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:Shield:Z1A1": 4421,
+            "captured:Shield:Z8A16": 1,
+            "captured:T0:L:Z1A1": 79,
+            "captured:T0:L:Z6A12": 1,
+            "captured:T0:R:Z1A1": 80,
+            "captured:T0:R:Z1A2": 1,
+            "captured:T0:R:Z6A12": 1,
+            "captured:Target:Z1A1": 1,
+            "captured:Target:Z48A110": 1,
+            "captured:Target:Z48A113": 43,
+            "captured:World:Z7A14": 1,
+            "escaped:World": 5340,
+            "stopped:Shield": 1,
+            "stopped:World": 29
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t500",
+          "native_command": "cowan_reines_external e11 111101 10000 /data/native 500.0 0.1691",
+          "neutron_captures": 4630,
+          "primary_captures": 4630,
+          "prompt_events": 6,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "db9a30eb97878d22a37ebaf3025e29ee49689e7378b59b8a326fc909b75907d7",
+            "conditions.json": "5bf0490350dc635a62b142a1296e9c48ccba5ae2508bc1de758529f16749ea57",
+            "deposits.csv": "71834e19df6d3444b6630ef656e6bd1851c44a4362b9285a529880c6e82b187c",
+            "entries.csv": "a0713df09eb3fa9adc4a666b3d24a2a7e88dec9a1bf341f5db564614d8f3bfda",
+            "fates.csv": "4fc54073f1cb306471c980af467d9264e927de2ebe9cf8da65466cae3b57eb62",
+            "primaries.csv": "bc7e9712db23cf1b580c01cb67a8751e060c3441339fdc412269661c01fe767f"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": 0.9502276967333232,
+              "quantity": "mean x",
+              "z": 0.26631758082544765
+            },
+            {
+              "expected": 127308.0,
+              "mean": 126392.86539145527,
+              "quantity": "mean x^2",
+              "z": -0.8036820911759963
+            },
+            {
+              "expected": 0,
+              "mean": -1.8665583263285916,
+              "quantity": "mean z",
+              "z": -0.6465947712983697
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 83433.68241032318,
+              "quantity": "mean z^2",
+              "z": 0.13463241457719735
+            }
+          ]
+        },
+        {
+          "cadmium_captures": {
+            "cadmium": 30,
+            "isotopes": {
+              "113": 30
+            },
+            "thermal": 14,
+            "thermal_cd113": 14
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111102,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 500,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 5,
+          "delayed_events_by_primary_fate": {
+            "captured:Target:Z48A113": 5
+          },
+          "entered_detector": 361,
+          "entered_shield": 9962,
+          "entered_target": 43,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:Shield:Z1A1": 4413,
+            "captured:Shield:Z8A16": 3,
+            "captured:T0:L:Z1A1": 79,
+            "captured:T0:R:Z1A1": 92,
+            "captured:Target:Z17A35": 1,
+            "captured:Target:Z48A113": 30,
+            "captured:World:Z7A14": 2,
+            "escaped:World": 5346,
+            "stopped:Shield": 1,
+            "stopped:World": 33
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t500",
+          "native_command": "cowan_reines_external e11 111102 10000 /data/native 500.0 0.1691",
+          "neutron_captures": 4620,
+          "primary_captures": 4620,
+          "prompt_events": 6,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "d2d94532892850b872d8d0160aedfe1f33328346eabd35eddd794c40a463bdc1",
+            "conditions.json": "6db0196c34ef5464c5e471ea1d89b2b27cb2c78b6709c32e1cd436063753098e",
+            "deposits.csv": "90c07cbf517d07b361ad99ea1ec1413f02332c605cf1781e99e1a6a56f9c3299",
+            "entries.csv": "ed0bbd654a60fda37aa5168d061490e0d1f22951c0aa12e206e0e95fd6b9a614",
+            "fates.csv": "3ec9e0ce356e72ebcc08deee74f30ee4b0a147d28db8aac996069441d6cca9df",
+            "primaries.csv": "838b9460adb2167448cd9cf440eb48a3a5564ecf0e36b1ccc7eb1ade8e0924ca"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": -6.095701911275221,
+              "quantity": "mean x",
+              "z": -1.7084248249390606
+            },
+            {
+              "expected": 127308.0,
+              "mean": 127404.21466196569,
+              "quantity": "mean x^2",
+              "z": 0.08449685981534365
+            },
+            {
+              "expected": 0,
+              "mean": 3.14595025958221,
+              "quantity": "mean z",
+              "z": 1.089789137536177
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 84357.0895882411,
+              "quantity": "mean z^2",
+              "z": 1.373513147018626
+            }
+          ]
+        },
+        {
+          "cadmium_captures": {
+            "cadmium": 36,
+            "isotopes": {
+              "113": 36
+            },
+            "thermal": 16,
+            "thermal_cd113": 16
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111103,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 500,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 15,
+          "delayed_events_by_primary_fate": {
+            "captured:Target:Z48A113": 15
+          },
+          "entered_detector": 402,
+          "entered_shield": 9967,
+          "entered_target": 44,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:Shield:Z1A1": 4418,
+            "captured:Shield:Z8A16": 2,
+            "captured:T0:L:Z1A1": 91,
+            "captured:T0:L:Z6A12": 1,
+            "captured:T0:R:Z1A1": 91,
+            "captured:T0:R:Z6A12": 1,
+            "captured:Target:Z17A35": 1,
+            "captured:Target:Z48A113": 36,
+            "escaped:World": 5330,
+            "stopped:Shield": 3,
+            "stopped:World": 26
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t500",
+          "native_command": "cowan_reines_external e11 111103 10000 /data/native 500.0 0.1691",
+          "neutron_captures": 4641,
+          "primary_captures": 4641,
+          "prompt_events": 3,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "5b08ce3b192a6437c242b10e28c49c0a6f6dcb14b592fa7e7b44b659de4529a0",
+            "conditions.json": "e19b89501d4963aeb1167cbfe2b43d2442b1f2512e6fbf44e9c3f02b90573c5d",
+            "deposits.csv": "b7cfea6f82322fbb9fa90a13163d765166b67c276b9e0d02844b25cac6366bd3",
+            "entries.csv": "f0ac1f258be135019731c57b5cc508ffa051599941b992c1ad1c426130f3ec35",
+            "fates.csv": "6053030b8aef3368adae4c5231677eef545a387bfcb924d186ec18c3c910c1d2",
+            "primaries.csv": "5ad6e853a67306a603a47ae165bac046fc9814f692240753a8b433aa1dc2fd44"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": -2.1294817136719573,
+              "quantity": "mean x",
+              "z": -0.5968237090402378
+            },
+            {
+              "expected": 127308.0,
+              "mean": 126979.66835724244,
+              "quantity": "mean x^2",
+              "z": -0.2883447514571303
+            },
+            {
+              "expected": 0,
+              "mean": -1.4417824042932215,
+              "quantity": "mean z",
+              "z": -0.49944807553893433
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 82442.13902429804,
+              "quantity": "mean z^2",
+              "z": -1.1956626336983138
+            }
+          ]
+        }
+      ],
+      "seeds": [
+        111101,
+        111102,
+        111103
+      ],
+      "shield_thickness_mm": 500
+    },
+    {
+      "cadmium_captures": {
+        "cadmium": 1,
+        "thermal": 1,
+        "thermal_cd113": 1
+      },
+      "cdcl2_mass_fraction": 0.1691,
+      "delayed_events": {
+        "fraction": 0.0,
+        "k": 0,
+        "n": 30000,
+        "wilson95": [
+          0.0,
+          0.0001280322330047772
+        ]
+      },
+      "delayed_events_by_primary_fate": {},
+      "delayed_events_per_seed": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "delayed_ratio_to_unshielded": {
+        "ci95": [
+          0.0,
+          0.004291583229210409
+        ],
+        "method": "zero numerator: Wilson upper limit / reference fraction",
+        "ratio": 0.0
+      },
+      "detector_entry_below_1ev": 10,
+      "entered_detector": {
+        "fraction": 0.0005666666666666667,
+        "k": 17,
+        "n": 30000,
+        "wilson95": [
+          0.00035384450821809074,
+          0.0009073759549226145
+        ]
+      },
+      "entered_shield": {
+        "fraction": 0.9995,
+        "k": 29985,
+        "n": 30000,
+        "wilson95": [
+          0.9991751379925813,
+          0.999696957806647
+        ]
+      },
+      "entered_target": {
+        "fraction": 3.3333333333333335e-05,
+        "k": 1,
+        "n": 30000,
+        "wilson95": [
+          5.88417606494466e-06,
+          0.00018880618812429888
+        ]
+      },
+      "fake_pair_events": [
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 1
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 2
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 4
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 8
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 16
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 32
+        }
+      ],
+      "fates": {
+        "captured:Shield:Z1A1": 13924,
+        "captured:Shield:Z1A2": 3,
+        "captured:Shield:Z8A16": 6,
+        "captured:T0:L:Z1A1": 3,
+        "captured:T0:R:Z1A1": 5,
+        "captured:Target:Z48A113": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 1,
+        "escaped:World": 15992,
+        "stopped:Shield": 1,
+        "stopped:World": 63
+      },
+      "generated": 30000,
+      "level": "t1016",
+      "median_detector_entry_mev": 1.1904410257557174e-07,
+      "median_first_delayed_us": null,
+      "neutron_captures": 13944,
+      "prompt_events": {
+        "fraction": 6.666666666666667e-05,
+        "k": 2,
+        "n": 30000,
+        "wilson95": [
+          1.8282594988677412e-05,
+          0.00024306590038503247
+        ]
+      },
+      "runs": [
+        {
+          "cadmium_captures": {
+            "cadmium": 0,
+            "isotopes": {},
+            "thermal": 0,
+            "thermal_cd113": 0
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111201,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 1016,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 0,
+          "delayed_events_by_primary_fate": {},
+          "entered_detector": 3,
+          "entered_shield": 9992,
+          "entered_target": 0,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:Shield:Z1A1": 4664,
+            "captured:Shield:Z8A16": 2,
+            "captured:T0:L:Z1A1": 1,
+            "captured:T0:R:Z1A1": 1,
+            "captured:World:Z18A40": 1,
+            "escaped:World": 5311,
+            "stopped:Shield": 1,
+            "stopped:World": 19
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t1016",
+          "native_command": "cowan_reines_external e11 111201 10000 /data/native 1016.0 0.1691",
+          "neutron_captures": 4669,
+          "primary_captures": 4669,
+          "prompt_events": 1,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "f0ff57588e04ba38184c4b5df2b45887e8d973fef3492027f8ac91b879aa9284",
+            "conditions.json": "e5d3bb75f02249cfee4fbbae4c5b2e56111bef37612fea088a7ad401c858f881",
+            "deposits.csv": "f9737bf1cbedae9d89e9684f785d8ed54d2135fa62279fddd08416969ff521bd",
+            "entries.csv": "deec576b9a815995ba97f1ca0047cb9ef08bf43f5a2f929838a8b57d45db9c33",
+            "fates.csv": "ab1c28703c1195c9657ba47ee480046bbbf052490e667df2ef1a1838255ca399",
+            "primaries.csv": "15a7cb5d0be20c62c29d602bf9989a19e0f0a54db1308f89397093dd62380bf0"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": 0.8555316170988481,
+              "quantity": "mean x",
+              "z": 0.23977738321954162
+            },
+            {
+              "expected": 127308.0,
+              "mean": 127710.3586037251,
+              "quantity": "mean x^2",
+              "z": 0.35335610851682886
+            },
+            {
+              "expected": 0,
+              "mean": -3.4460166991552725,
+              "quantity": "mean z",
+              "z": -1.1937352013335452
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 83284.54979585347,
+              "quantity": "mean z^2",
+              "z": -0.06544998359272497
+            }
+          ]
+        },
+        {
+          "cadmium_captures": {
+            "cadmium": 1,
+            "isotopes": {
+              "113": 1
+            },
+            "thermal": 1,
+            "thermal_cd113": 1
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111202,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 1016,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 0,
+          "delayed_events_by_primary_fate": {},
+          "entered_detector": 7,
+          "entered_shield": 9996,
+          "entered_target": 1,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:Shield:Z1A1": 4626,
+            "captured:Shield:Z1A2": 1,
+            "captured:Shield:Z8A16": 4,
+            "captured:T0:L:Z1A1": 1,
+            "captured:T0:R:Z1A1": 2,
+            "captured:Target:Z48A113": 1,
+            "escaped:World": 5341,
+            "stopped:World": 24
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t1016",
+          "native_command": "cowan_reines_external e11 111202 10000 /data/native 1016.0 0.1691",
+          "neutron_captures": 4635,
+          "primary_captures": 4635,
+          "prompt_events": 1,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "1d73579cf2aab6694a15ea3a81a92f8f55962cf5aa7ff777a1fc41d922b19af4",
+            "conditions.json": "8399fa943ba545f3e50b08a0541c2b3dfc158d44f77dcf4044ff9f47031bbf9e",
+            "deposits.csv": "9939f16e0cda05dab0d03c33ce3510678988aec487f5ba210f3fc2bc38503683",
+            "entries.csv": "eaaebd8376f1588bedfbd9caa8aed93bb392af595d567c642a9e82ca33100f91",
+            "fates.csv": "4f3d5bb584f7feff34bc90036f45313f6fead3cb3e395e53c4af9da666f445cd",
+            "primaries.csv": "65585eef8e7d73b2a5311b6611570e7e68d27a57f0052395b0c8be6b6481f7fc"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": -0.3351358893957223,
+              "quantity": "mean x",
+              "z": -0.09392757085326452
+            },
+            {
+              "expected": 127308.0,
+              "mean": 128022.28535609126,
+              "quantity": "mean x^2",
+              "z": 0.6272938902318419
+            },
+            {
+              "expected": 0,
+              "mean": -3.051635977751067,
+              "quantity": "mean z",
+              "z": -1.0571177119339952
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 83645.52023063501,
+              "quantity": "mean z^2",
+              "z": 0.4188426744307847
+            }
+          ]
+        },
+        {
+          "cadmium_captures": {
+            "cadmium": 0,
+            "isotopes": {},
+            "thermal": 0,
+            "thermal_cd113": 0
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111203,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 1016,
+            "solution_density_g_cm3": 1.1974966903357804,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 0,
+          "delayed_events_by_primary_fate": {},
+          "entered_detector": 7,
+          "entered_shield": 9997,
+          "entered_target": 0,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:Shield:Z1A1": 4634,
+            "captured:Shield:Z1A2": 2,
+            "captured:T0:L:Z1A1": 1,
+            "captured:T0:R:Z1A1": 2,
+            "captured:World:Z7A14": 1,
+            "escaped:World": 5340,
+            "stopped:World": 20
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "t1016",
+          "native_command": "cowan_reines_external e11 111203 10000 /data/native 1016.0 0.1691",
+          "neutron_captures": 4640,
+          "primary_captures": 4640,
+          "prompt_events": 0,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "988e8a2e78960026511e611f816cfd90cac5af69fea35e79b92d35894008deae",
+            "conditions.json": "ec3df5465e3d8d7d76b750f451b1bc9c38bca9299dc2599cbd217ee7071745a7",
+            "deposits.csv": "bfea3cb69ffda891f75d905f51a0902d6babd1edb9743f50ce666950dfd19ff1",
+            "entries.csv": "3febd09e5ab7d3e7e3d09619d255efadc692bd8cd8888d99559889cec5fe49ad",
+            "fates.csv": "7eab27b4eb82918e57920b8aba23ccec61d4645c1d2ec9f58f02677f42c09ce1",
+            "primaries.csv": "ebb8e8a2271d76b8c0d5d7f12bf7e6e1b0a6a8c1dc024de76790fb5c3b1dee57"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": 4.571662401612087,
+              "quantity": "mean x",
+              "z": 1.281286659327587
+            },
+            {
+              "expected": 127308.0,
+              "mean": 127914.73415110211,
+              "quantity": "mean x^2",
+              "z": 0.5328411435789352
+            },
+            {
+              "expected": 0,
+              "mean": -3.3402093298161306,
+              "quantity": "mean z",
+              "z": -1.1570824534314255
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 83559.58168004641,
+              "quantity": "mean z^2",
+              "z": 0.30354400982843344
+            }
+          ]
+        }
+      ],
+      "seeds": [
+        111201,
+        111202,
+        111203
+      ],
+      "shield_thickness_mm": 1016
+    },
+    {
+      "cadmium_captures": {
+        "cadmium": 0,
+        "thermal": 0,
+        "thermal_cd113": 0
+      },
+      "cdcl2_mass_fraction": 0.0,
+      "delayed_events": {
+        "fraction": 0.0005,
+        "k": 15,
+        "n": 30000,
+        "wilson95": [
+          0.0003030421933530105,
+          0.000824862007418762
+        ]
+      },
+      "delayed_events_by_primary_fate": {
+        "captured:T0:L:Z6A12": 7,
+        "captured:T0:R:Z1A1": 1,
+        "captured:T0:R:Z1A2": 1,
+        "captured:T0:R:Z6A12": 6
+      },
+      "delayed_events_per_seed": {
+        "mean": 0.0005,
+        "sample_sd": 9.999999999999996e-05,
+        "values": [
+          0.0005,
+          0.0006,
+          0.0004
+        ]
+      },
+      "delayed_ratio_to_unshielded": {
+        "ci95": [
+          0.010063748939388481,
+          0.02791108077505467
+        ],
+        "method": "Katz log interval",
+        "ratio": 0.01675977653631285
+      },
+      "detector_entry_below_1ev": 0,
+      "entered_detector": {
+        "fraction": 0.9932666666666666,
+        "k": 29798,
+        "n": 30000,
+        "wilson95": [
+          0.9922760066030707,
+          0.9941310186646624
+        ]
+      },
+      "entered_shield": {
+        "fraction": 0.0,
+        "k": 0,
+        "n": 30000,
+        "wilson95": [
+          0.0,
+          0.0001280322330047772
+        ]
+      },
+      "entered_target": {
+        "fraction": 0.13433333333333333,
+        "k": 4030,
+        "n": 30000,
+        "wilson95": [
+          0.13052129182291144,
+          0.13823900908349274
+        ]
+      },
+      "fake_pair_events": [
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 1
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 2
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 4
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 8
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 16
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ],
+          "window_us": 32
+        }
+      ],
+      "fates": {
+        "captured:T0:L:Z1A1": 6731,
+        "captured:T0:L:Z6A12": 48,
+        "captured:T0:R:Z1A1": 6811,
+        "captured:T0:R:Z1A2": 2,
+        "captured:T0:R:Z6A12": 54,
+        "captured:Target:Z1A1": 1251,
+        "captured:Target:Z8A16": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 1,
+        "escaped:World": 14992,
+        "stopped:Target": 1,
+        "stopped:World": 107
+      },
+      "generated": 30000,
+      "level": "nocd",
+      "median_detector_entry_mev": 2.0,
+      "median_first_delayed_us": 162.0,
+      "neutron_captures": 14900,
+      "prompt_events": {
+        "fraction": 0.0010666666666666667,
+        "k": 32,
+        "n": 30000,
+        "wilson95": [
+          0.0007557093979868386,
+          0.0015053830329208617
+        ]
+      },
+      "runs": [
+        {
+          "cadmium_captures": {
+            "cadmium": 0,
+            "isotopes": {},
+            "thermal": 0,
+            "thermal_cd113": 0
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0,
+            "cdcl2_mass_fraction": 0,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111301,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 0,
+            "solution_density_g_cm3": 0.9949999999999999,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 5,
+          "delayed_events_by_primary_fate": {
+            "captured:T0:L:Z6A12": 2,
+            "captured:T0:R:Z6A12": 3
+          },
+          "entered_detector": 9929,
+          "entered_shield": 0,
+          "entered_target": 1315,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:T0:L:Z1A1": 2266,
+            "captured:T0:L:Z6A12": 7,
+            "captured:T0:R:Z1A1": 2241,
+            "captured:T0:R:Z1A2": 1,
+            "captured:T0:R:Z6A12": 21,
+            "captured:Target:Z1A1": 421,
+            "captured:Target:Z8A16": 1,
+            "captured:World:Z18A40": 1,
+            "escaped:World": 5014,
+            "stopped:Target": 1,
+            "stopped:World": 26
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "nocd",
+          "native_command": "cowan_reines_external e11 111301 10000 /data/native 0.0 0.0",
+          "neutron_captures": 4959,
+          "primary_captures": 4959,
+          "prompt_events": 14,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "a80d75baad11c07b41ed28c214c72cf4fdce8b4b03a91df216df3b2530c48fca",
+            "conditions.json": "26df506dc84a013680d843bd16ba711e51c42abb500d325d34532fea2bc84f2b",
+            "deposits.csv": "7ca982be32ecee8d752234df5bddc94c450b2c280a98c037e280031171c3d9a1",
+            "entries.csv": "9bb07723502edc5521a4b7de4e04d526195ac2432e1b5147b8defac0cf6bb2cc",
+            "fates.csv": "8495cfa39e62f5e96ceff28b6451a2a74b33e7b37979420a864771d2bad553df",
+            "primaries.csv": "9d2ac86d0eb71caf22eccbdd8393217f36c3a52689ec1746fb424d74dd88b6ba"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": 1.0145572274046504,
+              "quantity": "mean x",
+              "z": 0.2843470331797841
+            },
+            {
+              "expected": 127308.0,
+              "mean": 127710.80069578881,
+              "quantity": "mean x^2",
+              "z": 0.3537443590222141
+            },
+            {
+              "expected": 0,
+              "mean": 4.904013024867397,
+              "quantity": "mean z",
+              "z": 1.6987999440099735
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 82246.63729695097,
+              "quantity": "mean z^2",
+              "z": -1.4579557249383248
+            }
+          ]
+        },
+        {
+          "cadmium_captures": {
+            "cadmium": 0,
+            "isotopes": {},
+            "thermal": 0,
+            "thermal_cd113": 0
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0,
+            "cdcl2_mass_fraction": 0,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111302,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 0,
+            "solution_density_g_cm3": 0.9949999999999999,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 6,
+          "delayed_events_by_primary_fate": {
+            "captured:T0:L:Z6A12": 3,
+            "captured:T0:R:Z1A1": 1,
+            "captured:T0:R:Z6A12": 2
+          },
+          "entered_detector": 9939,
+          "entered_shield": 0,
+          "entered_target": 1336,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:T0:L:Z1A1": 2189,
+            "captured:T0:L:Z6A12": 20,
+            "captured:T0:R:Z1A1": 2280,
+            "captured:T0:R:Z6A12": 13,
+            "captured:Target:Z1A1": 423,
+            "escaped:World": 5032,
+            "stopped:World": 43
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "nocd",
+          "native_command": "cowan_reines_external e11 111302 10000 /data/native 0.0 0.0",
+          "neutron_captures": 4925,
+          "primary_captures": 4925,
+          "prompt_events": 8,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "90ec1e9a7862fa50806aee9b17e4a8a56b6a7f53801177ddf07c3ad9992ddbca",
+            "conditions.json": "5dbfa7caa679af8e8d788b3fd266835455129c4c8aa854a91b51bda52301ed4e",
+            "deposits.csv": "a0df19408ccc75a300e007bbdea81cdfe231a43248b0269ffcc59106815d0061",
+            "entries.csv": "ea0f4f58f4177f9f2c0e89b1d0baf78079d26402e70ae32c69cfb1b2da2584e0",
+            "fates.csv": "1eb101bdb7840fdc320e1471e18d7cfef1b0e0d9c512ca58e6fb5060d442de5c",
+            "primaries.csv": "088a3ef33724d3eb1657397a2b898f056447be4c18604a7db4bbbc78e231aba6"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": -2.441174754282121,
+              "quantity": "mean x",
+              "z": -0.6841810201571363
+            },
+            {
+              "expected": 127308.0,
+              "mean": 127184.33089148269,
+              "quantity": "mean x^2",
+              "z": -0.10860768112039254
+            },
+            {
+              "expected": 0,
+              "mean": -2.329787798198419,
+              "quantity": "mean z",
+              "z": -0.8070621674667375
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 84229.38503585657,
+              "quantity": "mean z^2",
+              "z": 1.2021795109178308
+            }
+          ]
+        },
+        {
+          "cadmium_captures": {
+            "cadmium": 0,
+            "isotopes": {},
+            "thermal": 0,
+            "thermal_cd113": 0
+          },
+          "conditions": {
+            "bin_width_us": 0.125,
+            "cd_per_h": 0,
+            "cdcl2_mass_fraction": 0,
+            "completed": 10000,
+            "geant4_version_code": 1143,
+            "kinetic_energy_mev": 2,
+            "layout": "single_triad",
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "primary": "neutron",
+            "production_cut_mm": 0.1,
+            "seed": 111303,
+            "shield_density_g_cm3": 0.5,
+            "shield_material": "G4_WATER",
+            "shield_thickness_mm": 0,
+            "solution_density_g_cm3": 0.9949999999999999,
+            "source": "parallel +y beam, uniform over |x| < 618 mm and |z| < 500 mm at y = -1600 mm",
+            "study": "e11",
+            "target_composition": "isotope_components",
+            "world_half_mm": 2500
+          },
+          "delayed_events": 4,
+          "delayed_events_by_primary_fate": {
+            "captured:T0:L:Z6A12": 2,
+            "captured:T0:R:Z1A2": 1,
+            "captured:T0:R:Z6A12": 1
+          },
+          "entered_detector": 9930,
+          "entered_shield": 0,
+          "entered_target": 1379,
+          "fake_pair_events": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fates": {
+            "captured:T0:L:Z1A1": 2276,
+            "captured:T0:L:Z6A12": 21,
+            "captured:T0:R:Z1A1": 2290,
+            "captured:T0:R:Z1A2": 1,
+            "captured:T0:R:Z6A12": 20,
+            "captured:Target:Z1A1": 407,
+            "captured:World:Z7A14": 1,
+            "escaped:World": 4946,
+            "stopped:World": 38
+          },
+          "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+          "level": "nocd",
+          "native_command": "cowan_reines_external e11 111303 10000 /data/native 0.0 0.0",
+          "neutron_captures": 5016,
+          "primary_captures": 5016,
+          "prompt_events": 10,
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+            "captures.csv": "e535176df816c1335b5f8c8e23364c5db98ac94ee0c2871aefc9a644e903d474",
+            "conditions.json": "d1c0318f56328c52ddb01405588bffcfba3df7cbc080e78a39c07a271e53a3da",
+            "deposits.csv": "a83f3dca88949df57de113f32159a9722176fa8adf14bd91f43c742dd05aa2fd",
+            "entries.csv": "880b14003629f56187e48d4034f26cca86c3a7e4514a15ad0dde25b842b0bdcf",
+            "fates.csv": "cb9a92cef517d2d882152b43439b9c6e35963432641a4b016d3e8d9c8af3d4fe",
+            "primaries.csv": "aa762b165adb11df729dda84a67aee7a30e365e0d397048abadfdf05531bace5"
+          },
+          "source_moments": [
+            {
+              "expected": 0,
+              "mean": -0.138462621934821,
+              "quantity": "mean x",
+              "z": -0.038806520411053536
+            },
+            {
+              "expected": 127308.0,
+              "mean": 127250.22677823505,
+              "quantity": "mean x^2",
+              "z": -0.05073713008828606
+            },
+            {
+              "expected": 0,
+              "mean": -2.2671020983561068,
+              "quantity": "mean z",
+              "z": -0.7853472040597581
+            },
+            {
+              "expected": 83333.33333333333,
+              "mean": 83683.33495812741,
+              "quantity": "mean z^2",
+              "z": 0.4695764551649635
+            }
+          ]
+        }
+      ],
+      "seeds": [
+        111301,
+        111302,
+        111303
+      ],
+      "shield_thickness_mm": 0
+    }
+  ],
+  "plan": "docs/e11_external_neutron_shield_plan.md",
+  "predictions": {
+    "no_cadmium_ratio_at_most_1_10": {
+      "ci95": [
+        0.010063748939388481,
+        0.02791108077505467
+      ],
+      "method": "Katz log interval",
+      "point_in_range": true,
+      "range": [
+        0,
+        0.1
+      ],
+      "ratio": 0.01675977653631285
+    },
+    "shield_1016_ratio_below_1_10": {
+      "ci95": [
+        0.0,
+        0.004291583229210409
+      ],
+      "method": "zero numerator: Wilson upper limit / reference fraction",
+      "point_in_range": true,
+      "range": [
+        0,
+        0.1
+      ],
+      "ratio": 0.0
+    },
+    "shield_500_ratio_1_30_to_1_3": {
+      "ci95": [
+        0.02976770624453707,
+        0.05741323340447665
+      ],
+      "method": "Katz log interval",
+      "point_in_range": true,
+      "range": [
+        0.03333333333333333,
+        0.3333333333333333
+      ],
+      "ratio": 0.041340782122905026
+    },
+    "unshielded_delayed_fraction_5_to_15_percent": {
+      "observed": {
+        "fraction": 0.029833333333333333,
+        "k": 895,
+        "n": 30000,
+        "wilson95": [
+          0.027967575601427687,
+          0.03181948404167447
+        ]
+      },
+      "point_in_range": false,
+      "range": [
+        0.05,
+        0.15
+      ]
+    },
+    "unshielded_fake_pairs_at_most_1_percent": {
+      "observed_max_fraction": 3.3333333333333335e-05,
+      "point_in_range": true
+    }
+  },
+  "primary_metric": "events with at least one delayed-type candidate",
+  "thermal_max_mev": 5e-08,
+  "windows_us": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ]
+}

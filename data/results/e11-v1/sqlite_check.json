@@ -1,0 +1,448 @@
+{
+  "aggregate": "data/results/e11-v1/aggregate.json",
+  "all_match": true,
+  "checks": [
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "delayed_events",
+      "sqlite": 895,
+      "summarizer": 895
+    },
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "prompt_events",
+      "sqlite": 62,
+      "summarizer": 62
+    },
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "fake_pair_events",
+      "sqlite": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "summarizer": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "fates",
+      "sqlite": {
+        "captured:T0:L:Z1A1": 6216,
+        "captured:T0:L:Z1A2": 1,
+        "captured:T0:L:Z6A12": 36,
+        "captured:T0:R:Z1A1": 6297,
+        "captured:T0:R:Z6A12": 58,
+        "captured:Target:Z17A35": 57,
+        "captured:Target:Z1A1": 36,
+        "captured:Target:Z48A110": 3,
+        "captured:Target:Z48A111": 6,
+        "captured:Target:Z48A113": 2592,
+        "captured:Target:Z48A114": 1,
+        "captured:Target:Z48A116": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 2,
+        "escaped:World": 14570,
+        "stopped:Target": 29,
+        "stopped:World": 94
+      },
+      "summarizer": {
+        "captured:T0:L:Z1A1": 6216,
+        "captured:T0:L:Z1A2": 1,
+        "captured:T0:L:Z6A12": 36,
+        "captured:T0:R:Z1A1": 6297,
+        "captured:T0:R:Z6A12": 58,
+        "captured:Target:Z17A35": 57,
+        "captured:Target:Z1A1": 36,
+        "captured:Target:Z48A110": 3,
+        "captured:Target:Z48A111": 6,
+        "captured:Target:Z48A113": 2592,
+        "captured:Target:Z48A114": 1,
+        "captured:Target:Z48A116": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 2,
+        "escaped:World": 14570,
+        "stopped:Target": 29,
+        "stopped:World": 94
+      }
+    },
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "neutron_captures",
+      "sqlite": 15321,
+      "summarizer": 15321
+    },
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "cadmium",
+      "sqlite": 2614,
+      "summarizer": 2614
+    },
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "thermal",
+      "sqlite": 862,
+      "summarizer": 862
+    },
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "thermal_cd113",
+      "sqlite": 860,
+      "summarizer": 860
+    },
+    {
+      "level": "t0",
+      "match": true,
+      "quantity": "entered_detector",
+      "sqlite": 29794,
+      "summarizer": 29794
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "delayed_events",
+      "sqlite": 37,
+      "summarizer": 37
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "prompt_events",
+      "sqlite": 15,
+      "summarizer": 15
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "fake_pair_events",
+      "sqlite": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "summarizer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "fates",
+      "sqlite": {
+        "captured:Shield:Z1A1": 13252,
+        "captured:Shield:Z8A16": 6,
+        "captured:T0:L:Z1A1": 249,
+        "captured:T0:L:Z6A12": 2,
+        "captured:T0:R:Z1A1": 263,
+        "captured:T0:R:Z1A2": 1,
+        "captured:T0:R:Z6A12": 2,
+        "captured:Target:Z17A35": 2,
+        "captured:Target:Z1A1": 1,
+        "captured:Target:Z48A110": 1,
+        "captured:Target:Z48A113": 109,
+        "captured:World:Z7A14": 3,
+        "escaped:World": 16016,
+        "stopped:Shield": 5,
+        "stopped:World": 88
+      },
+      "summarizer": {
+        "captured:Shield:Z1A1": 13252,
+        "captured:Shield:Z8A16": 6,
+        "captured:T0:L:Z1A1": 249,
+        "captured:T0:L:Z6A12": 2,
+        "captured:T0:R:Z1A1": 263,
+        "captured:T0:R:Z1A2": 1,
+        "captured:T0:R:Z6A12": 2,
+        "captured:Target:Z17A35": 2,
+        "captured:Target:Z1A1": 1,
+        "captured:Target:Z48A110": 1,
+        "captured:Target:Z48A113": 109,
+        "captured:World:Z7A14": 3,
+        "escaped:World": 16016,
+        "stopped:Shield": 5,
+        "stopped:World": 88
+      }
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "neutron_captures",
+      "sqlite": 13891,
+      "summarizer": 13891
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "cadmium",
+      "sqlite": 110,
+      "summarizer": 110
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "thermal",
+      "sqlite": 52,
+      "summarizer": 52
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "thermal_cd113",
+      "sqlite": 52,
+      "summarizer": 52
+    },
+    {
+      "level": "t500",
+      "match": true,
+      "quantity": "entered_detector",
+      "sqlite": 1134,
+      "summarizer": 1134
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "delayed_events",
+      "sqlite": 0,
+      "summarizer": 0
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "prompt_events",
+      "sqlite": 2,
+      "summarizer": 2
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "fake_pair_events",
+      "sqlite": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "summarizer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "fates",
+      "sqlite": {
+        "captured:Shield:Z1A1": 13924,
+        "captured:Shield:Z1A2": 3,
+        "captured:Shield:Z8A16": 6,
+        "captured:T0:L:Z1A1": 3,
+        "captured:T0:R:Z1A1": 5,
+        "captured:Target:Z48A113": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 1,
+        "escaped:World": 15992,
+        "stopped:Shield": 1,
+        "stopped:World": 63
+      },
+      "summarizer": {
+        "captured:Shield:Z1A1": 13924,
+        "captured:Shield:Z1A2": 3,
+        "captured:Shield:Z8A16": 6,
+        "captured:T0:L:Z1A1": 3,
+        "captured:T0:R:Z1A1": 5,
+        "captured:Target:Z48A113": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 1,
+        "escaped:World": 15992,
+        "stopped:Shield": 1,
+        "stopped:World": 63
+      }
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "neutron_captures",
+      "sqlite": 13944,
+      "summarizer": 13944
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "cadmium",
+      "sqlite": 1,
+      "summarizer": 1
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "thermal",
+      "sqlite": 1,
+      "summarizer": 1
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "thermal_cd113",
+      "sqlite": 1,
+      "summarizer": 1
+    },
+    {
+      "level": "t1016",
+      "match": true,
+      "quantity": "entered_detector",
+      "sqlite": 17,
+      "summarizer": 17
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "delayed_events",
+      "sqlite": 15,
+      "summarizer": 15
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "prompt_events",
+      "sqlite": 32,
+      "summarizer": 32
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "fake_pair_events",
+      "sqlite": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "summarizer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "fates",
+      "sqlite": {
+        "captured:T0:L:Z1A1": 6731,
+        "captured:T0:L:Z6A12": 48,
+        "captured:T0:R:Z1A1": 6811,
+        "captured:T0:R:Z1A2": 2,
+        "captured:T0:R:Z6A12": 54,
+        "captured:Target:Z1A1": 1251,
+        "captured:Target:Z8A16": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 1,
+        "escaped:World": 14992,
+        "stopped:Target": 1,
+        "stopped:World": 107
+      },
+      "summarizer": {
+        "captured:T0:L:Z1A1": 6731,
+        "captured:T0:L:Z6A12": 48,
+        "captured:T0:R:Z1A1": 6811,
+        "captured:T0:R:Z1A2": 2,
+        "captured:T0:R:Z6A12": 54,
+        "captured:Target:Z1A1": 1251,
+        "captured:Target:Z8A16": 1,
+        "captured:World:Z18A40": 1,
+        "captured:World:Z7A14": 1,
+        "escaped:World": 14992,
+        "stopped:Target": 1,
+        "stopped:World": 107
+      }
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "neutron_captures",
+      "sqlite": 14900,
+      "summarizer": 14900
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "cadmium",
+      "sqlite": 0,
+      "summarizer": 0
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "thermal",
+      "sqlite": 0,
+      "summarizer": 0
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "thermal_cd113",
+      "sqlite": 0,
+      "summarizer": 0
+    },
+    {
+      "level": "nocd",
+      "match": true,
+      "quantity": "entered_detector",
+      "sqlite": 29798,
+      "summarizer": 29798
+    }
+  ],
+  "runs": [
+    "data/raw/e11-v1/e11-v1-nocd-s111301",
+    "data/raw/e11-v1/e11-v1-nocd-s111302",
+    "data/raw/e11-v1/e11-v1-nocd-s111303",
+    "data/raw/e11-v1/e11-v1-t0-s111001",
+    "data/raw/e11-v1/e11-v1-t0-s111002",
+    "data/raw/e11-v1/e11-v1-t0-s111003",
+    "data/raw/e11-v1/e11-v1-t1016-s111201",
+    "data/raw/e11-v1/e11-v1-t1016-s111202",
+    "data/raw/e11-v1/e11-v1-t1016-s111203",
+    "data/raw/e11-v1/e11-v1-t500-s111101",
+    "data/raw/e11-v1/e11-v1-t500-s111102",
+    "data/raw/e11-v1/e11-v1-t500-s111103"
+  ],
+  "sqlite_version": "3.54.1",
+  "study": "E11"
+}
