@@ -68,10 +68,21 @@ F3〜F7b は題を持つ 16:9 の図で、スライド全面に出す。
 | [record_and_pairs](../slides-jp/assets/images/record_and_pairs.svg) | formal-v1 の E04、シード 42 | 340,000 µs からの 2 ms。偶発のペア A（Δt = 6.5 µs）と真のペア B（Δt = 5.9 µs）の拡大 |
 | [background_pairs](../slides-jp/assets/images/background_pairs.svg) | formal-v1 の E02 | 左: シード 42 の波形 8 件。右: 3 シード合計の適格対の数 |
 | [signal_pairs](../slides-jp/assets/images/signal_pairs.svg) | formal-v1 の E03 | 左: シード 42 の波形 8 件。右: 3 シード合計の真の受理率 |
-| [tradeoff](../slides-jp/assets/images/tradeoff.svg) | formal-v1 の E04 | 受理率と純度。3 シードの合計分子 ÷ 合計分母で、F6 のシード平均とは区別する |
+| [tradeoff](../slides-jp/assets/images/tradeoff.svg) | formal-v1 の E04 | 受理率と純度、F1 が最大の窓。3 シードの合計分子 ÷ 合計分母で、F6 のシード平均とは区別する |
 | [stolen_pair](../slides-jp/assets/images/stolen_pair.svg) | formal-v1 の E04、シード 42 | 真の遅延が、W = 32 µs で背景の即発に横取りされる実例 |
 | [positron_outcomes](../slides-jp/assets/images/positron_outcomes.svg) | e05-v1 | 陽電子 30,000 個の帰結の内訳 |
 | [cadmium_dependence](../slides-jp/assets/images/cadmium_dependence.svg) | e10-v1 | 遅延の条件を満たした中性子の累積割合 |
+
+### 窓の選び方と F1
+
+`tradeoff` には、F1（受理率と純度の調和平均）が最大になる窓の印を付けた。窓は集計から作図時に求める。
+
+| 窓幅 (µs) | 1 | 2 | 4 | 8 | 16 | 32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| F1（3 シード合計） | 0.35 | 0.53 | 0.70 | **0.78** | 0.73 | 0.59 |
+
+3 シードのどれでも、最大は 8 µs だった。受理率を重く見る F2 では、3 シードとも 16 µs が最大になる。
+F1 は結果を見るために後から加えた指標で、M2-03 の事前判定には含まれない。どの窓がよいかは指標の重みと背景率で変わり、史実の窓の推定でもない。
 
 ### 波形の例の選び方
 

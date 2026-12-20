@@ -629,24 +629,29 @@ def figure_signal(output: Path, example: dict, experiment: dict, tau: float) -> 
 
 
 def figure_tradeoff(output: Path, experiment: dict) -> None:
-    """Plot acceptance (recall) and purity (precision) on one axis (E04)."""
+    """Plot acceptance (recall) and purity (precision), and mark the best F1 (E04)."""
     wins = experiment["windows"]
     windows = [w["window_us"] for w in wins]
+    recall, precision = ([w["metrics"][key]["value"] for w in wins] for key in ("true_acceptance", "purity"))
+    f1 = [2 * r * p / (r + p) for r, p in zip(recall, precision, strict=True)]
+    best = windows[f1.index(max(f1))]
     fig = slide_figure(640, 424)
     ax = fig.add_axes([.14, .155, .84, .815])
     ax.axvspan(16, 32, color=ORANGE, alpha=.10, lw=0)
-    ax.text(24, .06, "ここから先は\n両方とも下がる", ha="center", va="bottom", color=ORANGE, weight="bold")
-    for key, name, marker, color, labels in (
-        ("true_acceptance", "受理率 (Recall)", "o", BLUE, {1: (14, -4), 16: (0, 12), 32: (2, 12)}),
-        ("purity", "純度 (Precision)", "s", TEAL, {1: (4, 12), 16: (0, 12), 32: (2, 12)}),
+    ax.text(24, .06, "受理率は頭打ち\n純度だけ下がる", ha="center", va="bottom", color=ORANGE, weight="bold")
+    ax.axvline(best, color=INK, ls=":", lw=2.2, zorder=0)
+    ax.text(best + .5, .06, f"F1 最大\n({max(f1):.2f})", ha="left", va="bottom", weight="bold")
+    for values, name, marker, color, labels in (
+        (recall, "受理率 (Recall)", "o", BLUE, {8: (-4, 12), 16: (0, 12), 32: (2, 12)}),
+        (precision, "純度 (Precision)", "s", TEAL, {8: (8, 5), 16: (0, 12), 32: (2, 12)}),
     ):
-        values = [w["metrics"][key]["value"] for w in wins]
         ax.plot(windows, values, marker=marker, color=color, lw=3, ms=10)
         for window, offset in labels.items():
             value = values[windows.index(window)]
             ax.annotate(f"{100 * value:.1f}%", (window, value), xytext=offset, textcoords="offset points",
-                        ha="left" if window == 1 else "center", weight="bold", color=color)
-        ax.text(24, .86 if key == "true_acceptance" else .385, name, color=color, weight="bold",
+                        ha={8: "right" if values is recall else "left"}.get(window, "center"),
+                        weight="bold", color=color)
+        ax.text(24, .86 if values is recall else .385, name, color=color, weight="bold",
                 ha="center", va="center")
     ax.set(xlim=(0, 35), ylim=(0, 1.1), xlabel="窓幅 W (µs)")
     ax.set_xticks([1, 4, 8, 16, 32])
