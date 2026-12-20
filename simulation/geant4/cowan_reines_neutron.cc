@@ -41,6 +41,15 @@ int PositiveInteger(std::string_view value) {
   return number;
 }
 
+double SaltMassFraction(std::string_view value) {
+  double number = 0;
+  auto result = std::from_chars(value.data(), value.data() + value.size(), number);
+  if (result.ec != std::errc{} || result.ptr != value.data() + value.size()) {
+    throw std::runtime_error("Expected a decimal CdCl2 mass fraction");
+  }
+  return number;
+}
+
 class NeutronSource final : public G4VUserPrimaryGeneratorAction {
 public:
   NeutronSource() {
@@ -207,13 +216,17 @@ private:
   Output& fOutput;
 };
 
-void WriteConditions(const std::filesystem::path& path, int seed, int count) {
+void WriteConditions(const std::filesystem::path& path, int seed, int count, double saltMassFraction) {
   std::ofstream out;
   out.exceptions(std::ios::failbit | std::ios::badbit);
   out.open(path);
-  out << "{\n  \"seed\": " << seed << ",\n  \"completed\": " << count
+  out << std::setprecision(17) << "{\n  \"seed\": " << seed << ",\n  \"completed\": " << count
       << ",\n  \"energy_keV\": " << kNeutronEnergy / keV
       << ",\n  \"production_cut_mm\": " << kProductionCut / mm
+      << ",\n  \"cdcl2_mass_fraction\": " << saltMassFraction
+      << ",\n  \"solution_density_g_cm3\": "
+      << DetectorConstruction::SolutionDensity(saltMassFraction) / (g / cm3)
+      << ",\n  \"cd_per_h\": " << DetectorConstruction::CadmiumPerHydrogen(saltMassFraction)
       << ",\n  \"geant4_version_code\": " << G4VERSION_NUMBER
       << ",\n  \"physics_list\": \"FTFP_BERT_HP\",\n  \"neutron_processes\": [";
   const auto manager = G4Neutron::Definition()->GetProcessManager();
@@ -228,19 +241,22 @@ void WriteConditions(const std::filesystem::path& path, int seed, int count) {
 }
 
 int main(int argc, char** argv) {
-  if (argc != 4) {
-    std::cerr << "Usage: cowan_reines_neutron SEED EVENTS NEW_OUTPUT_DIRECTORY\n";
+  if (argc != 4 && argc != 5) {
+    std::cerr << "Usage: cowan_reines_neutron SEED EVENTS NEW_OUTPUT_DIRECTORY [CDCL2_MASS_FRACTION]\n";
     return 2;
   }
   try {
     const int seed = PositiveInteger(argv[1]), count = PositiveInteger(argv[2]);
+    const double saltMassFraction =
+        argc == 5 ? SaltMassFraction(argv[4]) : DetectorConstruction::DefaultSaltMassFraction;
+    auto detector = new DetectorConstruction(
+        DetectorConstruction::TargetComposition::IsotopeComponents, saltMassFraction);
     Output output(argv[3]);
     Response response;
     CLHEP::MTwistEngine engine(seed);
     G4Random::setTheEngine(&engine);
     G4RunManager manager;
-    manager.SetUserInitialization(
-        new DetectorConstruction(DetectorConstruction::TargetComposition::IsotopeComponents));
+    manager.SetUserInitialization(detector);
     auto physics = new FTFP_BERT_HP();
     physics->SetDefaultCutValue(kProductionCut);
     manager.SetUserInitialization(physics);
@@ -251,11 +267,11 @@ int main(int argc, char** argv) {
     manager.Initialize();
     manager.BeamOn(count);
     output.Finish(count);
-    WriteConditions(std::filesystem::path(argv[3]) / "conditions.json", seed, count);
-    std::cout << "E06 completed " << count << " events, seed " << seed << '\n';
+    WriteConditions(std::filesystem::path(argv[3]) / "conditions.json", seed, count, saltMassFraction);
+    std::cout << "Completed " << count << " events, seed " << seed << '\n';
     return 0;
   } catch (const std::exception& error) {
-    std::cerr << "E06 transport failed: " << error.what() << '\n';
+    std::cerr << "Neutron transport failed: " << error.what() << '\n';
     return 1;
   }
 }

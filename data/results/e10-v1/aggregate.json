@@ -1,0 +1,1817 @@
+{
+  "analysis_sha256": {
+    "summarize_e06_neutron.py": "03436205495ec5631b83720ee9e834a6bd755fec7c67f94c8f8b6b4a177818d4",
+    "summarize_e10_cadmium.py": "b6927af3aa430a7f2c95ba4b78a88871c13096a1ecf5eb8c5895a1febf9800d4"
+  },
+  "analysis_version": "1.0.0",
+  "batch_id": "e10-v1",
+  "curve_edges_us": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0,
+    8.25,
+    8.5,
+    8.75,
+    9.0,
+    9.25,
+    9.5,
+    9.75,
+    10.0,
+    10.25,
+    10.5,
+    10.75,
+    11.0,
+    11.25,
+    11.5,
+    11.75,
+    12.0,
+    12.25,
+    12.5,
+    12.75,
+    13.0,
+    13.25,
+    13.5,
+    13.75,
+    14.0,
+    14.25,
+    14.5,
+    14.75,
+    15.0,
+    15.25,
+    15.5,
+    15.75,
+    16.0,
+    16.25,
+    16.5,
+    16.75,
+    17.0,
+    17.25,
+    17.5,
+    17.75,
+    18.0,
+    18.25,
+    18.5,
+    18.75,
+    19.0,
+    19.25,
+    19.5,
+    19.75,
+    20.0,
+    20.25,
+    20.5,
+    20.75,
+    21.0,
+    21.25,
+    21.5,
+    21.75,
+    22.0,
+    22.25,
+    22.5,
+    22.75,
+    23.0,
+    23.25,
+    23.5,
+    23.75,
+    24.0,
+    24.25,
+    24.5,
+    24.75,
+    25.0,
+    25.25,
+    25.5,
+    25.75,
+    26.0,
+    26.25,
+    26.5,
+    26.75,
+    27.0,
+    27.25,
+    27.5,
+    27.75,
+    28.0,
+    28.25,
+    28.5,
+    28.75,
+    29.0,
+    29.25,
+    29.5,
+    29.75,
+    30.0,
+    30.25,
+    30.5,
+    30.75,
+    31.0,
+    31.25,
+    31.5,
+    31.75,
+    32.0,
+    32.25,
+    32.5,
+    32.75,
+    33.0,
+    33.25,
+    33.5,
+    33.75,
+    34.0,
+    34.25,
+    34.5,
+    34.75,
+    35.0,
+    35.25,
+    35.5,
+    35.75,
+    36.0,
+    36.25,
+    36.5,
+    36.75,
+    37.0,
+    37.25,
+    37.5,
+    37.75,
+    38.0,
+    38.25,
+    38.5,
+    38.75,
+    39.0,
+    39.25,
+    39.5,
+    39.75,
+    40.0
+  ],
+  "delayed_condition": {
+    "source": "primary capture photons, summed per tank over the event",
+    "sum_max_mev": 11.0,
+    "sum_min_mev": 3.0,
+    "time": "first such deposit after the neutron is generated"
+  },
+  "experiment_id": "E10",
+  "levels": [
+    {
+      "cadmium": {
+        "fraction": 0.0,
+        "k": 0,
+        "n": 30000,
+        "wilson95": [
+          0.0,
+          0.0001280322330047772
+        ]
+      },
+      "captured": {
+        "fraction": 0.8414333333333334,
+        "k": 25243,
+        "n": 30000,
+        "wilson95": [
+          0.837256291958369,
+          0.8455229457641198
+        ]
+      },
+      "captured_by_reference_time": {
+        "fraction": 0.05296517846531712,
+        "k": 1337,
+        "n": 25243,
+        "wilson95": [
+          0.05026973005532871,
+          0.05579666495049547
+        ]
+      },
+      "cd_per_h": 0,
+      "cdcl2_mass_fraction": 0.0,
+      "delayed": {
+        "fraction": 0.00046666666666666666,
+        "k": 14,
+        "n": 30000,
+        "wilson95": [
+          0.0002780148206535814,
+          0.0007832312489337247
+        ]
+      },
+      "delayed_cumulative": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "delayed_within_window": [
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ]
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ]
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ]
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ]
+        },
+        {
+          "fraction": 0.0,
+          "k": 0,
+          "n": 30000,
+          "wilson95": [
+            0.0,
+            0.0001280322330047772
+          ]
+        },
+        {
+          "fraction": 0.0001,
+          "k": 3,
+          "n": 30000,
+          "wilson95": [
+            3.4009593858307005e-05,
+            0.00029399703269986923
+          ]
+        }
+      ],
+      "generated": 30000,
+      "median_cadmium_capture_us": null,
+      "median_capture_us": 146.59711513411995,
+      "median_delayed_us": 169.9430781432319,
+      "runs": [
+        {
+          "cadmium_captures": 0,
+          "conditions": {
+            "cd_per_h": 0,
+            "cdcl2_mass_fraction": 0,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11001,
+            "solution_density_g_cm3": 0.9949999999999999
+          },
+          "delayed": 5,
+          "fates": {
+            "captured": 8427,
+            "escaped": 1567,
+            "stopped": 6
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11001 10000 /data/native 0.0",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "97be955464d5655433705e824ff4d324c82e8b5392232cbb701c9e064ffbc4b3",
+            "capture_photons.csv": "5c110767171a0869ab78fd2a8b762ba8cc7c8ebfe0a8b485d664c9bfb49ed235",
+            "conditions.json": "2dcb2db400740e73bbc519fdea62b88c350789e860d55751cb7ec89eeec2038a",
+            "detector_deposits.csv": "3851e9864e8dec41d0789dd3e7abad43b175370d5f1d3d1d20ed4a3a09b0b1d1",
+            "events.csv": "c4e3590c50653060ef8d24585402a6e9d73206bd36bfa4510f083b915bf7be46"
+          },
+          "stop_processes": {
+            "neutronInelastic": 6
+          },
+          "thermal_cadmium": {
+            "cd113": 0,
+            "n": 0
+          }
+        },
+        {
+          "cadmium_captures": 0,
+          "conditions": {
+            "cd_per_h": 0,
+            "cdcl2_mass_fraction": 0,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11002,
+            "solution_density_g_cm3": 0.9949999999999999
+          },
+          "delayed": 6,
+          "fates": {
+            "captured": 8399,
+            "escaped": 1595,
+            "stopped": 6
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11002 10000 /data/native 0.0",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "c39a3bc67a1c7d5c32a925d749a787644e4047677cf6bd3fb028df6e1a93df9b",
+            "capture_photons.csv": "a9fc70853fefc4df387f403b5679df6ea2598db44213b3c501333993fc867554",
+            "conditions.json": "4eaa3a1996270a174f479436f19eeee1bfa672926385d21ba53b51151044cc52",
+            "detector_deposits.csv": "6a325a4dc6311fd4f8ec7d5b2986f989d192408982fcc36df25a2662263c8ffb",
+            "events.csv": "5423e1e61c0f2775dc2bb99dee681b37f6954390c9a748bbcac7d1c66823ad79"
+          },
+          "stop_processes": {
+            "neutronInelastic": 6
+          },
+          "thermal_cadmium": {
+            "cd113": 0,
+            "n": 0
+          }
+        },
+        {
+          "cadmium_captures": 0,
+          "conditions": {
+            "cd_per_h": 0,
+            "cdcl2_mass_fraction": 0,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11003,
+            "solution_density_g_cm3": 0.9949999999999999
+          },
+          "delayed": 3,
+          "fates": {
+            "captured": 8417,
+            "escaped": 1581,
+            "stopped": 2
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11003 10000 /data/native 0.0",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "3c96c6212e1e0860bb96593ad77d7d2fe1a5236c3b91e33ec8fe5f9d24eff979",
+            "capture_photons.csv": "b99dc890dec426281d849c65e5f4c057a41f8b6f63e811d19635816e6523a9f9",
+            "conditions.json": "7f4cfce20536ee5a09e3c680053851565f79a4601e2856867ac01b67182f45c4",
+            "detector_deposits.csv": "7ddc61aa5ae507d361f5b033f458ce891d50554ce20274b8f0fc3d67d63fd060",
+            "events.csv": "21829ccb6c2ab714c36f8f9447a76a956e1b30455f29b8e78a9a67c8916cd8d6"
+          },
+          "stop_processes": {
+            "neutronInelastic": 2
+          },
+          "thermal_cadmium": {
+            "cd113": 0,
+            "n": 0
+          }
+        }
+      ],
+      "solution_density_g_cm3": 0.9949999999999999
+    },
+    {
+      "cadmium": {
+        "fraction": 0.45056666666666667,
+        "k": 13517,
+        "n": 30000,
+        "wilson95": [
+          0.4449431438838203,
+          0.45620284756961615
+        ]
+      },
+      "captured": {
+        "fraction": 0.8788666666666667,
+        "k": 26366,
+        "n": 30000,
+        "wilson95": [
+          0.8751259148479302,
+          0.8825104041947143
+        ]
+      },
+      "captured_by_reference_time": {
+        "fraction": 0.1657437609041948,
+        "k": 4370,
+        "n": 26366,
+        "wilson95": [
+          0.1613040885773776,
+          0.17028081960173036
+        ]
+      },
+      "cd_per_h": 0.00024691983149039554,
+      "cdcl2_mass_fraction": 0.005,
+      "delayed": {
+        "fraction": 0.2278,
+        "k": 6834,
+        "n": 30000,
+        "wilson95": [
+          0.22308900997987002,
+          0.23258069076777776
+        ]
+      },
+      "delayed_cumulative": [
+        0,
+        7,
+        13,
+        28,
+        60,
+        96,
+        122,
+        164,
+        207,
+        261,
+        310,
+        360,
+        403,
+        450,
+        487,
+        522,
+        568,
+        614,
+        656,
+        703,
+        747,
+        774,
+        824,
+        867,
+        908,
+        942,
+        971,
+        998,
+        1021,
+        1064,
+        1096,
+        1117,
+        1155,
+        1184,
+        1217,
+        1250,
+        1272,
+        1293,
+        1311,
+        1332,
+        1361,
+        1386,
+        1413,
+        1440,
+        1460,
+        1487,
+        1507,
+        1529,
+        1556,
+        1580,
+        1601,
+        1619,
+        1634,
+        1655,
+        1675,
+        1702,
+        1717,
+        1743,
+        1768,
+        1785,
+        1811,
+        1832,
+        1849,
+        1869,
+        1887,
+        1904,
+        1920,
+        1943,
+        1963,
+        1982,
+        1997,
+        2020,
+        2035,
+        2053,
+        2079,
+        2107,
+        2122,
+        2149,
+        2171,
+        2192,
+        2211,
+        2227,
+        2238,
+        2259,
+        2278,
+        2300,
+        2318,
+        2340,
+        2348,
+        2372,
+        2390,
+        2402,
+        2423,
+        2445,
+        2468,
+        2478,
+        2491,
+        2507,
+        2521,
+        2539,
+        2556,
+        2575,
+        2590,
+        2607,
+        2619,
+        2631,
+        2647,
+        2670,
+        2686,
+        2703,
+        2720,
+        2734,
+        2750,
+        2769,
+        2777,
+        2787,
+        2797,
+        2802,
+        2813,
+        2832,
+        2855,
+        2870,
+        2881,
+        2892,
+        2907,
+        2923,
+        2936,
+        2947,
+        2961,
+        2978,
+        2994,
+        3011,
+        3027,
+        3038,
+        3047,
+        3062,
+        3073,
+        3088,
+        3098,
+        3111,
+        3122,
+        3140,
+        3154,
+        3168,
+        3184,
+        3199,
+        3215,
+        3235,
+        3249,
+        3263,
+        3270,
+        3283,
+        3294,
+        3305,
+        3313,
+        3324,
+        3332,
+        3349,
+        3363,
+        3374,
+        3386
+      ],
+      "delayed_within_window": [
+        {
+          "fraction": 0.002,
+          "k": 60,
+          "n": 30000,
+          "wilson95": [
+            0.0015542331329111802,
+            0.002573286971161578
+          ]
+        },
+        {
+          "fraction": 0.0069,
+          "k": 207,
+          "n": 30000,
+          "wilson95": [
+            0.00602435022185561,
+            0.007901915166333701
+          ]
+        },
+        {
+          "fraction": 0.018933333333333333,
+          "k": 568,
+          "n": 30000,
+          "wilson95": [
+            0.017451560650148974,
+            0.020538290095632683
+          ]
+        },
+        {
+          "fraction": 0.0385,
+          "k": 1155,
+          "n": 30000,
+          "wilson95": [
+            0.03638125390393524,
+            0.04073691984712818
+          ]
+        },
+        {
+          "fraction": 0.0629,
+          "k": 1887,
+          "n": 30000,
+          "wilson95": [
+            0.060208270895032424,
+            0.06570365488306036
+          ]
+        },
+        {
+          "fraction": 0.0987,
+          "k": 2961,
+          "n": 30000,
+          "wilson95": [
+            0.09537615031921463,
+            0.102126608350995
+          ]
+        }
+      ],
+      "generated": 30000,
+      "median_cadmium_capture_us": 39.000159127812125,
+      "median_capture_us": 56.585675246831805,
+      "median_delayed_us": 40.550058380754166,
+      "runs": [
+        {
+          "cadmium_captures": 4499,
+          "conditions": {
+            "cd_per_h": 0.00024691983149039554,
+            "cdcl2_mass_fraction": 0.005,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11101,
+            "solution_density_g_cm3": 1
+          },
+          "delayed": 2247,
+          "fates": {
+            "captured": 8780,
+            "escaped": 1217,
+            "stopped": 3
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11101 10000 /data/native 0.005",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "b6b94719de2271d0952bf99a499b731bfbe2fbbe8e8d68df391d4c69f55001a9",
+            "capture_photons.csv": "3207ca99fcfe61919218ab810d03759990f0a5699c434c7fe2eccaf2c28859c5",
+            "conditions.json": "b6d78702dd1c696e93f513bfa4bdd3ed19eb1b571a6466418a0d243d22071ac2",
+            "detector_deposits.csv": "d67ad972da05c44ff3b16bca48047cf92e946b09d496ede47fc2ef141c94c765",
+            "events.csv": "b2b60135f57fd201885675da6fa10f88e785c1adf4391c3a52ce3e528ef11a86"
+          },
+          "stop_processes": {
+            "neutronInelastic": 3
+          },
+          "thermal_cadmium": {
+            "cd113": 2161,
+            "n": 2165
+          }
+        },
+        {
+          "cadmium_captures": 4430,
+          "conditions": {
+            "cd_per_h": 0.00024691983149039554,
+            "cdcl2_mass_fraction": 0.005,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11102,
+            "solution_density_g_cm3": 1
+          },
+          "delayed": 2210,
+          "fates": {
+            "captured": 8778,
+            "escaped": 1218,
+            "stopped": 4
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11102 10000 /data/native 0.005",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "16ea162811a7e4aa60e98263e42297a478e32808fbd86c7dc3ce3be0c4cd7e98",
+            "capture_photons.csv": "1b28cf83921824a68b781e08c83d436f337d004bc87e6088b1f05268190401aa",
+            "conditions.json": "b8c5e47ad0c999b2f484f6e30628f74df10cdc40e9f46722c5aed1b0870c770b",
+            "detector_deposits.csv": "9750eeda9926c2f3e29f762ec382f9fb368b1d454846f066725054c71346f4f4",
+            "events.csv": "4d1662bc94296f4b5b24d41d87feb75432c36a1bb8ed7eb341013f87185fb8d3"
+          },
+          "stop_processes": {
+            "neutronInelastic": 4
+          },
+          "thermal_cadmium": {
+            "cd113": 2162,
+            "n": 2162
+          }
+        },
+        {
+          "cadmium_captures": 4588,
+          "conditions": {
+            "cd_per_h": 0.00024691983149039554,
+            "cdcl2_mass_fraction": 0.005,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11103,
+            "solution_density_g_cm3": 1
+          },
+          "delayed": 2377,
+          "fates": {
+            "captured": 8808,
+            "escaped": 1187,
+            "stopped": 5
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11103 10000 /data/native 0.005",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "fb0d93834027dd8371b67108ed3bfa759d862fea840dc8106b9e7c92f9d0b641",
+            "capture_photons.csv": "c032720dc7add35940f893c8807c236dc787efa74e4fc01316ee133df03ae45c",
+            "conditions.json": "db6a77936c8339b023dc7a68f0141357c80910e52fb5590f96c476d5db7d4e91",
+            "detector_deposits.csv": "71aaf2a8d5b9391d6ca7de570e3b6065520bfc197d145b3517f83b690fc8de1a",
+            "events.csv": "3806933f495b48d9180d58b329b3010f411b4e555e343993822c1894eecb3f9c"
+          },
+          "stop_processes": {
+            "neutronInelastic": 5
+          },
+          "thermal_cadmium": {
+            "cd113": 2197,
+            "n": 2201
+          }
+        }
+      ],
+      "solution_density_g_cm3": 1
+    },
+    {
+      "cadmium": {
+        "fraction": 0.7391,
+        "k": 22173,
+        "n": 30000,
+        "wilson95": [
+          0.7341005299811199,
+          0.7440382450050573
+        ]
+      },
+      "captured": {
+        "fraction": 0.9142666666666667,
+        "k": 27428,
+        "n": 30000,
+        "wilson95": [
+          0.9110452868878396,
+          0.9173819674727082
+        ]
+      },
+      "captured_by_reference_time": {
+        "fraction": 0.5958144961353361,
+        "k": 16342,
+        "n": 27428,
+        "wilson95": [
+          0.5899938667730424,
+          0.6016082904459703
+        ]
+      },
+      "cd_per_h": 0.002499194040545285,
+      "cdcl2_mass_fraction": 0.0484,
+      "delayed": {
+        "fraction": 0.34873333333333334,
+        "k": 10462,
+        "n": 30000,
+        "wilson95": [
+          0.343360219427275,
+          0.35414518125761674
+        ]
+      },
+      "delayed_cumulative": [
+        0,
+        30,
+        89,
+        202,
+        383,
+        587,
+        835,
+        1130,
+        1452,
+        1748,
+        2060,
+        2400,
+        2688,
+        2983,
+        3270,
+        3557,
+        3781,
+        4030,
+        4271,
+        4447,
+        4639,
+        4796,
+        4977,
+        5145,
+        5306,
+        5432,
+        5580,
+        5708,
+        5821,
+        5921,
+        6020,
+        6130,
+        6222,
+        6314,
+        6409,
+        6483,
+        6542,
+        6615,
+        6678,
+        6739,
+        6812,
+        6872,
+        6944,
+        6989,
+        7055,
+        7109,
+        7168,
+        7209,
+        7263,
+        7321,
+        7371,
+        7416,
+        7461,
+        7514,
+        7553,
+        7589,
+        7642,
+        7671,
+        7711,
+        7750,
+        7791,
+        7827,
+        7867,
+        7892,
+        7939,
+        7965,
+        7989,
+        8021,
+        8046,
+        8073,
+        8098,
+        8120,
+        8149,
+        8174,
+        8203,
+        8226,
+        8252,
+        8279,
+        8300,
+        8323,
+        8347,
+        8367,
+        8388,
+        8406,
+        8432,
+        8454,
+        8473,
+        8500,
+        8521,
+        8530,
+        8556,
+        8570,
+        8586,
+        8608,
+        8627,
+        8650,
+        8660,
+        8676,
+        8694,
+        8706,
+        8719,
+        8736,
+        8748,
+        8760,
+        8774,
+        8790,
+        8799,
+        8809,
+        8820,
+        8835,
+        8847,
+        8856,
+        8868,
+        8877,
+        8885,
+        8897,
+        8908,
+        8917,
+        8926,
+        8940,
+        8951,
+        8961,
+        8973,
+        8983,
+        8995,
+        9002,
+        9008,
+        9016,
+        9027,
+        9037,
+        9045,
+        9052,
+        9060,
+        9071,
+        9081,
+        9086,
+        9094,
+        9106,
+        9116,
+        9122,
+        9129,
+        9138,
+        9141,
+        9146,
+        9155,
+        9163,
+        9170,
+        9180,
+        9185,
+        9195,
+        9198,
+        9204,
+        9210,
+        9214,
+        9222,
+        9227,
+        9235,
+        9239,
+        9245,
+        9250,
+        9257
+      ],
+      "delayed_within_window": [
+        {
+          "fraction": 0.012766666666666667,
+          "k": 383,
+          "n": 30000,
+          "wilson95": [
+            0.011557211529979286,
+            0.014100884946676101
+          ]
+        },
+        {
+          "fraction": 0.0484,
+          "k": 1452,
+          "n": 30000,
+          "wilson95": [
+            0.04602879075065249,
+            0.050886847962197425
+          ]
+        },
+        {
+          "fraction": 0.12603333333333333,
+          "k": 3781,
+          "n": 30000,
+          "wilson95": [
+            0.12232556321299107,
+            0.129836863028481
+          ]
+        },
+        {
+          "fraction": 0.2074,
+          "k": 6222,
+          "n": 30000,
+          "wilson95": [
+            0.20284965090471982,
+            0.2120252735580346
+          ]
+        },
+        {
+          "fraction": 0.26463333333333333,
+          "k": 7939,
+          "n": 30000,
+          "wilson95": [
+            0.2596718443860633,
+            0.26965509132041987
+          ]
+        },
+        {
+          "fraction": 0.3009,
+          "k": 9027,
+          "n": 30000,
+          "wilson95": [
+            0.295735750700865,
+            0.30611523173431754
+          ]
+        }
+      ],
+      "generated": 30000,
+      "median_cadmium_capture_us": 5.757537835373885,
+      "median_capture_us": 7.344580052441204,
+      "median_delayed_us": 5.892288385935946,
+      "runs": [
+        {
+          "cadmium_captures": 7398,
+          "conditions": {
+            "cd_per_h": 0.002499194040545285,
+            "cdcl2_mass_fraction": 0.0484,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11201,
+            "solution_density_g_cm3": 1.0456073980664145
+          },
+          "delayed": 3490,
+          "fates": {
+            "captured": 9116,
+            "escaped": 879,
+            "stopped": 5
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11201 10000 /data/native 0.0484",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "4d3b197e46638af2d9805f44a7ad2ac0e7837d59f6ef5cea9c0a43c9ae230c73",
+            "capture_photons.csv": "f6a357e8d6fa1687f6dbd7afb5a9bdd6e9069209f9733dafaac7e70a8f175ddf",
+            "conditions.json": "cf64a7ed1e93fd98799bbb8242dabbb2c7572183262614a206ec83c0bbb3b11e",
+            "detector_deposits.csv": "47e8c84266e02fad1b7b854f0adc25f951e1f0b54a7d328c52bd9eada0f55a01",
+            "events.csv": "4ad00f6c1b9df8207f1230de8ce021ccc82ec5d0489154b405cac2e1246263bc"
+          },
+          "stop_processes": {
+            "neutronInelastic": 5
+          },
+          "thermal_cadmium": {
+            "cd113": 2536,
+            "n": 2537
+          }
+        },
+        {
+          "cadmium_captures": 7382,
+          "conditions": {
+            "cd_per_h": 0.002499194040545285,
+            "cdcl2_mass_fraction": 0.0484,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11202,
+            "solution_density_g_cm3": 1.0456073980664145
+          },
+          "delayed": 3492,
+          "fates": {
+            "captured": 9160,
+            "escaped": 834,
+            "stopped": 6
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11202 10000 /data/native 0.0484",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "fe3f177c91d24e5eb8dd4164ef769c26b279d5bb979dccf67f0416a80e5f6440",
+            "capture_photons.csv": "f8a9af56ec8dfbfeb693bc206943de308092cdb5bb295c634e1613c27e5bcb8a",
+            "conditions.json": "e4216c6c17750a17bbb0e863e36d3759a93871a2a616b2557613d5af7abfa4c2",
+            "detector_deposits.csv": "072f58ee13d6074f4ccd296ad786313e271f7cd7cc95bf7e419cf31778bfd49b",
+            "events.csv": "c06812869c561357f237d3900aded4fb4d40b609e9923d3ae8022813d2048b46"
+          },
+          "stop_processes": {
+            "neutronInelastic": 6
+          },
+          "thermal_cadmium": {
+            "cd113": 2570,
+            "n": 2573
+          }
+        },
+        {
+          "cadmium_captures": 7393,
+          "conditions": {
+            "cd_per_h": 0.002499194040545285,
+            "cdcl2_mass_fraction": 0.0484,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11203,
+            "solution_density_g_cm3": 1.0456073980664145
+          },
+          "delayed": 3480,
+          "fates": {
+            "captured": 9152,
+            "escaped": 846,
+            "stopped": 2
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11203 10000 /data/native 0.0484",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "f733549921bd9cf412c40217bcb849f6ae9fed11531a5b35c99f300936026742",
+            "capture_photons.csv": "34af65e8df1585c0dbbe9a3b476db2316af4e23a5ed4ef431b25798ece3a835d",
+            "conditions.json": "e4de12f653c98b2fc1e7e61f245f81113e11cdffd8de4ad18bd06031ec2630f9",
+            "detector_deposits.csv": "32296aa6e394734c77a42ab25d6c884e3e6b01f17769bc2184346d684fc8a8af",
+            "events.csv": "7df7abebe127f2df83aa9e0c7f1447e1fc6413eaf354de33b5c218cf3e193f72"
+          },
+          "stop_processes": {
+            "neutronInelastic": 2
+          },
+          "thermal_cadmium": {
+            "cd113": 2544,
+            "n": 2545
+          }
+        }
+      ],
+      "solution_density_g_cm3": 1.0456073980664145
+    },
+    {
+      "cadmium": {
+        "fraction": 0.7739333333333334,
+        "k": 23218,
+        "n": 30000,
+        "wilson95": [
+          0.7691652052304859,
+          0.7786313168434585
+        ]
+      },
+      "captured": {
+        "fraction": 0.9173666666666667,
+        "k": 27521,
+        "n": 30000,
+        "wilson95": [
+          0.9141974081956469,
+          0.9204290523650563
+        ]
+      },
+      "captured_by_reference_time": {
+        "fraction": 0.7672322953381054,
+        "k": 21115,
+        "n": 27521,
+        "wilson95": [
+          0.7622024475177437,
+          0.7721875514948141
+        ]
+      },
+      "cd_per_h": 0.010000089731014744,
+      "cdcl2_mass_fraction": 0.1691,
+      "delayed": {
+        "fraction": 0.3414,
+        "k": 10242,
+        "n": 30000,
+        "wilson95": [
+          0.33605486530456696,
+          0.34678574651974214
+        ]
+      },
+      "delayed_cumulative": [
+        0,
+        109,
+        295,
+        654,
+        1112,
+        1655,
+        2320,
+        2919,
+        3552,
+        4118,
+        4650,
+        5124,
+        5540,
+        5916,
+        6258,
+        6555,
+        6779,
+        7026,
+        7246,
+        7426,
+        7580,
+        7716,
+        7831,
+        7926,
+        8006,
+        8086,
+        8154,
+        8214,
+        8272,
+        8325,
+        8382,
+        8422,
+        8452,
+        8490,
+        8532,
+        8558,
+        8583,
+        8607,
+        8631,
+        8649,
+        8667,
+        8694,
+        8711,
+        8725,
+        8744,
+        8758,
+        8775,
+        8787,
+        8806,
+        8819,
+        8829,
+        8845,
+        8862,
+        8876,
+        8889,
+        8897,
+        8906,
+        8915,
+        8927,
+        8940,
+        8948,
+        8955,
+        8960,
+        8967,
+        8980,
+        8984,
+        8991,
+        9002,
+        9009,
+        9020,
+        9027,
+        9036,
+        9038,
+        9048,
+        9053,
+        9059,
+        9064,
+        9069,
+        9076,
+        9083,
+        9092,
+        9096,
+        9102,
+        9110,
+        9112,
+        9120,
+        9125,
+        9127,
+        9132,
+        9137,
+        9141,
+        9147,
+        9147,
+        9151,
+        9153,
+        9155,
+        9160,
+        9163,
+        9167,
+        9173,
+        9175,
+        9181,
+        9183,
+        9187,
+        9191,
+        9194,
+        9202,
+        9206,
+        9213,
+        9220,
+        9226,
+        9230,
+        9233,
+        9237,
+        9243,
+        9245,
+        9253,
+        9257,
+        9260,
+        9265,
+        9270,
+        9279,
+        9280,
+        9285,
+        9295,
+        9298,
+        9303,
+        9309,
+        9314,
+        9319,
+        9321,
+        9324,
+        9326,
+        9327,
+        9331,
+        9337,
+        9340,
+        9342,
+        9343,
+        9345,
+        9351,
+        9355,
+        9358,
+        9361,
+        9366,
+        9372,
+        9375,
+        9381,
+        9383,
+        9387,
+        9392,
+        9394,
+        9397,
+        9401,
+        9405,
+        9409,
+        9412,
+        9414,
+        9416,
+        9418,
+        9422
+      ],
+      "delayed_within_window": [
+        {
+          "fraction": 0.037066666666666664,
+          "k": 1112,
+          "n": 30000,
+          "wilson95": [
+            0.03498740186465624,
+            0.03926447224547512
+          ]
+        },
+        {
+          "fraction": 0.1184,
+          "k": 3552,
+          "n": 30000,
+          "wilson95": [
+            0.11479282429614722,
+            0.12210488990408204
+          ]
+        },
+        {
+          "fraction": 0.22596666666666668,
+          "k": 6779,
+          "n": 30000,
+          "wilson95": [
+            0.2212694370656041,
+            0.23073406646689804
+          ]
+        },
+        {
+          "fraction": 0.28173333333333334,
+          "k": 8452,
+          "n": 30000,
+          "wilson95": [
+            0.27667115666099495,
+            0.2868514003431194
+          ]
+        },
+        {
+          "fraction": 0.29933333333333334,
+          "k": 8980,
+          "n": 30000,
+          "wilson95": [
+            0.29417701489087916,
+            0.3045410353786335
+          ]
+        },
+        {
+          "fraction": 0.31046666666666667,
+          "k": 9314,
+          "n": 30000,
+          "wilson95": [
+            0.3052555381198464,
+            0.315726327965278
+          ]
+        }
+      ],
+      "generated": 30000,
+      "median_cadmium_capture_us": 2.740752590927265,
+      "median_capture_us": 3.1182639642739076,
+      "median_delayed_us": 2.748122785845027,
+      "runs": [
+        {
+          "cadmium_captures": 7788,
+          "conditions": {
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11301,
+            "solution_density_g_cm3": 1.1974966903357804
+          },
+          "delayed": 3449,
+          "fates": {
+            "captured": 9201,
+            "escaped": 793,
+            "stopped": 6
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11301 10000 /data/native 0.1691",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "17469e96a7a4f86119ea66d8e63cd361572277c58b98f70a5cff5c43e74c4a61",
+            "capture_photons.csv": "b043c8fcc0cbcf2489765d80f126edf765b90e792e6aba59167b576c08fee799",
+            "conditions.json": "bb0597cf99341c72efa69766362d508cb43e0f91b956b636b14ebdd2122eb768",
+            "detector_deposits.csv": "c8e0d4aaf56235dec47676017709e0b92744bc1d07a8494c8bffb67ff97c6c45",
+            "events.csv": "7481294fa96bab315eb4926008651bdbb8903b7616ff329ee03bff7524f43ba0"
+          },
+          "stop_processes": {
+            "neutronInelastic": 6
+          },
+          "thermal_cadmium": {
+            "cd113": 1796,
+            "n": 1797
+          }
+        },
+        {
+          "cadmium_captures": 7756,
+          "conditions": {
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11302,
+            "solution_density_g_cm3": 1.1974966903357804
+          },
+          "delayed": 3415,
+          "fates": {
+            "captured": 9186,
+            "escaped": 812,
+            "stopped": 2
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11302 10000 /data/native 0.1691",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "da6311b7df0a0198194e80c209fbacc506556983ffeafd2cb87a6ac844e014f4",
+            "capture_photons.csv": "41af81f929989528ffb83e44f9c39a7d594f97dfeeede109f79bf9489433e19d",
+            "conditions.json": "76e89b2191341af829d69688c6dbbebaa537c8d0301259a95e2ab5751aae8dc7",
+            "detector_deposits.csv": "1e4d9958af1b7051e741b2167df7d2549e5212509fae08156689ed03d3f9643a",
+            "events.csv": "a59052b2144baf76c986a25e4a6911626162f7b6b5c7db88d85bd53f8eb9f0e1"
+          },
+          "stop_processes": {
+            "neutronInelastic": 2
+          },
+          "thermal_cadmium": {
+            "cd113": 1850,
+            "n": 1852
+          }
+        },
+        {
+          "cadmium_captures": 7674,
+          "conditions": {
+            "cd_per_h": 0.010000089731014744,
+            "cdcl2_mass_fraction": 0.1691,
+            "completed": 10000,
+            "energy_keV": 10,
+            "geant4_version_code": 1143,
+            "neutron_processes": [
+              "Transportation",
+              "Decay",
+              "hadElastic",
+              "neutronInelastic",
+              "nCapture",
+              "nFission"
+            ],
+            "physics_list": "FTFP_BERT_HP",
+            "production_cut_mm": 0.1,
+            "seed": 11303,
+            "solution_density_g_cm3": 1.1974966903357804
+          },
+          "delayed": 3378,
+          "fates": {
+            "captured": 9134,
+            "escaped": 865,
+            "stopped": 1
+          },
+          "image_id": "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7",
+          "native_command": "cowan_reines_neutron 11303 10000 /data/native 0.1691",
+          "raw_sha256": {
+            "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+            "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+            "build/transport-source.tar.gz": "91e8c2ca360e67a6645fd002b913aecd1c79dc855d36c0a0730f12eda023ce62",
+            "capture_deposit_ids.csv": "2e4a2fb2c4488bf3cca0a786c8f996cf76d4685ab2a5b82320921a3797a42788",
+            "capture_photons.csv": "1804663038599b0190c2b5b1623b3e9b1c084ee545e1a6caba2b3f456a338c70",
+            "conditions.json": "719674254e95b1676db1e55865054d37d8356e422895343fa98b1a9f0ca623d6",
+            "detector_deposits.csv": "0f6070a131f23b1bf308a47aa2a89c06d96d3f3c73e03cba9251a3c637ba0b93",
+            "events.csv": "af9d4d7b2b49baf05cda6822c9817bbeed8f60e01041fde55a00f4085e9ef0ae"
+          },
+          "stop_processes": {
+            "neutronInelastic": 1
+          },
+          "thermal_cadmium": {
+            "cd113": 1787,
+            "n": 1790
+          }
+        }
+      ],
+      "solution_density_g_cm3": 1.1974966903357804
+    }
+  ],
+  "reference_time_us": 11,
+  "windows_us": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ]
+}

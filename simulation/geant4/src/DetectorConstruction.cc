@@ -26,6 +26,26 @@ void AddIsotopeComponents(G4Material& material, const G4Element& element, double
 }
 }
 
+DetectorConstruction::DetectorConstruction(TargetComposition composition, double saltMassFraction)
+    : fComposition(composition), fSaltMassFraction(saltMassFraction) {
+  // The negated comparison also rejects NaN.
+  if (!(saltMassFraction >= 0 && saltMassFraction <= 0.5)) {
+    throw std::runtime_error("CdCl2 mass fraction must be between 0 and 0.5");
+  }
+}
+
+double DetectorConstruction::SolutionDensity(double saltMassFraction) {
+  return WaterPartialDensity / (1 - saltMassFraction) * g/cm3;
+}
+
+double DetectorConstruction::CadmiumPerHydrogen(double saltMassFraction) {
+  auto nist = G4NistManager::Instance();
+  auto mass = [nist](const char* symbol) { return nist->FindOrBuildElement(symbol)->GetA(); };
+  const double saltMoles = saltMassFraction / (mass("Cd") + 2 * mass("Cl"));
+  const double waterMoles = (1 - saltMassFraction) / (2 * mass("H") + mass("O"));
+  return saltMoles / (2 * waterMoles);
+}
+
 G4VPhysicalVolume* DetectorConstruction::Construct() {
   auto nist = G4NistManager::Instance();
   auto water = nist->FindOrBuildMaterial("G4_WATER");
@@ -33,12 +53,16 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
   auto cl = nist->FindOrBuildElement("Cl");
   const double saltMass = cd->GetA() + 2 * cl->GetA();
   const bool useIsotopes = fComposition == TargetComposition::IsotopeComponents;
-  const auto components = useIsotopes ? 1 + cd->GetNumberOfIsotopes() + cl->GetNumberOfIsotopes() : 3;
-  auto solution = new G4Material("CdCl2Solution", 1.00 * g/cm3, components, kStateLiquid);
-  solution->AddMaterial(water, 0.995);
-  const double cdFraction = 0.005 * cd->GetA() / saltMass;
-  const double clFraction = 0.005 * 2 * cl->GetA() / saltMass;
-  if (useIsotopes) {
+  const bool hasSalt = fSaltMassFraction > 0;
+  const auto saltComponents = useIsotopes ? cd->GetNumberOfIsotopes() + cl->GetNumberOfIsotopes() : 2;
+  auto solution = new G4Material("CdCl2Solution", SolutionDensity(fSaltMassFraction),
+                                 hasSalt ? 1 + saltComponents : 1, kStateLiquid);
+  solution->AddMaterial(water, 1 - fSaltMassFraction);
+  const double cdFraction = fSaltMassFraction * cd->GetA() / saltMass;
+  const double clFraction = fSaltMassFraction * 2 * cl->GetA() / saltMass;
+  if (!hasSalt) {
+    // Pure water: the target has no cadmium or chlorine component.
+  } else if (useIsotopes) {
     // Geant4 11.4.3 HP capture takes the element-wide cross section from its data set.
     // One isotope per component weights the sampled target by its own cross section.
     AddIsotopeComponents(*solution, *cd, cdFraction);
