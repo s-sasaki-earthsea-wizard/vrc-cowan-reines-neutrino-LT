@@ -24,6 +24,12 @@ class StreamId(IntEnum):
     BACKGROUND_DELAYED_TIME = 10
     BACKGROUND_DELAYED_ENERGY = 11
     HIT_ID_ASSIGNMENT = 12
+    # Correlated prompt-delayed backgrounds (E09). Each source has its own stream key.
+    CORRELATED_COUNT = 13
+    CORRELATED_TIME = 14
+    CORRELATED_DELAY = 15
+    CORRELATED_PROMPT_ENERGY = 16
+    CORRELATED_DELAYED_ENERGY = 17
 
 
 def seed_material(seed: int, experiment_id: int, stream_id: StreamId) -> list[int]:

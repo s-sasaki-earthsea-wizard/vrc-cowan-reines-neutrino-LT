@@ -396,3 +396,167 @@ def generate_truth_only(
     ), ())
     validate_truth(observed, truth)
     return observed, truth
+
+
+@dataclass(frozen=True, slots=True)
+class CorrelatedSource:
+    """A Poisson source of prompt-delayed pairs that are not neutrino signals (E09).
+
+    Each parent event makes a prompt-like candidate and, after an exponential delay, a
+    delayed-like candidate, drawn from the same energy distributions as the signal.
+
+    Attributes:
+        name: Label kept in the evaluation-only ledger, never in observations.
+        rate_hz: Parent event rate in Hz.
+        tau_us: Mean delay in microseconds.
+        stream_key: Positive 32-bit key that separates this source's random streams.
+    """
+
+    name: str
+    rate_hz: float
+    tau_us: float
+    stream_key: int
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.name, str) or not self.name:
+            raise ValueError("Correlated source requires a name")
+        object.__setattr__(self, "rate_hz", validate_quantity(self.rate_hz, "rate_hz"))
+        object.__setattr__(
+            self, "tau_us", validate_quantity(self.tau_us, "tau_us", positive=True)
+        )
+        seed_material(0, self.stream_key, StreamId.CORRELATED_COUNT)
+
+
+@dataclass(frozen=True, slots=True)
+class CorrelatedTruth:
+    """Evaluation-only link between the two background events of one parent."""
+
+    parent_id: int
+    source: str
+    prompt_event_id: int
+    delayed_event_id: int | None
+    time_us: float
+    delay_us: float
+
+
+def _append_correlated(
+    events: list[EventTruth],
+    pending: list[_PendingHit],
+    ledger: list[CorrelatedTruth],
+    source: CorrelatedSource,
+    duration_s: float,
+    duration_us: float,
+    config: GenerationConfig,
+    seed: int,
+) -> None:
+    def stream(stream_id: StreamId) -> np.random.Generator:
+        return make_rng(seed, source.stream_key, stream_id)
+
+    count = _poisson_count(stream(StreamId.CORRELATED_COUNT), source.rate_hz, duration_s)
+    times = _sample_times(stream(StreamId.CORRELATED_TIME), count, duration_us)
+    delays = _sample_delays(stream(StreamId.CORRELATED_DELAY), count, source.tau_us)
+    prompt_energies = _sample_prompt_energies(
+        stream(StreamId.CORRELATED_PROMPT_ENERGY), count, config
+    )
+    delayed_energies = _sample_delayed_energies(
+        stream(StreamId.CORRELATED_DELAYED_ENERGY), count, config
+    )
+    for index in range(count):
+        time_us = float(times[index])
+        delay_us = float(delays[index])
+        prompt_id = len(events)
+        events.append(EventTruth(
+            prompt_id, 0, "background", time_us, background_stage="prompt"
+        ))
+        _append_candidate(
+            pending, 0, prompt_id, "prompt", time_us,
+            float(prompt_energies[index, 0]), float(prompt_energies[index, 1]),
+        )
+        delayed_time = time_us + delay_us
+        if not math.isfinite(delayed_time):
+            raise ValueError("Generated delayed time must be finite")
+        delayed_id = None
+        if delayed_time < duration_us:
+            delayed_id = len(events)
+            events.append(EventTruth(
+                delayed_id, 0, "background", delayed_time, background_stage="delayed"
+            ))
+            energy = float(delayed_energies[index])
+            _append_candidate(
+                pending, 0, delayed_id, "delayed", delayed_time, energy, energy
+            )
+        ledger.append(CorrelatedTruth(
+            len(ledger), source.name, prompt_id, delayed_id, time_us, delay_us
+        ))
+
+
+def generate_continuous_correlated(
+    config: GenerationConfig,
+    sources: tuple[CorrelatedSource, ...],
+    *,
+    duration_s: float,
+    seed: int,
+    experiment_id: int,
+    triad_id: str = "T0",
+) -> tuple[ObservationDataset, TruthDataset, tuple[CorrelatedTruth, ...]]:
+    """Generate a continuous observation with additional correlated backgrounds.
+
+    Signals and independent backgrounds use exactly the streams of
+    ``generate_continuous``; without sources the two functions agree. Each
+    correlated parent becomes one prompt and, if inside the interval, one delayed
+    background event. Their link is returned separately for evaluation only.
+
+    Args:
+        config: Synthetic generation parameters, with rates in Hz.
+        sources: Correlated sources, appended in this order after the backgrounds.
+        duration_s: Non-negative observation duration in seconds.
+        seed: Non-negative 32-bit run seed.
+        experiment_id: Positive 32-bit identifier of the signal and background streams.
+        triad_id: Identifier of the single detector triad.
+
+    Returns:
+        Observations, complete truth, and the correlated-parent ledger.
+    """
+    _validate_run(config, seed, experiment_id, triad_id)
+    sources = tuple(sources)
+    if not all(isinstance(source, CorrelatedSource) for source in sources):
+        raise TypeError("Expected CorrelatedSource records")
+    if len({source.name for source in sources}) != len(sources) or len(
+        {source.stream_key for source in sources}
+    ) != len(sources):
+        raise ValueError("Correlated sources need distinct names and stream keys")
+    if experiment_id in {source.stream_key for source in sources}:
+        raise ValueError("A stream key must differ from the experiment ID")
+    duration_s = validate_quantity(duration_s, "duration_s")
+    duration_us = validate_quantity(
+        duration_s * MICROSECONDS_PER_SECOND, "duration_us"
+    )
+    events: list[EventTruth] = []
+    pending: list[_PendingHit] = []
+    count = _poisson_count(
+        make_rng(seed, experiment_id, StreamId.SIGNAL_COUNT),
+        config.signal_rate_hz,
+        duration_s,
+    )
+    times = _sample_times(
+        make_rng(seed, experiment_id, StreamId.SIGNAL_TIME), count, duration_us
+    )
+    _append_signals(
+        events, pending, times, duration_us, config, seed, experiment_id,
+        independent=False,
+    )
+    for stage in ("prompt", "delayed"):
+        _append_background(
+            events, pending, duration_s, duration_us, config,
+            seed, experiment_id, stage=stage,
+        )
+    ledger: list[CorrelatedTruth] = []
+    for source in sources:
+        _append_correlated(
+            events, pending, ledger, source, duration_s, duration_us, config, seed
+        )
+    observed, truth = _assemble_run(
+        events, pending, duration_us, 1, "continuous",
+        seed, experiment_id, triad_id,
+    )
+    return observed, truth, tuple(ledger)
