@@ -1,9 +1,9 @@
 {
   "analysis_sha256": {
     "summarize_e06_neutron.py": "03436205495ec5631b83720ee9e834a6bd755fec7c67f94c8f8b6b4a177818d4",
-    "summarize_e10_cadmium.py": "b6927af3aa430a7f2c95ba4b78a88871c13096a1ecf5eb8c5895a1febf9800d4"
+    "summarize_e10_cadmium.py": "5d0e28ee5791232789b41970d58e6c0714af55eacd80bd30adf824779594eb28"
   },
-  "analysis_version": "1.0.0",
+  "analysis_version": "1.1.0",
   "batch_id": "e10-v1",
   "curve_edges_us": [
     0.0,
@@ -175,6 +175,7 @@
     "time": "first such deposit after the neutron is generated"
   },
   "experiment_id": "E10",
+  "kept_percent": 80,
   "levels": [
     {
       "cadmium": {
@@ -581,7 +582,15 @@
           }
         }
       ],
-      "solution_density_g_cm3": 0.9949999999999999
+      "solution_density_g_cm3": 0.9949999999999999,
+      "window_keeping_percent_us": {
+        "per_seed": [
+          207.60093208418328,
+          269.2910878567853,
+          250.757906951381
+        ],
+        "pooled": 256.28847247154175
+      }
     },
     {
       "cadmium": {
@@ -988,7 +997,15 @@
           }
         }
       ],
-      "solution_density_g_cm3": 1
+      "solution_density_g_cm3": 1,
+      "window_keeping_percent_us": {
+        "per_seed": [
+          114.8521859253815,
+          116.06151938774786,
+          116.0004859130005
+        ],
+        "pooled": 116.0004859130005
+      }
     },
     {
       "cadmium": {
@@ -1395,7 +1412,15 @@
           }
         }
       ],
-      "solution_density_g_cm3": 1.0456073980664145
+      "solution_density_g_cm3": 1.0456073980664145,
+      "window_keeping_percent_us": {
+        "per_seed": [
+          20.628579125823666,
+          20.139676569136878,
+          19.919823334952213
+        ],
+        "pooled": 20.283019386500136
+      }
     },
     {
       "cadmium": {
@@ -1802,7 +1827,15 @@
           }
         }
       ],
-      "solution_density_g_cm3": 1.1974966903357804
+      "solution_density_g_cm3": 1.1974966903357804,
+      "window_keeping_percent_us": {
+        "per_seed": [
+          6.593646549501992,
+          6.760727033348172,
+          6.653241823177517
+        ],
+        "pooled": 6.688043367061116
+      }
     }
   ],
   "reference_time_us": 11,

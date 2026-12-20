@@ -111,6 +111,15 @@ def test_cumulative_counts_include_the_edge(scripts):
     assert summarize.cumulative([4, 1, 8, 8.5], (0, 1, 4, 8, 16)) == [0, 1, 2, 3, 4]
 
 
+@pytest.mark.parametrize("count,expected", [(10, 8), (11, 9), (1, 1), (5, 4)])
+def test_window_keeps_at_least_the_requested_share(scripts, count, expected):
+    _, summarize = scripts
+    times = list(range(count, 0, -1))
+    window = summarize.window_keeping(times, 80)
+    assert window == expected
+    assert sum(t <= window for t in times) >= .8 * count > sum(t < window for t in times)
+
+
 def test_tracked_e10_summary_is_consistent():
     data = json.loads((ROOT / "data/results/e10-v1/aggregate.json").read_text())
     assert [level["cdcl2_mass_fraction"] for level in data["levels"]] == [0, 0.005, 0.0484, 0.1691]

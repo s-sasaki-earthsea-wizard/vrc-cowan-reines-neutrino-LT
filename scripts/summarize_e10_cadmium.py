@@ -24,6 +24,8 @@ EVENTS_PER_RUN = 10000
 WINDOWS_US = (1, 2, 4, 8, 16, 32)
 CURVE_EDGES_US = tuple(i / 4 for i in range(4 * 40 + 1))
 REFERENCE_TIME_US = 11
+# Added after the formal runs: the window that keeps this percentage of the delayed signals.
+KEPT_PERCENT = 80
 RAW_FILES = (
     "events.csv", "capture_photons.csv", "detector_deposits.csv", "capture_deposit_ids.csv",
     "conditions.json", "build/transport-source.tar.gz", "build/datasets.txt", "build/installed.txt",
@@ -105,6 +107,12 @@ def cumulative(times, edges):
     return [bisect_right(ordered, edge) for edge in edges]
 
 
+def window_keeping(times, percent):
+    """Return the shortest observed time by which at least this percentage has occurred."""
+    ordered = sorted(times)
+    return ordered[-(-percent * len(ordered) // 100) - 1]
+
+
 def summarize_level(salt, runs):
     """Pool the three seeds of one cadmium level; all denominators are generated neutrons."""
     require(tuple(record["conditions"]["seed"] for record, _, _ in runs) == LEVELS[salt],
@@ -126,6 +134,10 @@ def summarize_level(salt, runs):
             cumulative(captures, (REFERENCE_TIME_US,))[0], len(captures)),
         "delayed": wilson(len(delayed), n),
         "median_delayed_us": median(delayed) if delayed else None,
+        "window_keeping_percent_us": None if not delayed else {
+            "pooled": window_keeping(delayed, KEPT_PERCENT),
+            "per_seed": [window_keeping(times, KEPT_PERCENT) for _, _, times in runs],
+        },
         "delayed_within_window": [wilson(k, n) for k in cumulative(delayed, WINDOWS_US)],
         "delayed_cumulative": cumulative(delayed, CURVE_EDGES_US),
         "runs": [record for record, _, _ in runs],
@@ -142,7 +154,7 @@ def aggregate(paths):
         for salt in LEVELS
     ]
     return {
-        "analysis_version": "1.0.0",
+        "analysis_version": "1.1.0",
         "analysis_sha256": {name: sha256(Path(__file__).with_name(name))
                             for name in ("summarize_e10_cadmium.py", "summarize_e06_neutron.py")},
         "experiment_id": "E10",
@@ -155,6 +167,7 @@ def aggregate(paths):
         },
         "windows_us": WINDOWS_US,
         "reference_time_us": REFERENCE_TIME_US,
+        "kept_percent": KEPT_PERCENT,
         "curve_edges_us": CURVE_EDGES_US,
         "levels": levels,
     }
