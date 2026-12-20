@@ -1,4 +1,8 @@
-"""Render slide figures from the formal Python and Geant4 experiments."""
+"""Render slide figures from the formal Python and Geant4 experiments.
+
+F3-F7b are 16:9 plates that carry their own title. The figures named after their content
+sit inside a slide: they are drawn at their displayed size, so 18 pt is 24 px on the slide.
+"""
 
 import argparse
 import csv
@@ -12,6 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
 from matplotlib.lines import Line2D
+from matplotlib.patches import ConnectionPatch
 from matplotlib.ticker import PercentFormatter
 
 from cowan_reines.coincidence import build_candidates, pair_candidates
@@ -77,10 +82,10 @@ def layout(title: str, subtitle: str, footer: str):
     return fig
 
 
-def save(fig, output: Path, name: str) -> None:
+def save(fig, output: Path, name: str, dpi: int = 120) -> None:
     """Save a slide-ready PNG and a portable path-based SVG."""
     output.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output / f"{name}.png", dpi=120)
+    fig.savefig(output / f"{name}.png", dpi=dpi)
     svg = output / f"{name}.svg"
     fig.savefig(svg, metadata={"Date": None})
     # Matplotlib emits trailing spaces in multiline path data.
@@ -99,7 +104,7 @@ def figure_f3(output: Path) -> None:
     obs = Observation(0, 8, (
         Hit(0, 1, "T0:L", 0.3), Hit(1, 1, "T0:R", 0.4),
         Hit(2, 2.5, "T0:L", 0.7),
-        Hit(3, 5, "T0:L", 2), Hit(4, 5, "T0:R", 3),
+        Hit(3, 4, "T0:L", 2), Hit(4, 4, "T0:R", 3),
     ))
     candidates = build_candidates(
         obs.hits, duration_us=obs.duration_us, triad_ids=("T0",),
@@ -132,9 +137,9 @@ def figure_f3(output: Path) -> None:
             ax.annotate("即発候補", (1.05, .35), xytext=(.2, 2.2),
                         arrowprops={"arrowstyle": "->", "color": BLUE}, color=BLUE)
             ax.annotate("片槽だけの孤立ヒット\n→ 候補にならない", (2.6, .7),
-                        xytext=(2.9, 1.8), arrowprops={"arrowstyle": "->", "color": GRAY},
+                        xytext=(1.5, 1.8), arrowprops={"arrowstyle": "->", "color": GRAY},
                         color=GRAY)
-            ax.annotate("遅延候補", (5.1, 2), xytext=(5.65, 2.5),
+            ax.annotate("遅延候補", (4.1, 2), xytext=(4.65, 2.5),
                         arrowprops={"arrowstyle": "->", "color": ORANGE}, color=ORANGE)
     ax = fig.add_subplot(gs[2])
     ax.grid(axis="x")
@@ -156,7 +161,7 @@ def figure_f3(output: Path) -> None:
     ax.set_ylim(-.45, 1.5)
     ax.set_xlim(0, 8)
     ax.set_xticks(range(9))
-    ax.set_xlabel("離散ヒットの記録時刻 (µs)   ｜   Δt = 4 µs   ｜   0 < Δt ≤ W")
+    ax.set_xlabel("離散ヒットの記録時刻 (µs)   ｜   Δt = 3 µs   ｜   0 < Δt ≤ W")
     save(fig, output, "F3_waveform_and_windows")
 
 
@@ -448,6 +453,320 @@ def figure_e06(output, data):
     save(fig, output, "F7b_neutron_capture")
 
 
+def slide_figure(width: int, height: int):
+    """Create a figure measured in slide pixels (96 px per inch)."""
+    plt.rcParams.update({"font.size": 18, "axes.labelsize": 18, "axes.titlesize": 19,
+                         "xtick.labelsize": 18, "ytick.labelsize": 18})
+    return plt.figure(figsize=(width / 96, height / 96))
+
+
+def local_observation(candidates: list[dict], origin_us: float, duration_us: float) -> Observation:
+    """Rebuild the observed hits of a short stretch on its own clock."""
+    hits = []
+    for c in candidates:
+        time_us = c["time_us"] - origin_us
+        hits += [Hit(c["left_hit_id"], time_us, "T0:L", c["energy_left_mev"]),
+                 Hit(c["right_hit_id"], time_us, "T0:R", c["energy_right_mev"])]
+    return Observation(0, duration_us, tuple(hits))
+
+
+def summed_waveform(obs: Observation, step_us: float = .02):
+    """Render the illustrative pulses of both tanks added together."""
+    times = np.arange(0, obs.duration_us, step_us)
+    return times, sum(render_waveform(obs, times, detector_id=d) for d in ("T0:L", "T0:R"))
+
+
+def energy(candidate: dict) -> float:
+    """Return the energy of both tanks."""
+    return candidate["energy_left_mev"] + candidate["energy_right_mev"]
+
+
+def mark(ax, x, y, stage, size=10, **kwargs):
+    """Mark a candidate: a blue circle for prompt, an orange diamond for delayed."""
+    marker, color = ("o", BLUE) if stage == "prompt" else ("D", ORANGE)
+    ax.plot([x], [y], marker, color=color, ms=size if stage == "prompt" else size * .85,
+            clip_on=False, zorder=6, **kwargs)
+
+
+def figure_record(output: Path, example: dict) -> None:
+    """Show 2 ms of the mixed record, then zoom into a false and a true pair."""
+    start, window = example["start_us"], example["window_us"]
+    by_id = {c["left_hit_id"]: c for c in example["candidates"]}
+    fig = slide_figure(1152, 360)
+    top = fig.add_axes([.062, .65, .885, .265])
+    for c in example["candidates"]:
+        x = c["time_us"] - start
+        top.plot([x, x], [0, energy(c)], color=INK, lw=2)
+        mark(top, x, energy(c), c["stage"], 9)
+    top.set(xlim=(0, example["duration_us"]), ylim=(0, 7.4), yticks=[0, 3, 6])
+    top.set_xticks([0, 1000, 2000], ["0", "1,000", "2,000 µs"])
+    top.grid(False)
+    top.set_ylabel("MeV")
+    lead, span = 3, 15
+    pairs = sorted(example["pairs"], key=lambda p: by_id[p["prompt"]]["time_us"])
+    for i, (pair, letter) in enumerate(zip(pairs, "AB", strict=True)):
+        prompt, delayed = by_id[pair["prompt"]], by_id[pair["delayed"]]
+        origin = prompt["time_us"] - lead
+        near = [c for c in example["candidates"] if origin <= c["time_us"] < origin + span]
+        obs = local_observation(near, origin, span)
+        found = pair_candidates(build_candidates(obs.hits, duration_us=span, triad_ids=("T0",)),
+                                window_us=window)
+        if [(p.prompt_candidate_id[0], p.delayed_candidate_id[0]) for p in found] != [(pair["prompt"], pair["delayed"])]:
+            raise RuntimeError("The selector does not reproduce the stored pair")
+        ax = fig.add_axes([.062 + .48 * i, .125, .42, .30])
+        times, wave = summed_waveform(obs)
+        ax.axvspan(0, window, color=TEAL, alpha=.13, lw=0)
+        ax.plot(times - lead, wave, color=INK, lw=2.2)
+        delta = delayed["time_us"] - prompt["time_us"]
+        mark(ax, .1, energy(prompt) + .9, "prompt")
+        mark(ax, delta + .1, energy(delayed) + .9, "delayed")
+        ax.annotate("", (delta, 2.6), (0, 2.6), arrowprops={"arrowstyle": "<->", "color": INK, "lw": 1.8})
+        ax.text(delta / 2, 2.9, f"Δt = {delta:.1f} µs", ha="center", va="bottom", fontsize=18)
+        ax.text(.2, 7.1, f"窓 W = {window} µs", va="top", color=TEAL, weight="bold", fontsize=17)
+        ax.set(xlim=(-lead, span - lead), ylim=(0, 7.4), yticks=[0, 3, 6])
+        ax.set_xticks([0, 4, 8, 12], ["0", "4", "8", "12 µs"])
+        ax.grid(False)
+        label = top.text(prompt["time_us"] - start, 7.5, letter, ha="center", va="bottom",
+                         fontsize=20, weight="bold", color=INK)
+        label.set_clip_on(False)
+        ax.text(-lead + .25, 6.9, letter, va="top", fontsize=23, weight="bold")
+        for corner in (0, 1):
+            fig.add_artist(ConnectionPatch(
+                (prompt["time_us"] - start + delta / 2, 0), (corner, 1.02),
+                coordsA=top.transData, coordsB=ax.transAxes, color=GRAY, lw=1.1, ls=(0, (4, 4)), zorder=0))
+    save(fig, output, "record_and_pairs", 192)
+
+
+def aligned_rows(ax, example: dict, windows=(8, 16, 32)) -> None:
+    """Stack waveforms with every prompt at zero and shade the nested windows."""
+    span, rows = example["span_us"], example["rows"]
+    lead, height = 1.5, 7.5
+    partners = []
+    for i, row in enumerate(rows):
+        origin = row["candidates"][0]["time_us"]
+        obs = local_observation(row["candidates"], origin - lead, span + lead)
+        if origin < lead:
+            # Independent E03 intervals start at their prompt: draw it after the same lead.
+            obs = local_observation([{**c, "time_us": c["time_us"] + lead} for c in row["candidates"]],
+                                    origin, span + lead)
+        times, wave = summed_waveform(obs)
+        base = len(rows) - 1 - i
+        ax.plot(times - lead, base + wave / height, color=INK, lw=1.6, zorder=4)
+        mark(ax, 0, base, "prompt", 8)
+        for c in row["candidates"][1:]:
+            mark(ax, c["time_us"] - origin, base, c["stage"], 8)
+        partners.append(min(c["time_us"] - origin for c in row["candidates"] if c["stage"] == "delayed"))
+    previous = 0
+    for window, alpha in zip(windows, (.30, .17, .08), strict=True):
+        ax.axvspan(previous, window, color=TEAL, alpha=alpha, lw=0)
+        ax.axvline(window, color=TEAL, lw=1.6)
+        count = sum(delta <= window for delta in partners)
+        ax.text(window, len(rows) + .12, f"W = {window}\n{count} 組", ha="center", va="bottom",
+                color=TEAL, weight="bold", linespacing=1.15)
+        previous = window
+    ax.set(xlim=(-lead, span + .6), ylim=(-.35, len(rows)), yticks=[])
+    ax.set_xticks(range(0, span + 1, 8))
+    ax.set_xlabel("即発からの時間 (µs)")
+    ax.grid(False)
+    ax.spines["left"].set_visible(False)
+
+
+def window_panels(output: Path, name: str, example: dict, title: str, ylabel: str):
+    """Lay out aligned waveforms next to a result that shares the same time scale."""
+    fig = slide_figure(1152, 364)
+    left = fig.add_axes([.012, .205, .455, .615])
+    aligned_rows(left, example)
+    right = fig.add_axes([.595, .205, .385, .615])
+    right.set_xlim(0, 34)
+    right.set_xticks(range(0, 33, 8))
+    right.set_xlabel("窓幅 W (µs)")
+    right.set_ylabel(ylabel)
+    fig.text(.595, .955, title, va="top", weight="bold", fontsize=19)
+    return fig, right
+
+
+def figure_background(output: Path, example: dict, experiment: dict) -> None:
+    """Pair unrelated background candidates by chance (E02)."""
+    fig, ax = window_panels(output, "background_pairs", example, "FP は窓に比例して増え続ける", "ペアの数 (組)")
+    wins = experiment["windows"]
+    windows = [w["window_us"] for w in wins]
+    counts = [w["counts"]["eligible_pairs"] for w in wins]
+    expected = [w["reference"]["expected_eligible_pairs"] for w in wins]
+    ax.plot([0, *windows], [0, *expected], "--", color=GRAY, lw=2.2, label="理論")
+    ax.plot(windows, counts, "o", color=BLUE, ms=10, label="数値実験")
+    for window, count in zip(windows, counts, strict=True):
+        if window >= 8:
+            ax.annotate(f"{count:,}", (window, count), xytext=(-9, 6), textcoords="offset points",
+                        ha="right", weight="bold", color=BLUE)
+    ax.set_ylim(0, 4400)
+    ax.set_yticks([0, 1000, 2000, 3000, 4000], ["0", "1,000", "2,000", "3,000", "4,000"])
+    ax.legend(loc="lower right", fontsize=17)
+    save(fig, output, "background_pairs", 192)
+
+
+def figure_signal(output: Path, example: dict, experiment: dict, tau: float) -> None:
+    """Collect delayed signals as the window grows, without background (E03)."""
+    fig, ax = window_panels(output, "signal_pairs", example, "FN が減り、受理率は頭打ちに", "真の受理率")
+    wins = experiment["windows"]
+    if {w["counts"]["generated_signal_events"] for w in wins} != {300000}:
+        raise ValueError("Unexpected E03 sample size")
+    windows = [w["window_us"] for w in wins]
+    rates = [w["metrics"]["true_acceptance"]["value"] for w in wins]
+    grid = np.linspace(0, 34, 341)
+    ax.plot(grid, 1 - np.exp(-grid / tau), "--", color=GRAY, lw=2.2, label="理論")
+    ax.plot(windows, rates, "o", color=BLUE, ms=10, label="数値実験")
+    for window, rate in zip(windows, rates, strict=True):
+        if window >= 8:
+            # One decimal would round the last point up to 100 percent.
+            digits = 2 if rate > .999 else 1
+            ax.annotate(f"{100 * rate:.{digits}f}%", (window, rate), xytext=(12 if window == 8 else 0, -11),
+                        textcoords="offset points", ha={8: "left", 32: "right"}.get(window, "center"),
+                        va="top", weight="bold", color=BLUE)
+    ax.set_ylim(0, 1.08)
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    ax.legend(loc="lower right", fontsize=17)
+    save(fig, output, "signal_pairs", 192)
+
+
+def figure_tradeoff(output: Path, experiment: dict) -> None:
+    """Plot acceptance (recall) and purity (precision) on one axis (E04)."""
+    wins = experiment["windows"]
+    windows = [w["window_us"] for w in wins]
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.14, .155, .84, .815])
+    ax.axvspan(16, 32, color=ORANGE, alpha=.10, lw=0)
+    ax.text(24, .06, "ここから先は\n両方とも下がる", ha="center", va="bottom", color=ORANGE, weight="bold")
+    for key, name, marker, color, labels in (
+        ("true_acceptance", "受理率 (Recall)", "o", BLUE, {1: (14, -4), 16: (0, 12), 32: (2, 12)}),
+        ("purity", "純度 (Precision)", "s", TEAL, {1: (4, 12), 16: (0, 12), 32: (2, 12)}),
+    ):
+        values = [w["metrics"][key]["value"] for w in wins]
+        ax.plot(windows, values, marker=marker, color=color, lw=3, ms=10)
+        for window, offset in labels.items():
+            value = values[windows.index(window)]
+            ax.annotate(f"{100 * value:.1f}%", (window, value), xytext=offset, textcoords="offset points",
+                        ha="left" if window == 1 else "center", weight="bold", color=color)
+        ax.text(24, .86 if key == "true_acceptance" else .385, name, color=color, weight="bold",
+                ha="center", va="center")
+    ax.set(xlim=(0, 35), ylim=(0, 1.1), xlabel="窓幅 W (µs)")
+    ax.set_xticks([1, 4, 8, 16, 32])
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    save(fig, output, "tradeoff", 192)
+
+
+def figure_stolen(output: Path, example: dict) -> None:
+    """Show a real case where a wider window breaks a true pair (E04)."""
+    thief, prompt, delayed = example["candidates"]
+    if [(c["stage"], c["origin"]) for c in example["candidates"]] != [
+            ("prompt", "background"), ("prompt", "signal"), ("delayed", "signal")]:
+        raise ValueError("Unexpected order of the stolen-pair example")
+    narrow, wide = example["windows_us"]
+    lead, span = 4, 44
+    origin = thief["time_us"]
+    obs = local_observation(example["candidates"], origin - lead, span)
+    candidates = build_candidates(obs.hits, duration_us=span, triad_ids=("T0",))
+    for window, first in ((narrow, prompt), (wide, thief)):
+        found = [(p.prompt_candidate_id[0], p.delayed_candidate_id[0]) for p in pair_candidates(candidates, window_us=window)]
+        if found != [(first["left_hit_id"], delayed["left_hit_id"])]:
+            raise RuntimeError("The selector does not reproduce the stolen pair")
+    at_prompt, at_delayed = prompt["time_us"] - origin, delayed["time_us"] - origin
+    fig = slide_figure(1152, 290)
+    ax = fig.add_axes([.135, .58, .585, .40])
+    times, wave = summed_waveform(obs)
+    ax.plot(times - lead, wave, color=INK, lw=2.2)
+    ax.set(xlim=(-lead, span - lead), ylim=(0, 6.2))
+    ax.axis("off")
+    ax.axhline(0, color=INK, lw=1.2)
+    for x, c, text, color in ((0, thief, "背景の即発", GRAY), (at_prompt, prompt, "真の即発", BLUE),
+                              (at_delayed, delayed, "真の遅延", ORANGE)):
+        shift = {"真の即発": -.6, "真の遅延": .8}.get(text, 0)
+        ha = {"真の即発": "right", "真の遅延": "left"}.get(text, "center")
+        size = "小さいパルス" if c["stage"] == "prompt" else "大きいパルス"
+        ax.text(x + shift, 3.9, text, color=color, weight="bold", ha=ha)
+        ax.text(x + shift, 2.15, size, color=GRAY, ha=ha, fontsize=16.5)
+    lanes = fig.add_axes([.135, .15, .585, .43], sharex=ax)
+    lanes.set_ylim(-.55, 3.55)
+    for x in (0, at_prompt, at_delayed):
+        lanes.axvline(x, color=GRAY, ls=":", lw=1.6, zorder=0)
+    for y, window in ((2.4, narrow), (.35, wide)):
+        fig.text(.005, .15 + .43 * (y + .55 + .28) / 4.1, f"W = {window} µs", va="center", weight="bold")
+        hit = prompt if window == narrow else thief
+        color = TEAL if window == narrow else ORANGE
+        for x, c, row in ((0, thief, y + .55), (at_prompt, prompt, y)):
+            end = min(x + window, span - lead)
+            owner = c is hit
+            lanes.plot([x, end], [row, row], color=color if owner else "#b9c1ca", lw=9 if owner else 6,
+                       solid_capstyle="butt", zorder=2)
+            lanes.plot([x], [row], "o", color=BLUE if c is prompt else GRAY, ms=11, zorder=5)
+            if owner:
+                lanes.plot([at_delayed], [row], "D", color=ORANGE, mec=BG, mew=1.5, ms=11, zorder=6)
+    fig.text(.74, .15 + .43 * 3.23 / 4.1, "→ 真のペア", va="center", color=TEAL, weight="bold")
+    fig.text(.74, .15 + .43 * 1.18 / 4.1, "→ 偶発のペア（横取り）", va="center", color=ORANGE, weight="bold")
+    lanes.set_yticks([])
+    lanes.grid(False)
+    lanes.spines["left"].set_visible(False)
+    lanes.set_xticks([0, at_prompt, at_delayed], ["0", f"{at_prompt:.1f}", f"{at_delayed:.1f} µs"])
+    for label, ha in zip(lanes.get_xticklabels(), ("center", "right", "left"), strict=True):
+        label.set_ha(ha)
+    save(fig, output, "stolen_pair", 192)
+
+
+def figure_positron(output: Path, data: dict) -> None:
+    """Split every generated positron by what reached the two tanks (E05)."""
+    classes, stats = data["tank_classes"], data["prompt"]
+    n, k = stats["n"], stats["k"]
+    rows = [
+        ("両槽で条件どおり\n（即発の候補）", k, BLUE),
+        ("両槽に届いたが\nエネルギーが条件外", classes["both"] - k, "#8fb4cf"),
+        ("片方の槽だけ", classes["left_only"] + classes["right_only"], "#b9c1ca"),
+        ("どちらにも届かない", classes["zero"], "#b9c1ca"),
+    ]
+    if sum(count for _, count, _ in rows) != n:
+        raise ValueError("E05 outcomes do not cover all generated positrons")
+    fig = slide_figure(640, 400)
+    ax = fig.add_axes([.375, .02, .50, .96])
+    for y, (label, count, color) in enumerate(reversed(rows)):
+        ax.barh(y, count / n, color=color, height=.62)
+        ax.text(count / n + .008, y, f"{100 * count / n:.{2 if color == BLUE else 1}f}%", va="center",
+                weight="bold", fontsize=23 if color == BLUE else 18, color=BLUE if color == BLUE else INK)
+    ax.set_yticks(range(len(rows)), [label for label, _, _ in reversed(rows)])
+    ax.tick_params(length=0)
+    ax.set_xlim(0, .45)
+    ax.set_xticks([])
+    ax.grid(False)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    save(fig, output, "positron_outcomes", 192)
+
+
+def figure_cadmium(output: Path, data: dict) -> None:
+    """Show how cadmium sets the number and the timing of delayed signals (E10)."""
+    levels = {level["cdcl2_mass_fraction"]: level for level in data["levels"]}
+    if list(levels) != [0, .005, .0484, .1691]:
+        raise ValueError("Expected the four E10 cadmium levels")
+    edges = data["curve_edges_us"]
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.125, .155, .84, .815])
+    styles = {
+        0: (GRAY, ":", "Cd なし", (31, .018)),
+        .005: ("#e0a47c", "-", "Cd/H = 0.00025", (24, .062)),
+        .0484: ("#d07a42", "-", "Cd/H = 0.0025", (14, .228)),
+        .1691: ("#9c3d0a", "-", "Cd/H = 0.010", (8, .325)),
+    }
+    for salt, level in levels.items():
+        color, dash, name, place = styles[salt]
+        if salt and abs(level["cd_per_h"] / float(name.split("= ")[1]) - 1) > .02:
+            raise ValueError("Cadmium label does not match the transported target")
+        share = np.asarray(level["delayed_cumulative"]) / level["generated"]
+        ax.plot(edges, share, dash, color=color, lw=3.6)
+        ax.text(*place, name, va="center", color=INK, weight="bold")
+    ax.set(xlim=(0, 40), xlabel="中性子の発生からの時間 (µs)")
+    ax.set_ylim(-.008, .36)
+    ax.set_xticks([0, 8, 16, 24, 32, 40])
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    save(fig, output, "cadmium_dependence", 192)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "data/results")
@@ -459,9 +778,13 @@ def main():
     data = read_json(args.results_dir / args.batch_id / "aggregate.json")
     if data.get("experiment_id") == "E05":
         figure_e05(args.output_dir, data)
+        figure_positron(args.output_dir, data)
         return
     if data.get("experiment_id") == "E06":
         figure_e06(args.output_dir, data)
+        return
+    if data.get("experiment_id") == "E10":
+        figure_cadmium(args.output_dir, data)
         return
     if (data["aggregation_version"], data["model"], data["tau_us"],
         data["seeds"], data["windows_us"], data["all_preregistered_checks_pass"]) != (
@@ -473,6 +796,14 @@ def main():
     figure_f5(args.output_dir, experiments, data["windows_us"], args.batch_id)
     figure_f6(args.output_dir, args.results_dir, experiments["E04"],
               data["windows_us"], args.batch_id)
+    examples = read_json(args.results_dir / f"{args.batch_id}-waveforms/examples.json")
+    if (examples["source_batch"], examples["seed"]) != (args.batch_id, 42):
+        raise ValueError("Waveform examples belong to another batch")
+    figure_record(args.output_dir, examples["mixed"])
+    figure_background(args.output_dir, examples["background_rows"], experiments["E02"])
+    figure_signal(args.output_dir, examples["signal_rows"], experiments["E03"], data["tau_us"])
+    figure_tradeoff(args.output_dir, experiments["E04"])
+    figure_stolen(args.output_dir, examples["stolen"])
 
 
 if __name__ == "__main__":

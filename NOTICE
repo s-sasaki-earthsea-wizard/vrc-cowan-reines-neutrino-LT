@@ -69,9 +69,11 @@ scripts/subset-fonts.sh from the TTFs in https://github.com/google/fonts.
 --------------------------------------------------------------------------
 Images (slides-jp/assets/images/)
 --------------------------------------------------------------------------
-F3_*, F4_*, F5_* and F6_* are made by scripts/make_figures.py from the
-results in data/results/formal-v1. Their text is drawn as outlines of the
-font recorded in docs/m2_04_presentation_figures.md.
+F3_* to F7b_*, background_pairs.*, cadmium_dependence.*, positron_outcomes.*,
+record_and_pairs.*, signal_pairs.*, stolen_pair.* and tradeoff.* are made by
+scripts/make_figures.py from the results in data/results/. Their text is
+drawn as outlines of the font recorded in
+docs/m2_04_presentation_figures.md.
 title.svg is a schematic drawn for this talk; it holds no text.
 icon_circle.png and qrcode.png are carried over unchanged from
 lt-slide-template, whose NOTICE describes its images as samples from
