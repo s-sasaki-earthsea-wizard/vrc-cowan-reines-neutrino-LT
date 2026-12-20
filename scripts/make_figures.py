@@ -772,6 +772,175 @@ def figure_cadmium(output: Path, data: dict) -> None:
     save(fig, output, "cadmium_dependence", 192)
 
 
+E09_WINDOWS = (1, 2, 4, 8, 16, 32)
+
+
+def window_log_axis(ax) -> None:
+    """Spread the doubling windows evenly."""
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(E09_WINDOWS, [str(w) for w in E09_WINDOWS])
+    ax.minorticks_off()
+    ax.set(xlim=(.8, 40), xlabel="窓幅 W (µs)")
+
+
+def axis_label(fig, text: str) -> None:
+    """Put the quantity above the plot, where a rotated label would not fit."""
+    fig.text(.02, .975, text, ha="left", va="top", fontsize=17, color=INK)
+
+
+def figure_correlated_purity(output: Path, data: dict, e04: dict) -> None:
+    """Show that the purity stops at the correlated-background ceiling (E09 question 1)."""
+    levels = {level["condition"]: level for level in data["question_1_levels"]}
+    reference = [w["metrics"]["purity"]["value"] for w in e04["windows"]]
+    if [w["window_us"] for w in e04["windows"]] != list(E09_WINDOWS) or list(levels) != ["cos25", "cos100"]:
+        raise ValueError("Expected the six E04 windows and the two E09 levels")
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.125, .155, .84, .745])
+    axis_label(fig, "純度 = 本物の信号の対 / 受理したペア")
+    rows = (
+        (reference, None, INK, "o", "相関背景なし (E04)", (1.12, .905)),
+        ([w["purity"] for w in levels["cos25"]["windows"]], .8, TEAL, "s", "相関背景 25 Hz", (1.12, .745)),
+        ([w["purity"] for w in levels["cos100"]["windows"]], .5, ORANGE, "D", "相関背景 100 Hz", (1.12, .395)),
+    )
+    for values, ceiling, color, marker, name, place in rows:
+        if ceiling is not None:
+            if any(value > ceiling for value in values):
+                raise ValueError("Purity above the correlated ceiling")
+            ax.axhline(ceiling, color=color, ls="--", lw=2, zorder=0)
+            ax.text(38 if ceiling > .6 else .9, ceiling + .012, f"上限 {100 * ceiling:.0f}%",
+                    ha="right" if ceiling > .6 else "left", va="bottom", color=color, weight="bold",
+                    fontsize=16)
+        ax.plot(E09_WINDOWS, values, marker=marker, color=color, lw=3, ms=9)
+        ax.text(*place, name, color=color, weight="bold", va="center")
+    window_log_axis(ax)
+    ax.set_ylim(.2, 1)
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    save(fig, output, "correlated_purity", 192)
+
+
+def figure_correlated_delta_t(output: Path, data: dict, window: int = 32) -> None:
+    """Overlay the accepted time differences of signal, correlated and accidental pairs."""
+    level = next(level for level in data["question_1_levels"] if level["condition"] == "cos100")
+    entry = next(w for w in level["windows"] if w["window_us"] == window)
+    hist = entry["delta_t_histogram_1us"]
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.125, .155, .84, .745])
+    axis_label(fig, f"1 µs ごとの割合（相関背景 100 Hz、W = {window} µs）")
+    edges = np.arange(window + 1)
+    for key, name, color, style in (
+        ("signal", "本物の信号", TEAL, "-"),
+        ("correlated:cosmic", "相関背景", ORANGE, "--"),
+        ("accidental", "偶発", INK, ":"),
+    ):
+        counts = np.asarray(hist[key][:window], dtype=float)
+        if counts.sum() != entry["classes"][key]:
+            raise ValueError("Histogram does not cover the accepted pairs")
+        ax.stairs(counts / counts.sum(), edges, color=color, ls=style, lw=3.2, label=name)
+    ax.text(31, .145, f"信号と相関背景の KS 検定\np = {entry['a2']['p_value']:.2f}",
+            ha="right", va="top", fontsize=16)
+    ax.set(xlim=(0, window), ylim=(0, .24), xlabel="受理した対の時間差 Δt (µs)")
+    ax.set_xticks([0, 4, 8, 16, 24, 32])
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    ax.legend(loc="upper right", bbox_to_anchor=(1, 1.0))
+    save(fig, output, "correlated_delta_t", 192)
+
+
+def figure_on_off(output: Path, data: dict) -> None:
+    """Show what remains after the reactor on-minus-off subtraction (E09 question 2)."""
+    rows = data["question_2_subtraction"]
+    if [row["window_us"] for row in rows] != list(E09_WINDOWS):
+        raise ValueError("Expected the six E09 windows")
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.125, .155, .84, .745])
+    axis_label(fig, "差引き後の率 − 本物の対 (Hz)、誤差棒 ±3σ")
+    ax.axhline(0, color=INK, lw=1.2, zorder=0)
+    for key, name, color, marker, shift in (
+        ("cos100", "炉連動の背景なし", TEAL, "o", .94),
+        ("cos100-rx25", "炉連動の背景あり", ORANGE, "D", 1.06),
+    ):
+        values = [row[key]["accidental_subtracted_hz"] - row[key]["signal_pairs_hz"] for row in rows]
+        errors = [3 * row[key]["accidental_subtracted_sigma_hz"] for row in rows]
+        ax.errorbar([w * shift for w in E09_WINDOWS], values, yerr=errors, color=color, marker=marker,
+                    ms=9, lw=0, elinewidth=2.4, capsize=4, label=name)
+    truth = [row["cos100-rx25"]["reactor_correlated_pairs_hz"] for row in rows]
+    ax.plot(E09_WINDOWS, truth, color=ORANGE, ls="--", lw=2, label="炉連動の対（真値）")
+    ax.axvspan(11.3, 40, color=GRAY, alpha=.10, lw=0)
+    ax.text(21, -12.5, "偶発を\n引きすぎる", ha="center", va="center", color=GRAY, weight="bold",
+            fontsize=16)
+    window_log_axis(ax)
+    ax.set(ylim=(-16, 36))
+    ax.legend(loc="upper left", fontsize=15)
+    save(fig, output, "on_off_subtraction", 192)
+
+
+def figure_external_shield(output: Path, data: dict) -> None:
+    """Show how the hydrogenous shield and cadmium set the delayed-type events (E11)."""
+    levels = {level["level"]: level for level in data["levels"]}
+    rows = (("t0", "遮蔽なし", BLUE), ("t500", "遮蔽\n500 mm", "#5b93bd"),
+            ("t1016", "遮蔽\n1,016 mm", "#9fc0d8"), ("nocd", "遮蔽なし\nCd なし", GRAY))
+    if list(levels) != [key for key, _, _ in rows]:
+        raise ValueError("Expected the four E11 levels")
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.15, .2, .83, .70])
+    axis_label(fig, "遅延型の候補を含むイベント / 入射中性子（各 30,000）")
+    for x, (key, _, color) in enumerate(rows):
+        stats = levels[key]["delayed_events"]
+        low, high = stats["wilson95"]
+        if stats["k"]:
+            ax.bar(x, stats["fraction"], color=color, width=.62)
+            ax.errorbar(x, stats["fraction"], yerr=[[stats["fraction"] - low], [high - stats["fraction"]]],
+                        color=INK, capsize=5, lw=0, elinewidth=2)
+            percent = 100 * stats["fraction"]
+            label = f"{percent:.1f}%" if percent >= 1 else f"{percent:.2g}%"
+            ax.text(x, high * 1.35, label, ha="center", va="bottom", weight="bold", fontsize=17)
+        else:
+            ax.annotate("", (x, high / 3), (x, high), arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 2})
+            ax.plot([x - .2, x + .2], [high, high], color=INK, lw=2.4)
+            ax.text(x, high * 1.35, f"0 件\n(< {100 * high:.2g}%)", ha="center", va="bottom",
+                    weight="bold", fontsize=16)
+    ax.set_xticks(range(len(rows)), [name for _, name, _ in rows], fontsize=16)
+    ax.set_yscale("log")
+    ax.set_ylim(1e-5, .3)
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=3))
+    ax.set_yticks([1e-4, 1e-3, 1e-2, 1e-1], ["0.01%", "0.1%", "1%", "10%"])
+    ax.minorticks_off()
+    ax.xaxis.grid(False)
+    save(fig, output, "external_neutron_shield", 192)
+
+
+def figure_muon_veto(output: Path, data: dict) -> None:
+    """Split the upper-triad coincidences by the energy cut and the third-tank veto (E12)."""
+    bins, n = data["coincidence_bins"], data["generated"]
+    if sum(bins.values()) != data["events"]["coincidence"]["k"]:
+        raise ValueError("Expected one coincidence bin per coincident event")
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.27, .02, .72, .80])
+    cells = {("fail", "vetoed"): (0, 1), ("pass", "vetoed"): (1, 1),
+             ("fail", "kept"): (0, 0), ("pass", "kept"): (1, 0)}
+    for (energy, veto), (x, y) in cells.items():
+        count = bins[f"{energy}_{veto}"]
+        survive = energy == "pass" and veto == "kept"
+        ax.add_patch(plt.Rectangle((x + .03, y + .03), .94, .94, lw=0,
+                                   color="#f5d9c6" if survive else ("#e8edf2" if count else "#f7f9fb")))
+        share = f"{100 * count / n:.3f}%" if survive else f"{100 * count / n:.1f}%"
+        ax.text(x + .5, y + .58, f"{count:,}", ha="center", va="center", fontsize=30, weight="bold",
+                color=ORANGE if survive else INK)
+        ax.text(x + .5, y + .3, f"残る {share}" if survive else (share if count else ""), ha="center",
+                va="center", fontsize=17, color=ORANGE if survive else GRAY, weight="bold")
+    ax.set(xlim=(0, 2), ylim=(0, 2))
+    ax.set_xticks([.5, 1.5], ["条件外", "条件を通る"])
+    ax.set_yticks([.5, 1.5], ["veto なし", "3 槽目も\n同時 (veto)"])
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0)
+    ax.text(1, 2.27, "エネルギーの条件", ha="center", va="bottom", fontsize=18, weight="bold")
+    fig.text(.02, .975, f"I・II が同時\n{data['events']['coincidence']['k']:,} 本の内訳\n% は生成した\n{n:,} 本に対して",
+             ha="left", va="top", fontsize=13, color=GRAY)
+    ax.grid(False)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    save(fig, output, "muon_veto", 192)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "data/results")
@@ -790,6 +959,22 @@ def main():
         return
     if data.get("experiment_id") == "E10":
         figure_cadmium(args.output_dir, data)
+        return
+    if data.get("experiment_id") == "E09":
+        # The no-correlated reference is the formal E04 batch that E09 reproduced byte for byte.
+        if data["e04_check"]["reference"] != "formal-v1 E04" or not data["judgments"]["e04_reproduced"]:
+            raise ValueError("E09 must reproduce the formal-v1 E04 runs")
+        formal = read_json(args.results_dir / "formal-v1" / "aggregate.json")
+        e04 = next(e for e in formal["experiments"] if e["experiment_id"] == "E04")
+        figure_correlated_purity(args.output_dir, data, e04)
+        figure_correlated_delta_t(args.output_dir, data)
+        figure_on_off(args.output_dir, data)
+        return
+    if data.get("experiment_id") == "E11":
+        figure_external_shield(args.output_dir, data)
+        return
+    if data.get("experiment_id") == "E12":
+        figure_muon_veto(args.output_dir, data)
         return
     if (data["aggregation_version"], data["model"], data["tau_us"],
         data["seeds"], data["windows_us"], data["all_preregistered_checks_pass"]) != (
