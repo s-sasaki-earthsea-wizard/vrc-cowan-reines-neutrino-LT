@@ -646,12 +646,74 @@ Note:
 時間差は中性子の減速と捕獲にかかる確率的な時間で、一定の待ち時間でも、自由中性子の寿命でもない。
 ガンマ線は水の中で散乱したり外へ逃げたりするので、槽に記録されるエネルギーは放出時の値より小さいことが多い。
 すべての反応が 2 つの観測できる信号になるとは限らない（Cd 以外への捕獲、未検出）。
+次へのつなぎ: 2 つの信号は、どちらもガンマ線で終わる。では、そのガンマ線をどう見るか。
+
+---
+
+### ガンマ線を光に、光を電気信号に
+
+<svg class="diagram" viewBox="0 0 1152 196" width="1152" height="196" role="img" aria-label="ガンマ線が電気信号になるまで。ガンマ線が液体シンチレータの槽に入って電子をはじき、その電子で液体が光る。槽の両端に並んだ光電子増倍管が光を受けて、電気信号のパルスに変える">
+<defs>
+<marker id="scint-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E2A24"/></marker>
+<marker id="scint-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<rect x="206" y="3" width="440" height="190" rx="20" fill="#E3EDE7" stroke="#3C5840" stroke-width="3"/>
+<g fill="#6A5A48">
+<rect x="184" y="24" width="20" height="30" rx="4"/>
+<rect x="184" y="91" width="20" height="30" rx="4"/>
+<rect x="184" y="142" width="20" height="30" rx="4"/>
+<rect x="648" y="24" width="20" height="30" rx="4"/>
+<rect x="648" y="91" width="20" height="30" rx="4"/>
+<rect x="648" y="142" width="20" height="30" rx="4"/>
+</g>
+<text x="426" y="178" font-size="26" font-weight="700" text-anchor="middle" fill="#3C5840">液体シンチレータ</text>
+<text x="84" y="48" font-size="26" font-weight="700" text-anchor="middle" fill="#2E2A24">γ線</text>
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0l14 0" fill="none" stroke="#2E2A24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(30 75)" marker-end="url(#scint-ink)"/>
+<circle cx="322" cy="75" r="10" fill="#FCF8F0" stroke="#2E2A24" stroke-width="3"/>
+<text x="322" y="118" font-size="24" text-anchor="middle" fill="#2E2A24">電子</text>
+<path d="M334 75H416" fill="none" stroke="#2E2A24" stroke-width="3" marker-end="url(#scint-ink)"/>
+<g fill="none" stroke="#B88A2E" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round">
+<path d="M474 70L642 45"/>
+<path d="M474 80L642 104"/>
+<path d="M468 92L642 156"/>
+</g>
+<g stroke="#B88A2E" stroke-width="4" stroke-linecap="round" transform="translate(448 75)"><path d="M0 -11V-25M0 11V25M-11 0H-22M11 0H25M-8 -8L-17 -17M8 -8L17 -17M-8 8L-17 17M8 8L17 17"/><circle r="7" fill="#B88A2E" stroke="none"/></g>
+<text x="448" y="38" font-size="24" font-weight="700" text-anchor="middle" fill="#2E2A24">光</text>
+<text x="684" y="170" font-size="26" font-weight="700" fill="#3C5840">光電子増倍管</text>
+<path d="M680 106H850" fill="none" stroke="#6A5A48" stroke-width="3" marker-end="url(#scint-muted)"/>
+<path d="M872 132H930l6 -92c9 52 26 80 58 92H1130" fill="none" stroke="#2E2A24" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="1001" y="170" font-size="26" font-weight="700" text-anchor="middle" fill="#2E2A24">電気信号</text>
+</svg>
+
+<div class="box-row">
+<div class="simple-box dense"><p class="box-title">液体シンチレータ</p><p>γ線がはじいた電子で<strong>かすかに光る</strong>液体。大きな槽を満たせる</p></div>
+<div class="simple-box dense"><p class="box-title">光電子増倍管</p><p>かすかな光を<strong>電気信号に変える管</strong>。槽の壁に並べて、中の光を見る</p></div>
+</div>
+
+<div class="highlight-box dense">
+
+記録に残るのは、**いつ・どの槽が・どれだけ**光ったか
+
+</div>
+
+<p class="caption">当時は約 1 L でも「大きな」検出器。1953 年は 300 L に広げた。模式図（出典: R2 p.103、R4 pp.204–205）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+前のスライドの 2 つの信号は、どちらもガンマ線で終わる。ここでは、そのガンマ線をどう記録に変えるかを話す。
+なぜ液体シンチレータが要るか: ガンマ線は、目にも光電子増倍管にも、そのままではほとんど見えない。まず電子をはじかせ、その電子で液体を光らせて、見える光に変える。
+なぜ液体か: 大きな槽を満たせるから。有機の液体が放射線で光ることは、当時見つかったばかりだった。ライネスは、そのころの「大きな」検出器は 1 L ほどで、約 1 m³ に広げるのは 3 桁を超える飛躍だったと振り返っている（R4 pp.204–205）。
+もう一つの利点: この液体は水素も含む。反応の相手の陽子を、検出器そのものが持っている。次の 1953 年の装置は、これを使った（R2 p.103 の hydrogenous liquid scintillator）。
+光電子増倍管: 光を電子に変え、その電子を増やして、電気のパルスとして取り出す。槽の内側は白く塗り、光を逃がさない（1956 年の装置。R2 p.103）。
+「いつ」は時間差、「どの槽が」は場所、「どれだけ」はエネルギーの手掛かりになる。1956 年は、この 3 つを組み合わせる。
+光のパルスの大きさは、液体が受け取ったエネルギーの目安で、ガンマ線が持っていたエネルギーそのものではない。
+図の光電子増倍管は、槽の端に並ぶことだけを示す記号。本数と配置は正確ではない。
 
 ---
 
 ### 1953 年：時間差だけでは、見分けられなかった
 
-<svg class="diagram" viewBox="0 0 1152 306" width="1152" height="306" role="img" aria-label="1953 年の検出器の模式図。原子炉のそばに大きな槽が一つあり、標的と検出器を兼ねる。反ニュートリノの反応も、宇宙線が起こす事象も、一度光って少し遅れてもう一度光るので、記録の形が同じになる">
+<svg class="diagram" viewBox="0 4 1152 282" width="1152" height="282" role="img" aria-label="1953 年の検出器の模式図。原子炉のそばに液体シンチレータの大きな槽が一つあり、標的と検出器を兼ねる。槽の両端に光電子増倍管が並ぶ。反ニュートリノの反応も、宇宙線が起こす事象も、一度光って少し遅れてもう一度光るので、記録の形が同じになる">
 <defs>
 <marker id="h53-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
 <g id="h53-flash" stroke-width="3" stroke-linecap="round"><path d="M0 -8V-17M0 8V17M-8 0H-17M8 0H17M-5.5 -5.5L-12 -12M5.5 -5.5L12 -12M-5.5 5.5L-12 12M5.5 5.5L12 12"/></g>
@@ -671,7 +733,7 @@ Note:
 <rect x="578" y="160" width="12" height="22" rx="3"/>
 <rect x="578" y="230" width="12" height="22" rx="3"/>
 </g>
-<text x="426" y="44" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">一つの大きな槽</text>
+<text x="400" y="46" font-size="24" font-weight="700" text-anchor="middle" fill="#3C5840">一つの大きな槽</text>
 <text x="426" y="266" font-size="24" text-anchor="middle" fill="#2E2A24">標的 ＝ 検出器</text>
 <circle cx="340" cy="150" r="8" fill="#2367B8"/>
 <use href="#h53-flash" x="340" y="150" stroke="#2367B8"/>
@@ -682,6 +744,8 @@ Note:
 <use href="#h53-flash" x="488" y="130" stroke="#2367B8"/>
 <path d="M512 190L524 202L512 214L500 202z" fill="#B9531D"/>
 <text x="560" y="26" font-size="24" font-weight="700" fill="#2E2A24">宇宙線</text>
+<path d="M592 242L618 253" fill="none" stroke="#6A5A48" stroke-width="2"/>
+<text x="610" y="280" font-size="24" fill="#6A5A48">光電子増倍管</text>
 <text x="656" y="96" font-size="24" font-weight="700" fill="#2E2A24">反応</text>
 <text x="656" y="206" font-size="24" font-weight="700" fill="#2E2A24">宇宙線</text>
 <g fill="none" stroke-width="3.5" stroke-linejoin="round">
@@ -691,15 +755,16 @@ Note:
 <path d="M850 210l4 -50c6 30 18 46 42 50" stroke="#2367B8"/>
 <path d="M1010 210l4 -58c6 34 18 52 42 58" stroke="#B9531D"/>
 </g>
-<path d="M770 262H1080" fill="none" stroke="#6A5A48" stroke-width="2" marker-end="url(#h53-arrow)"/>
-<text x="1146" y="270" font-size="24" text-anchor="end" fill="#6A5A48">時刻</text>
-<text x="950" y="300" font-size="24" font-weight="700" text-anchor="middle" fill="#B9531D">記録の形は、同じ</text>
+<path d="M770 240H1080" fill="none" stroke="#6A5A48" stroke-width="2" marker-end="url(#h53-arrow)"/>
+<text x="1146" y="248" font-size="24" text-anchor="end" fill="#6A5A48">時刻</text>
+<text x="950" y="280" font-size="24" font-weight="700" text-anchor="middle" fill="#B9531D">記録の形は、同じ</text>
 </svg>
 
 <div class="simple-box dense">
 
-* どちらも「光って、少し遅れてもう 1 回」。槽が一つで、**どこで光ったか**も使えない
-* 原子炉と無関係な背景（宇宙線由来）が大きく、炉の有無による差は 0.4 ± 0.2 回/分
+* 液体シンチレータは水素も含むので、**標的も兼ねた**。だから槽は一つ
+* 宇宙線も「光って、少し遅れてもう 1 回」。**どこで光ったか**も分からない
+* 原子炉と無関係な背景が大きく、炉の有無による差は 0.4 ± 0.2 回/分
 
 </div>
 
@@ -708,6 +773,7 @@ Note:
 Note:
 持ち時間: 未配分（全体の時間調整で決める）。
 1953 年の検出器は、Cd を溶かした液体シンチレータの大きな槽が一つ。液体の水素が反応の相手で、同じ液体が光って信号も出す（標的＝検出器）。
+合理的な設計だった: 反応の相手と検出器を一つの槽で済ませられる。弱点は、槽のどこで光っても、同じ一つの槽の光として記録されること。
 手掛かりは、時間差のある 2 つのパルスとそのエネルギー。設計の段階で、事象の位置にはあまり敏感でないと書いている（R4 に引用された 1952 年 10 月 4 日の手紙）。
 遮蔽のために数百トンの鉛を積み直したが、原子炉と無関係な背景が大きかった。帰ってから地下で試験して、背景が宇宙線由来だと確かめた（R4）。
 宇宙線がどうやって遅延ペアに似た事象を作ったか（たとえば宇宙線ミューオンの原子核捕獲で出る速い中性子）は、R4 では候補として挙げられているだけ。図では仕組みを描かず、「宇宙線が起こす事象」とした。
@@ -718,7 +784,7 @@ Note:
 
 ### 1956 年：「どこで光ったか」も手掛かりにする
 
-<svg class="diagram" viewBox="0 0 1152 284" width="1152" height="284" role="img" aria-label="1956 年の検出器の積層で起きる三つの場合。反ニュートリノの反応では、標的の両側の検出槽が同時に光り、数マイクロ秒後にもう一度光るので候補にする。外から来たガンマ線などは片側の槽だけを光らせるので候補にしない。突き抜ける宇宙線は三つの検出槽を同時に光らせるので除く">
+<svg class="diagram" viewBox="0 0 1152 284" width="1152" height="284" role="img" aria-label="1956 年の検出器の積層で起きる三つの場合。三つの検出槽のそれぞれに光電子増倍管が付く。反ニュートリノの反応では、標的の両側の検出槽が同時に光り、数マイクロ秒後にもう一度光るので候補にする。外から来たガンマ線などは片側の槽だけを光らせるので候補にしない。突き抜ける宇宙線は三つの検出槽を同時に光らせるので除く">
 <defs>
 <marker id="sr56-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E2A24"/></marker>
 <marker id="sr56-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2367B8"/></marker>
@@ -729,6 +795,20 @@ Note:
 <rect x="0" y="60" width="200" height="42" fill="#E3EDE7"/>
 <rect x="0" y="102" width="200" height="18" fill="#EED6A6"/>
 <rect x="0" y="120" width="200" height="42" fill="#E3EDE7"/>
+<g fill="#6A5A48" stroke="none">
+<rect x="-12" y="5" width="10" height="14" rx="2.5"/>
+<rect x="-12" y="23" width="10" height="14" rx="2.5"/>
+<rect x="-12" y="65" width="10" height="14" rx="2.5"/>
+<rect x="-12" y="83" width="10" height="14" rx="2.5"/>
+<rect x="-12" y="125" width="10" height="14" rx="2.5"/>
+<rect x="-12" y="143" width="10" height="14" rx="2.5"/>
+<rect x="202" y="5" width="10" height="14" rx="2.5"/>
+<rect x="202" y="23" width="10" height="14" rx="2.5"/>
+<rect x="202" y="65" width="10" height="14" rx="2.5"/>
+<rect x="202" y="83" width="10" height="14" rx="2.5"/>
+<rect x="202" y="125" width="10" height="14" rx="2.5"/>
+<rect x="202" y="143" width="10" height="14" rx="2.5"/>
+</g>
 </g>
 </defs>
 <g font-size="24" font-weight="700" text-anchor="middle" fill="#2E2A24">
@@ -740,11 +820,11 @@ Note:
 <use href="#sr56-stack" x="476" y="50"/>
 <use href="#sr56-stack" x="860" y="50"/>
 <g font-size="24" text-anchor="end" fill="#6A5A48">
-<text x="84" y="80">検出槽</text>
-<text x="84" y="110">標的</text>
-<text x="84" y="140">検出槽</text>
-<text x="84" y="170">標的</text>
-<text x="84" y="200">検出槽</text>
+<text x="74" y="80">検出槽</text>
+<text x="74" y="110">標的</text>
+<text x="74" y="140">検出槽</text>
+<text x="74" y="170">標的</text>
+<text x="74" y="200">検出槽</text>
 </g>
 <circle cx="192" cy="101" r="6" fill="#2367B8"/>
 <g fill="none" stroke="#2367B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sr56-blue)">
@@ -753,7 +833,12 @@ Note:
 </g>
 <use href="#sr56-flash" x="192" y="68" stroke="#2367B8" fill="#2367B8"/>
 <use href="#sr56-flash" x="192" y="134" stroke="#2367B8" fill="#2367B8"/>
-<path d="M420 40L520 64" fill="none" stroke="#2E2A24" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#sr56-ink)"/>
+<g font-size="24" text-anchor="middle" fill="#6A5A48">
+<text x="384" y="128">光電子</text>
+<text x="384" y="156">増倍管</text>
+</g>
+<path d="M343 133H307M425 133H461" fill="none" stroke="#6A5A48" stroke-width="2"/>
+<path d="M438 22L520 62" fill="none" stroke="#2E2A24" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#sr56-ink)"/>
 <use href="#sr56-flash" x="540" y="71" stroke="#2E2A24" fill="#2E2A24"/>
 <path d="M1010 36V216" fill="none" stroke="#2E2A24" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#sr56-ink)"/>
 <use href="#sr56-flash" x="1010" y="71" stroke="#2E2A24" fill="#2E2A24"/>
@@ -773,7 +858,7 @@ Note:
 
 <div class="simple-box dense">
 
-* 標的を**薄い水の層**にして、両側を検出槽で挟んだ
+* 標的を**薄い水の層**に分けた。光を見るのは両側の槽で、**どの槽が光ったか**分かる
 * 置き場所は原子炉建屋の**地下 約 12 m**（炉心から約 11 m）。宇宙線も、炉の中性子やγ線も減るが、**反ニュートリノは素通りして届く**
 
 </div>
@@ -784,8 +869,11 @@ Note:
 持ち時間: 未配分（全体の時間調整で決める）。
 1953 年の結果を受けて、背景をもっとよく見分けられる検出器を作った。陽電子と中性子のはっきりした特徴を、もっとうまく使う（R4）。
 標的（水と CdCl₂）を薄い層にして、両側を液体シンチレータの検出槽で挟んだ（R2 は「クラブサンドイッチ」と呼ぶ）。
+1953 年との違い: 標的と検出器を別の槽に分けた。光電子増倍管は検出槽ごとに付くので、どの槽が光ったかが分かる。標的の水槽には付いていない。
+「水も光るのでは？」と聞かれたら: 速い陽電子は水の中でもチェレンコフ光をわずかに出すが、この装置は標的の光を見ていない。
 陽電子の対消滅で出る 2 本のγ線は、ほぼ反対向きに飛ぶので、両側の槽に同時に届く。中性子の捕獲で出るγ線群も、両側の槽で同時に見える。R2 はこれを「即発の空間的な同時」と書いている。
 外から入ってきたγ線などは、片側の槽だけを光らせることが多い。両側の同時を条件にすれば、候補から外せる。ただし、外からの速い中性子や高エネルギーのγ線が本物に似た事象を作る可能性は残るので、遮蔽を増やす対照測定で確かめた（R2 p.104 (5)）。
+標的 1 つと両側の検出槽の組を、R2 は triad と呼ぶ。実物は検出槽 3 つと標的 2 つを交互に重ねた 2 組で、真ん中の検出槽を共有する。2 組は別々の電子回路で記録し、結果はよく一致した（R2 pp.103–104）。
 3 つの槽の出力を同時に記録したので、突き抜ける宇宙線も除けた。2 組の triad が、互いの遮蔽にもなった（R2 p.104）。
 検出器はパラフィンと鉛の遮蔽で囲み、原子炉建屋の地下室に置いた（R2）。炉心から約 11 m、地下約 12 m（R4）。
 「地下で宇宙線は減るのに、なぜ炉からの分は残る？」: 炉から来るもののうち、中性子とガンマ線は建屋と遮蔽で減る。R2 も、この地下室は炉の中性子とガンマ線、宇宙線の両方をよく遮ると書いている。残るのは反ニュートリノだけ。
@@ -794,162 +882,7 @@ Note:
 宇宙線は少し事情が違う。地下まで届くのは主にミューオンで、1 回の反応で消えるのではなく、電子をはじきながら少しずつエネルギーを失って止まる。地上での平均は約 4 GeV、12 m の水や岩で失うのは 2〜5 GeV ほど（PDG の値からの目安。実際の建屋の材質と厚さは未確認）。遅いものは止まり、速いものは残るので、3 つの槽の同時で除く。
 素通りしやすさは検出器でも同じ。だから、とらえた反応は 1 時間に約 3 回しかない。
 実験でも確かめた: 中性子とガンマ線を約 1/10 以下に減らす遮蔽（水を含ませたおがくず、平均約 1 m）を足しても、炉に由来する信号は 1.69 ± 0.17 回/時から 1.74 ± 0.12 回/時で変わらなかった（R2 p.104 (5)、R4）。
-このあとの 2 枚で、検出器の部品と積み方を見ていく。
-
----
-
-### 1953 年と 1956 年、何を変えた？
-
-<div class="results-box dense">
-<table>
-<tr><th></th><th>1953 年 ハンフォード</th><th>1956 年 サバンナリバー</th></tr>
-<tr><td>標的と検出器</td><td>Cd 入りの液体シンチレータが、標的と検出器を兼ねる</td><td>水に CdCl<sub>2</sub> を溶かした標的槽と、液体シンチレータの検出槽を分ける</td></tr>
-<tr><td>手掛かり</td><td>時間差のある 2 つのパルス</td><td>時間差に加えて、標的の<strong>両側の槽の同時信号</strong>とエネルギー</td></tr>
-<tr><td>結果</td><td>微弱な信号。背景に対して確証に至らず</td><td>複数の対照測定で信号の起源を検証し、検出を確証</td></tr>
-</table>
-</div>
-
-<p class="caption">出典: R1、R2、R3、R4（文献は Appendix）</p>
-
-Note:
-持ち時間: 未配分（全体の時間調整で決める）。前の 2 枚のまとめ。時間が足りなければ、この表は Appendix に回す。
-1953 年は「時間差のある 2 つのパルス」だけが手掛かりで、背景に埋もれた。
-1956 年は標的と検出器を分け、標的を両側から挟む槽の同時信号とエネルギーを条件に加えた。
-このあと説明する「二種類の同時」は、この作り直しで得た手掛かり。
-二つの実験は装置も選別条件も単位も違うので、計数率どうしを比べて優劣を言わない。
-
----
-
-### 1956 年の検出器：何が、どこにある？
-
-<svg class="diagram" viewBox="0 0 1152 330" width="1152" height="330" role="img" aria-label="1956 年の検出器の一組を簡略にした図。左の原子炉から反ニュートリノが届く。水の標的を、液体シンチレータの検出槽が上下から挟み、検出槽の両端に光電子増倍管が並ぶ。全体は地下の遮蔽の中にある">
-<defs>
-<marker id="parts-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
-</defs>
-<rect x="10" y="90" width="150" height="130" rx="10" fill="#E7DCC8" stroke="#6A5A48" stroke-width="2.5"/>
-<text x="85" y="163" font-size="28" font-weight="700" text-anchor="middle" fill="#2E2A24">原子炉</text>
-<g fill="none" stroke="#6A5A48" stroke-width="2.5" marker-end="url(#parts-arrow)">
-<path d="M168 125H400"/>
-<path d="M168 155H400"/>
-<path d="M168 185H400"/>
-</g>
-<text x="284" y="250" font-size="24" text-anchor="middle" fill="#6A5A48">反ニュートリノ</text>
-<rect x="346" y="24" width="440" height="266" rx="8" fill="none" stroke="#6A5A48" stroke-width="2.5" stroke-dasharray="10 7"/>
-<text x="566" y="320" font-size="24" text-anchor="middle" fill="#6A5A48">地下の遮蔽の中（鉛とパラフィン）</text>
-<g stroke="#6A5A48" stroke-width="2">
-<rect x="430" y="46" width="272" height="96" fill="#E3EDE7"/>
-<rect x="430" y="142" width="272" height="30" fill="#EED6A6"/>
-<rect x="430" y="172" width="272" height="96" fill="#E3EDE7"/>
-</g>
-<g fill="#6A5A48">
-<rect x="408" y="58" width="20" height="18" rx="4"/>
-<rect x="408" y="85" width="20" height="18" rx="4"/>
-<rect x="408" y="112" width="20" height="18" rx="4"/>
-<rect x="704" y="58" width="20" height="18" rx="4"/>
-<rect x="704" y="85" width="20" height="18" rx="4"/>
-<rect x="704" y="112" width="20" height="18" rx="4"/>
-<rect x="408" y="184" width="20" height="18" rx="4"/>
-<rect x="408" y="211" width="20" height="18" rx="4"/>
-<rect x="408" y="238" width="20" height="18" rx="4"/>
-<rect x="704" y="184" width="20" height="18" rx="4"/>
-<rect x="704" y="211" width="20" height="18" rx="4"/>
-<rect x="704" y="238" width="20" height="18" rx="4"/>
-</g>
-<g font-size="24" text-anchor="middle" fill="#2E2A24">
-<text x="566" y="102">検出槽</text>
-<text x="566" y="166" font-weight="700">標的</text>
-<text x="566" y="228">検出槽</text>
-</g>
-<g fill="none" stroke="#6A5A48" stroke-width="2">
-<path d="M826 70L704 94"/>
-<path d="M826 150L704 157"/>
-<path d="M826 232L726 220"/>
-</g>
-<g font-size="24" fill="#2E2A24">
-<text x="834" y="66" font-weight="700" fill="#3C5840">検出槽</text>
-<text x="834" y="96">液体シンチレータ 1400 L</text>
-<text x="834" y="146" font-weight="700" fill="#3C5840">標的</text>
-<text x="834" y="176">水と塩化カドミウム 200 L</text>
-<text x="834" y="226" font-weight="700" fill="#3C5840">光電子増倍管</text>
-<text x="834" y="256">光を電気信号に</text>
-<text x="834" y="286">（1 槽に 110 本）</text>
-</g>
-</svg>
-
-<div class="highlight-box dense">
-
-反応は**標的の水**の中で起きる。出てきたγ線を、**両側の検出槽**が光に変える
-
-</div>
-
-<p class="caption">模式図（原子炉の向き、寸法と縮尺は省略。出典: R2 p.103、R4 Fig. 5）</p>
-
-Note:
-持ち時間: 未配分（全体の時間調整で決める）。
-次の積層図の前に、一組だけを取り出して、原子炉と部品の関係を見せる。
-標的: 水に CdCl₂ を溶かしたもの。厚さ約 7.6 cm（3 in）、約 200 L。CdCl₂ は最大 40 kg（R2 p.103、R4 Fig. 5）。水の水素（陽子）が反応の相手で、Cd が中性子を捕獲してガンマ線を出す。
-検出槽: 液体シンチレータ（トリエチルベンゼンにターフェニルと POPOP）。厚さ約 2 ft（約 58 cm）、約 1400 L。γ線のエネルギーを受け取ると光る（R2 p.103、R4 Fig. 5）。
-光電子増倍管: 槽の内側は白く塗ってあり、5 インチの光電子増倍管 110 本で光を見る（R2 p.103）。R4 の Fig. 5 では、槽の両端に 55 本ずつ。
-図の光電子増倍管は、両端に並ぶことだけを示す記号。本数と配置は正確ではない。
-原子炉は炉心から約 11 m、検出器は地下約 12 m（R4）。図の原子炉の向きは模式。
-
----
-
-### 実物は、この組を 2 つ重ねた
-
-<div class="two-column">
-<div class="column-figure">
-<svg class="diagram" viewBox="0 0 520 372" width="520" height="372" role="img" aria-label="検出器の積層の模式図。上から検出槽 I、標的 A、検出槽 II、標的 B、検出槽 III。標的 A と上下の検出槽が上の triad、標的 B と上下の検出槽が下の triad">
-<g stroke="#6A5A48" stroke-width="2">
-<rect x="140" y="20" width="240" height="84" fill="#E3EDE7"/>
-<rect x="140" y="104" width="240" height="40" fill="#EED6A6"/>
-<rect x="140" y="144" width="240" height="84" fill="#E3EDE7"/>
-<rect x="140" y="228" width="240" height="40" fill="#EED6A6"/>
-<rect x="140" y="268" width="240" height="84" fill="#E3EDE7"/>
-</g>
-<g font-size="24" text-anchor="middle" fill="#2E2A24">
-<text x="260" y="71">検出槽 I</text>
-<text x="260" y="133" font-weight="700">標的 A</text>
-<text x="260" y="195">検出槽 II</text>
-<text x="260" y="257" font-weight="700">標的 B</text>
-<text x="260" y="319">検出槽 III</text>
-</g>
-<g fill="none" stroke="#3C5840" stroke-width="3">
-<path d="M128 22H114V226H128"/>
-<path d="M392 146H406V350H392"/>
-</g>
-<g font-size="24" font-weight="700" fill="#3C5840">
-<text x="102" y="118" text-anchor="end">上の</text>
-<text x="102" y="150" text-anchor="end">triad</text>
-<text x="418" y="242">下の</text>
-<text x="418" y="274">triad</text>
-</g>
-</svg>
-<p class="caption small">模式図。寸法と縮尺は省略</p>
-</div>
-<div class="column-text">
-<div class="simple-box dense">
-
-* 前の図の一組（標的 1 つと両側の検出槽）を **triad** と呼ぶ
-* 検出槽 3 つと標的 2 つを交互に重ねて、triad が 2 組
-* 真ん中の検出槽 II は、上下の組で**共有**
-* 3 つの槽を同時に記録して、突き抜ける宇宙線を除く。2 組が互いの遮蔽になる
-
-</div>
-</div>
-</div>
-
-<p class="caption">出典: R2 pp.103–104、R3 Figs. 1–2、R4 Figs. 4–5</p>
-
-Note:
-持ち時間 1:30（#4 検出器は 2 枚で計 3:00）。全体の時間調整で見直す。
-前のスライドの一組（triad）が、実物ではどう並んでいるかを示す。
-水の標的 2 槽とシンチレータ 3 槽を重ね、中央のシンチレータを共有する二組の triad になる。
-2 組は別々の電子回路で記録し、結果はよく一致した（R2 p.103）。
-宇宙線が積層を突き抜けると 3 つの槽が同時に光るので、本物の事象と区別できる（R2 p.104）。
-標的槽の厚さは約 7.6 cm、シンチレータ槽は約 58 cm（R2 p.103、R3 p.160）。
-1953 年は標的と検出器が同じ液体だった。1956 年は分けたので、標的で起きた反応のガンマ線が両側の槽に届くかを条件にできる。
-数値実験では、一組の triad の両側の槽を L / R と呼ぶ。
+槽の容量や光電子増倍管の本数を聞かれたら、Appendix の「1956 年の検出器」を見せる。
 
 ---
 
@@ -1000,10 +933,12 @@ Note:
 
 Note:
 持ち時間 1:30。
+前のスライドの左の図（反ニュートリノの反応）だけを取り出して、時間の順に並べたもの。
 「同時」が二種類あることを、ここで言葉として分ける。
 即発同時計測は、対消滅のガンマ線にも、捕獲のガンマ線群にも当てはまる。どちらの段階でも両側の槽が同時に鳴る。
 遅延同時計測は、段階と段階のあいだの時間差を条件にする。
 片方の槽だけに出た信号は、そもそも候補にしない。
+数値実験では、標的の両側の槽を L / R と呼ぶ。
 
 ---
 
@@ -1441,6 +1376,104 @@ Note:
 <!-- .slide: class="divider" data-chapter="Appendix" data-appendix="true" -->
 
 ## Appendix
+
+---
+
+### 1953 年と 1956 年、何を変えた？
+
+<div class="results-box dense">
+<table>
+<tr><th></th><th>1953 年 ハンフォード</th><th>1956 年 サバンナリバー</th></tr>
+<tr><td>標的と検出器</td><td>Cd 入りの液体シンチレータが、標的と検出器を兼ねる</td><td>水に CdCl<sub>2</sub> を溶かした標的槽と、液体シンチレータの検出槽を分ける</td></tr>
+<tr><td>手掛かり</td><td>時間差のある 2 つのパルス</td><td>時間差に加えて、標的の<strong>両側の槽の同時信号</strong>とエネルギー</td></tr>
+<tr><td>結果</td><td>微弱な信号。背景に対して確証に至らず</td><td>複数の対照測定で信号の起源を検証し、検出を確証</td></tr>
+</table>
+</div>
+
+<p class="caption">出典: R1、R2、R3、R4</p>
+
+Note:
+補足。本編の 1953 年と 1956 年の 2 枚を、表で比べる。
+1953 年は「時間差のある 2 つのパルス」だけが手掛かりで、背景に埋もれた。
+1956 年は標的と検出器を分け、標的を両側から挟む槽の同時信号とエネルギーを条件に加えた。
+本編の「二種類の同時」のうち、即発同時計測（両側の槽の同時信号）は、この作り直しで得た手掛かり。
+二つの実験は装置も選別条件も単位も違うので、計数率どうしを比べて優劣を言わない。
+
+---
+
+### 1956 年の検出器：何が、どこにある？
+
+<svg class="diagram" viewBox="0 0 1152 330" width="1152" height="330" role="img" aria-label="1956 年の検出器の一組を簡略にした図。左の原子炉から反ニュートリノが届く。水の標的を、液体シンチレータの検出槽が上下から挟み、検出槽の両端に光電子増倍管が並ぶ。全体は地下の遮蔽の中にある">
+<defs>
+<marker id="parts-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<rect x="10" y="90" width="150" height="130" rx="10" fill="#E7DCC8" stroke="#6A5A48" stroke-width="2.5"/>
+<text x="85" y="163" font-size="28" font-weight="700" text-anchor="middle" fill="#2E2A24">原子炉</text>
+<g fill="none" stroke="#6A5A48" stroke-width="2.5" marker-end="url(#parts-arrow)">
+<path d="M168 125H400"/>
+<path d="M168 155H400"/>
+<path d="M168 185H400"/>
+</g>
+<text x="252" y="250" font-size="24" text-anchor="middle" fill="#6A5A48">反ニュートリノ</text>
+<rect x="346" y="24" width="440" height="266" rx="8" fill="none" stroke="#6A5A48" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="566" y="320" font-size="24" text-anchor="middle" fill="#6A5A48">地下の遮蔽の中（鉛とパラフィン）</text>
+<g stroke="#6A5A48" stroke-width="2">
+<rect x="430" y="46" width="272" height="96" fill="#E3EDE7"/>
+<rect x="430" y="142" width="272" height="30" fill="#EED6A6"/>
+<rect x="430" y="172" width="272" height="96" fill="#E3EDE7"/>
+</g>
+<g fill="#6A5A48">
+<rect x="408" y="58" width="20" height="18" rx="4"/>
+<rect x="408" y="85" width="20" height="18" rx="4"/>
+<rect x="408" y="112" width="20" height="18" rx="4"/>
+<rect x="704" y="58" width="20" height="18" rx="4"/>
+<rect x="704" y="85" width="20" height="18" rx="4"/>
+<rect x="704" y="112" width="20" height="18" rx="4"/>
+<rect x="408" y="184" width="20" height="18" rx="4"/>
+<rect x="408" y="211" width="20" height="18" rx="4"/>
+<rect x="408" y="238" width="20" height="18" rx="4"/>
+<rect x="704" y="184" width="20" height="18" rx="4"/>
+<rect x="704" y="211" width="20" height="18" rx="4"/>
+<rect x="704" y="238" width="20" height="18" rx="4"/>
+</g>
+<g font-size="24" text-anchor="middle" fill="#2E2A24">
+<text x="566" y="102">検出槽</text>
+<text x="566" y="166" font-weight="700">標的</text>
+<text x="566" y="228">検出槽</text>
+</g>
+<g fill="none" stroke="#6A5A48" stroke-width="2">
+<path d="M826 64L688 84"/>
+<path d="M826 150L688 157"/>
+<path d="M826 232L726 220"/>
+</g>
+<g fill="#6A5A48"><circle cx="688" cy="84" r="4"/><circle cx="688" cy="157" r="4"/></g>
+<g font-size="24" fill="#2E2A24">
+<text x="834" y="66" font-weight="700" fill="#3C5840">検出槽</text>
+<text x="834" y="96">液体シンチレータ 1400 L</text>
+<text x="834" y="146" font-weight="700" fill="#3C5840">標的</text>
+<text x="834" y="176">水と塩化カドミウム 200 L</text>
+<text x="834" y="226" font-weight="700" fill="#3C5840">光電子増倍管</text>
+<text x="834" y="256">光を電気信号に</text>
+<text x="834" y="286">（1 槽に 110 本）</text>
+</g>
+</svg>
+
+<div class="highlight-box dense">
+
+反応は**標的の水**の中で起きる。出てきたγ線を、**両側の検出槽**が光に変える
+
+</div>
+
+<p class="caption">一組だけの模式図（寸法は省略）。実物は 2 組を重ね、中央の検出槽を共有（出典: R2 p.103、R4 Fig. 5）</p>
+
+Note:
+補足。槽の容量や光電子増倍管の本数を聞かれたときに見せる。
+検出器の一組（R2 の triad）だけを取り出して、原子炉と部品の関係を描いたもの。実物は検出槽 3 つと標的 2 つで 2 組になる。
+標的: 水に CdCl₂ を溶かしたもの。厚さ約 7.6 cm（3 in）、約 200 L。CdCl₂ は最大 40 kg（R2 p.103、R4 Fig. 5）。水の水素（陽子）が反応の相手で、Cd が中性子を捕獲してガンマ線を出す。
+検出槽: 液体シンチレータ（トリエチルベンゼンにターフェニルと POPOP）。厚さ約 2 ft（約 58 cm）、約 1400 L。γ線のエネルギーを受け取ると光る（R2 p.103、R4 Fig. 5）。
+光電子増倍管: 槽の内側は白く塗ってあり、5 インチの光電子増倍管 110 本で光を見る（R2 p.103）。R4 の Fig. 5 では、槽の両端に 55 本ずつ。
+図の光電子増倍管は、両端に並ぶことだけを示す記号。本数と配置は正確ではない。
+原子炉は炉心から約 11 m、検出器は地下約 12 m（R4）。図の原子炉の向きは模式。
 
 ---
 
