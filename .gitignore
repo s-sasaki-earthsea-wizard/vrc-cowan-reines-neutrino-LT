@@ -36,6 +36,7 @@ simulation/geant4/CMakeCache.txt
 /data/results/.formal-*/
 /data/results/.m2-02-*/
 /data/results/.e05-*/
+/data/results/.e09-*/
 simulation/geant4/output/
 *.root
 
