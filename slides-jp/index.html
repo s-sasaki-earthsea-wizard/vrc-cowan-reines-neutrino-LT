@@ -415,10 +415,177 @@ Note:
 <p class="caption">逆ベータ崩壊（inverse beta decay; IBD）。静止した陽子に対する反応の閾値は約 1.806 MeV（出典: R5）</p>
 
 Note:
-持ち時間 1:15（#3 反応は 2 枚で計 3:00）。
+持ち時間 1:15（#3 反応はこのスライドと「二つの信号」の 2 枚で計 3:00。あいだの仕組みの 2 枚は未配分）。
 入ってくる粒子を撮影するのではなく、反応の生成物から間接的に信号を得る。
 閾値 1.806 MeV は反ニュートリノ側の条件で、検出器に 1.806 MeV が記録されるという意味ではない。
 IBD という略語はここで一度だけ説明する。
+
+---
+
+### 陽電子：電子と打ち消し合って、ガンマ線になる
+
+<svg class="diagram" viewBox="0 0 1152 300" width="1152" height="300" role="img" aria-label="陽電子が信号になるまでの三段階。水の中でまわりの電子をはじきながら止まり、電子と対消滅してほぼ反対向きの二本のガンマ線になり、ガンマ線が検出槽の電子をはじいて光らせる">
+<defs>
+<marker id="pos-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2367B8"/></marker>
+<marker id="pos-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<g font-size="26" font-weight="700" text-anchor="middle" fill="#2367B8">
+<text x="186" y="26">① 水の中で止まる</text>
+<text x="576" y="26">② 電子と対消滅</text>
+<text x="966" y="26">③ 検出槽を光らせる</text>
+</g>
+<g fill="none" stroke="#6A5A48" stroke-width="3" marker-end="url(#pos-ink)">
+<path d="M362 130H398"/>
+<path d="M754 130H790"/>
+</g>
+<rect x="26" y="48" width="320" height="164" rx="8" fill="#EED6A6" stroke="#6A5A48" stroke-width="2"/>
+<text x="330" y="200" font-size="24" text-anchor="end" fill="#6A5A48">水</text>
+<circle cx="66" cy="172" r="7" fill="#2E2A24"/>
+<text x="82" y="200" font-size="24" fill="#2E2A24">反応</text>
+<path d="M72 168L128 138L176 130L222 108L248 112" fill="none" stroke="#2367B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#6A5A48" stroke-width="2.5" marker-end="url(#pos-ink)">
+<path d="M104 151L92 124"/>
+<path d="M150 134L162 160"/>
+<path d="M200 118L190 92"/>
+</g>
+<circle cx="258" cy="114" r="11" fill="#2367B8"/>
+<text x="258" y="86" font-size="24" font-weight="700" text-anchor="middle" fill="#2367B8">陽電子</text>
+<circle cx="563" cy="130" r="12" fill="#2367B8"/>
+<circle cx="589" cy="130" r="12" fill="#FCF8F0" stroke="#2E2A24" stroke-width="3"/>
+<g stroke="#B88A2E" stroke-width="3" stroke-linecap="round"><path d="M576 106V90M576 154V170M556 110L546 98M596 110L606 98M556 150L546 162M596 150L606 162"/></g>
+<text x="540" y="196" font-size="24" font-weight="700" text-anchor="middle" fill="#2367B8">陽電子</text>
+<text x="618" y="196" font-size="24" font-weight="700" text-anchor="middle" fill="#2E2A24">電子</text>
+<g fill="none" stroke="#2367B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0t14 0t14 0l12 0" transform="translate(616 130)" marker-end="url(#pos-blue)"/>
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0t14 0t14 0l12 0" transform="translate(536 130) rotate(180)" marker-end="url(#pos-blue)"/>
+</g>
+<g font-size="26" font-weight="700" text-anchor="middle" fill="#2367B8">
+<text x="462" y="106">γ</text>
+<text x="690" y="106">γ</text>
+</g>
+<rect x="866" y="48" width="260" height="164" rx="8" fill="#E3EDE7" stroke="#6A5A48" stroke-width="2"/>
+<text x="1110" y="200" font-size="24" text-anchor="end" fill="#3C5840">検出槽</text>
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0l12 0" fill="none" stroke="#2367B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(808 146)" marker-end="url(#pos-blue)"/>
+<text x="834" y="122" font-size="26" font-weight="700" text-anchor="middle" fill="#2367B8">γ</text>
+<circle cx="944" cy="146" r="10" fill="#FCF8F0" stroke="#2E2A24" stroke-width="3"/>
+<text x="944" y="188" font-size="24" font-weight="700" text-anchor="middle" fill="#2E2A24">電子</text>
+<path d="M954 140L1010 108" fill="none" stroke="#6A5A48" stroke-width="3" marker-end="url(#pos-ink)"/>
+<g stroke="#2367B8" stroke-width="3.5" stroke-linecap="round" transform="translate(1034 96)"><path d="M0 -10V-22M0 10V22M-10 0H-20M10 0H22M-7 -7L-15 -15M7 -7L15 -15M7 7L15 15M-7 7L-14 14"/><circle r="5" fill="#2367B8" stroke="none"/></g>
+<text x="1082" y="104" font-size="24" font-weight="700" text-anchor="middle" fill="#2367B8">光</text>
+<g font-size="24" text-anchor="middle" fill="#2E2A24">
+<text x="186" y="250">電荷があるので、まわりの</text>
+<text x="186" y="282">電子をはじいて減速する</text>
+<text x="576" y="250">両方とも消えて、γ線 2 本に</text>
+<text x="576" y="282">ほぼ反対向き、0.511 MeV ずつ</text>
+<text x="966" y="250">γ線が電子をはじき、</text>
+<text x="966" y="282">その電子が槽を光らせる</text>
+</g>
+</svg>
+
+<div class="highlight-box dense">
+
+ガンマ線は**電磁波**。電子にエネルギーを渡せるので、**検出槽の光として捉えられる**
+
+</div>
+
+<p class="caption">γ線（ガンマ線）は、エネルギーの高い光。模式図（寸法と縮尺は省略。出典: R2 p.104、R4、R6）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+次の次のスライド（二つの信号）の前に、即発側の仕組みだけを先に説明する。
+陽電子は電子の反粒子。重さは同じで、電荷の符号が逆。
+陽電子は電荷を持つので、水の中の電子をはじいてエネルギーを失い、止まる。平均 2 MeV で約 1.5 cm（R3 p.173 の見積もり）。
+止まるころに電子と出会い、両方とも消える（対消滅）。二つ分の質量が、ほぼ反対向きに飛ぶ 0.511 MeV のガンマ線 2 本になる。
+ガンマ線にも電荷はないので、厳密にはガンマ線も「そのまま見える」わけではない。電磁波なので電子にエネルギーを渡せて、はじかれた電子がシンチレータを光らせる。その光を光電子増倍管で見る。
+0.511 MeV では、相手の電子に一部のエネルギーを渡すコンプトン散乱がほとんど。だから検出槽に記録される値は 0.511 MeV より小さいことが多い。
+「ほぼ反対向きに 2 本」は、あとで「両側の槽が同時に光る」の説明に使う。
+
+---
+
+### 中性子：減速させて、カドミウムに捕まえさせる
+
+<div class="simple-box dense">
+
+中性子は**電荷がない**。電子をはじけず、そのままではほとんど光を生まない
+
+</div>
+
+<svg class="diagram" viewBox="0 0 1152 284" width="1152" height="284" role="img" aria-label="中性子が信号になるまでの三段階。水の水素の原子核に何度もぶつかって減速し、吸収断面積が水素の約 7600 倍あるカドミウムの原子核に捕まり、余ったエネルギーを何本かのガンマ線として出す">
+<defs>
+<marker id="neu-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B9531D"/></marker>
+<marker id="neu-slow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B9531D"/></marker>
+<marker id="neu-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6A5A48"/></marker>
+</defs>
+<g font-size="26" font-weight="700" text-anchor="middle" fill="#B9531D">
+<text x="186" y="26">① 水の水素にぶつけて減速</text>
+<text x="576" y="26">② カドミウムが捕まえる</text>
+<text x="966" y="26">③ ガンマ線を何本か出す</text>
+</g>
+<g fill="none" stroke="#6A5A48" stroke-width="3" marker-end="url(#neu-ink)">
+<path d="M362 130H398"/>
+<path d="M754 130H790"/>
+</g>
+<rect x="26" y="48" width="320" height="164" rx="8" fill="#EED6A6" stroke="#6A5A48" stroke-width="2"/>
+<text x="330" y="200" font-size="24" text-anchor="end" fill="#6A5A48">水</text>
+<path d="M52 78L142 162L196 98L238 142L262 112L294 142" fill="none" stroke="#B9531D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#neu-slow)"/>
+<circle cx="52" cy="78" r="9" fill="#B9531D"/>
+<text x="72" y="80" font-size="24" font-weight="700" fill="#B9531D">中性子</text>
+<g fill="#FCF8F0" stroke="#2E2A24" stroke-width="2.5">
+<circle cx="146" cy="173" r="9"/>
+<circle cx="198" cy="87" r="9"/>
+<circle cx="240" cy="153" r="9"/>
+<circle cx="263" cy="101" r="9"/>
+</g>
+<text x="126" y="198" font-size="24" text-anchor="end" fill="#2E2A24">水素</text>
+<circle cx="596" cy="130" r="80" fill="#F3D9C6" stroke="none"/>
+<text x="596" y="139" font-size="26" font-weight="700" text-anchor="middle" fill="#B9531D">Cd</text>
+<circle cx="466" cy="130" r="0.92" fill="#2E2A24"/>
+<path d="M466 170V140" fill="none" stroke="#6A5A48" stroke-width="2" marker-end="url(#neu-ink)"/>
+<text x="466" y="196" font-size="24" text-anchor="middle" fill="#2E2A24">水素（点）</text>
+<rect x="944" y="108" width="44" height="44" rx="5" fill="#B9531D"/>
+<text x="966" y="139" font-size="24" font-weight="700" text-anchor="middle" fill="#FFFFFF">Cd</text>
+<g fill="none" stroke="#B9531D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0t14 0l12 0" transform="translate(996 118) rotate(-24)" marker-end="url(#neu-orange)"/>
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0t14 0l12 0" transform="translate(992 156) rotate(34)" marker-end="url(#neu-orange)"/>
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0t14 0l12 0" transform="translate(936 114) rotate(206)" marker-end="url(#neu-orange)"/>
+<path d="M0 0q7 -9 14 0t14 0t14 0t14 0t14 0l12 0" transform="translate(938 154) rotate(150)" marker-end="url(#neu-orange)"/>
+</g>
+<g font-size="26" font-weight="700" text-anchor="middle" fill="#B9531D">
+<text x="1094" y="90">γ</text>
+<text x="1084" y="212">γ</text>
+<text x="840" y="84">γ</text>
+<text x="842" y="206">γ</text>
+</g>
+<g font-size="24" text-anchor="middle" fill="#2E2A24">
+<text x="186" y="244">重さがほぼ同じなので、1 回で</text>
+<text x="186" y="274">エネルギーが平均して半分に</text>
+<text x="576" y="244">遅い中性子から見た的の広さが</text>
+<text x="576" y="274" font-weight="700">水素の約 7600 倍</text>
+<text x="966" y="244">原子核に収まって余った分、</text>
+<text x="966" y="274">計 約 9 MeV をγ線で出す</text>
+</g>
+</svg>
+
+<div class="highlight-box dense">
+
+カドミウム（Cd）の役目は、見えない中性子を**捉えられるガンマ線に変える**こと
+
+</div>
+
+<p class="caption">模式図。②の円の面積は、熱中性子の吸収断面積の比どおり（原子核 1 個あたり。出典: R3 p.170、R4、R8）</p>
+
+Note:
+持ち時間: 未配分（全体の時間調整で決める）。
+中性子は電荷がないので、電場や磁場で集めることも、電子をはじいて光らせることも、ほとんどできない。相手にできるのは原子核だけ。
+「ガンマ線も電荷がないのでは？」と聞かれたら: ガンマ線は電磁波なので電子にエネルギーを渡せる。中性子が主に感じるのは、原子核の中の強い力。
+減速に要るのは、密度の高さではなく軽い原子核。水素は中性子とほぼ同じ重さなので、ビリヤードの玉どうしのように、1 回の衝突で平均して半分のエネルギーを渡せる。鉛のような重い原子核だと、正面からぶつけても 1 回で最大 2% ほどしか減らない。
+目安: 10 keV から熱中性子（0.025 eV）まで、止まっている自由な原子核との弾性散乱として計算すると、水素なら平均約 13 回、鉛なら約 1300 回。
+なぜ減速させるか: 遅い中性子ほど、カドミウムに捕まりやすいから。
+なぜカドミウムか: 熱中性子の吸収断面積が 2520 b で、水素の 0.3326 b の約 7600 倍（R8、原子核 1 個あたり）。効いているのは、天然のカドミウムに約 12% 含まれる Cd-113。水に少し溶かすだけで、水素と捕獲を競える。
+なぜガンマ線が出るか: 中性子が原子核に収まると、ばらばらのときよりエネルギーの低い状態になる。余った約 9 MeV で原子核が興奮し、何本かのガンマ線を出して落ち着く。水素に捕まると約 2.2 MeV の 1 本だけなので、カドミウムのほうが大きくて目立つ信号になる。
+すべての中性子がカドミウムに捕まるわけではない。水素などに捕まるものも、外へ逃げるものもある。
+1956 年の実験では、標的からカドミウムを抜くと遅延ペアの信号が消えた（R4）。遅れて来る信号が中性子によるものだという証拠の一つ。
+速い中性子は、水素の原子核をはじき飛ばしてシンチレータを光らせることがある。これは背景の側の話で、ここでは触れない。
 
 ---
 
@@ -473,7 +640,7 @@ IBD という略語はここで一度だけ説明する。
 </div>
 
 Note:
-持ち時間 1:45。
+持ち時間 1:45。前の 2 枚（陽電子と中性子の仕組み）を、一つの時間の流れにまとめる。
 即発: 陽電子は物質中で止まり、電子と対消滅して、ほぼ反対向きに 0.511 MeV のガンマ線を 2 本出す。
 遅延: 中性子は水の中で散乱しながら減速し、Cd の原子核に捕獲されるとガンマ線群が出る（総放出エネルギーは約 9.1 MeV）。
 時間差は中性子の減速と捕獲にかかる確率的な時間で、一定の待ち時間でも、自由中性子の寿命でもない。
@@ -1362,6 +1529,7 @@ Note:
 * **R5** P. Vogel, J. F. Beacom, <em>Angular distribution of neutron inverse beta decay</em>, Physical Review D 60, 053003 (1999).
 * **R6** NIST, CODATA 2022 recommended values, electron mass energy equivalent in MeV.
 * **R7** W. Pauli, open letter to the group of radioactive people at the Gauverein meeting in Tübingen, 4 December 1930. Typed copy, CERN Archives, Pauli Letter Collection, Letter-0259.
+* **R8** NIST Center for Neutron Research, <em>Neutron scattering lengths and cross sections</em>. Values from Neutron News 3, No. 3 (1992).
 
 </div>
 

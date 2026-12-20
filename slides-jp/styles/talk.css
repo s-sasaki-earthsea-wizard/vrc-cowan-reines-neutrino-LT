@@ -209,6 +209,11 @@
     max-height: none;
 }
 
+/* Eight references on one slide: a little smaller than the theme's 0.75em. */
+.reveal .ref-list {
+    font-size: 0.68em;
+}
+
 /* Long URLs in the reference slides may break anywhere. */
 .reveal .ref-list a,
 .reveal .link-list a {

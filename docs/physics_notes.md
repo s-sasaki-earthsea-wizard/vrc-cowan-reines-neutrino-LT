@@ -5,7 +5,7 @@
 - 参照対象: 1956 年 Savannah River 実験（1960 年の詳細報告を含む）
 - 関連する判断: [ADR-0001](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/wiki/ADR-0001-Implementation-and-Experiment-Plan)
 
-VRChat 物理学集会 LT の説明と、後続の Python / Geant4 シミュレーションの設計に共通する物理的な根拠を整理する。歴史的な実測値・装置条件、物理法則から得られる値、教育用モデルの仮定を区別する。出典番号 R1〜R7 は末尾の参考文献に対応する。
+VRChat 物理学集会 LT の説明と、後続の Python / Geant4 シミュレーションの設計に共通する物理的な根拠を整理する。歴史的な実測値・装置条件、物理法則から得られる値、教育用モデルの仮定を区別する。出典番号 R1〜R8 は末尾の参考文献に対応する。
 
 ## 1. 発見までの経緯と二つの実験の違い
 
@@ -64,6 +64,15 @@ $$
 当時の詳細報告で述べられている Cd 捕獲ガンマ線群の総放出エネルギーは約 9.1 MeV であり、第 2 パルスの観測スペクトルは約 5 MeV 付近にピーク、約 9 MeV 付近に終端が見られた（[R3] p. 170, Fig. 15）。M0-02 / M4-03（E06）では放出エネルギーと検出槽への付与エネルギーを区別する。約 9.1 MeV はすべての捕獲経路の放出エネルギーが同じになるという仮定ではない。
 
 遅延は主として中性子の輸送・減速・捕獲に関係する確率的な時間であり、一定の待ち時間や自由中性子の寿命ではない。電子回路・光学応答による時刻測定のずれも区別する。Cd 以外への捕獲や未検出もあり得るため、すべての IBD 発生が観測可能な二つのパルスになるとは限らない。
+
+### 減速材と Cd の役割（スライドの模式図の根拠）
+
+- 追記日: 2026-12-20（陽電子と中性子の仕組みのスライドの根拠として確認した）
+- **ガンマ線と中性子の違い**: どちらも電荷を持たない。ガンマ線は電磁波なので電子にエネルギーを渡せ、はじかれた電子がシンチレータを光らせる。0.511 MeV の水中では、ほぼすべてがコンプトン散乱である（Klein–Nishina の式から計算した値が約 0.096 cm²/g で、[NIST の全質量減弱係数](https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/water.html)の 0.5 MeV での 0.0969 cm²/g とほぼ一致する）。中性子は主に原子核と相互作用する。
+- **減速には軽い原子核が要る**: 静止した自由な原子核（質量数 $A$）との弾性散乱で、中性子が 1 回に失うエネルギーの割合は最大 $4A/(A+1)^2$、等方散乱なら平均はその半分になる。水素では最大 100%・平均 50%、鉛（$A \simeq 207$）では最大 約 1.9% である。10 keV から 0.025 eV までの平均衝突回数は、同じ近似で水素が約 13 回、鉛が約 1300 回になる。数 eV 以下で効く分子の結合は無視している。
+- **Cd は遅い中性子をよく吸収する**: 2200 m/s の中性子に対する吸収断面積は、天然の Cd が 2520 ± 50 b、H が 0.3326 b（[R8]）。原子核 1 個あたりの比は約 7600 倍である。Cd-113（存在比 12.22%）が 20600 ± 400 b で、天然の Cd の吸収をほぼ担う。
+- **捕獲でガンマ線が出る理由**: 中性子が原子核に束縛されると、分離エネルギーの分だけ余り、励起した原子核がガンマ線を出して基底状態へ移る。Cd-113 が捕獲してできる Cd-114 の中性子分離エネルギーは 9.043 MeV、陽子が捕獲してできる重水素では 2.225 MeV（[IAEA LiveChart](https://nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) の基底状態データ、2026-12-20 取得）。前者は [R3] の約 9.1 MeV と整合する。
+- 標的から Cd を除くと相関した計数率が消え、偶発を超える計数率は 0.2 ± 0.7 /h だった（[R4] Observation of the Neutrino）。
 
 ## 3. 1956 年型の検出器構成
 
@@ -171,6 +180,7 @@ $$
 - **R5**: P. Vogel, J. F. Beacom, *Angular distribution of neutron inverse beta decay*, Physical Review D **60**, 053003 (1999). [DOI](https://doi.org/10.1103/PhysRevD.60.053003) / [著者プレプリント][R5]（Appendix A, Eq. A2）。
 - **R6**: NIST, CODATA 2022 recommended values, *electron mass energy equivalent in MeV*. [定数表][R6]（電子の静止エネルギーの値）。
 - **R7**: W. Pauli, open letter to the group of radioactive people at the Gauverein meeting in Tübingen, Zürich, 4 December 1930 (typed copy dated 15 December 1956). CERN Archives, Archives of Wolfgang Pauli, Letter Collection, [Letter-0259][R7] / [scan on Wikimedia Commons][R7-scan] (CC BY 4.0)（連続ベータスペクトルと、スピン 1/2 の中性粒子の提案）。
+- **R8**: NIST Center for Neutron Research, *Neutron scattering lengths and cross sections*. [表][R8]（熱中性子の吸収断面積。値の出典は Neutron News **3**, No. 3, 29–37 (1992)）。
 
 [R1]: https://journals.aps.org/pr/pdf/10.1103/PhysRev.92.830
 [R2]: https://www.nssp.uni-saarland.de/lehre/Vorlesung/Kernphysik_SS19/History/Papers/Cowan_Reines.pdf
@@ -179,4 +189,5 @@ $$
 [R5]: https://arxiv.org/pdf/hep-ph/9903554
 [R6]: https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev
 [R7]: https://archives.cern.ch/index.php/letter-0259-2
+[R8]: https://www.ncnr.nist.gov/resources/n-lengths/list.html
 [R7-scan]: https://commons.wikimedia.org/wiki/File:Pauli_letter_collection,_letter_to_Lise_Meitner_4_December_1930.pdf
