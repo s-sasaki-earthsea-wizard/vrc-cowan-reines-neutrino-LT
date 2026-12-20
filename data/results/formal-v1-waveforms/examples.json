@@ -1,0 +1,709 @@
+{
+  "schema_version": "1.0.0",
+  "source_batch": "formal-v1",
+  "seed": 42,
+  "raw_sha256": {
+    "formal-v1-E02-s42": {
+      "candidates.csv": "9a4ab8751b37e5f9b899e58ae4e222f6f9e40ba032494a8d35068bb12a0f79c1",
+      "events.csv": "96e01d041d1a7da861634a2821857729964de025fdadbce5122f96de01a06b32",
+      "hit_truth.csv": "86d41944471c60f5d34499b87366df6fb27b6377d51dfa81709be606c1dd7fa1",
+      "hits.csv": "9d0a0ef6527096e72c63ba1aa02759893b02cc610091b8fb0b2bad7d110b7b42",
+      "observations.csv": "67c41c100ec9c7851141546a6ae5779a63d70d6c1d2edb131e3a051099d020c8",
+      "selections/w1/pairs.csv": "edb59cbaa43b0d9cc1b4c3bb2b897a736b10e68fa6a69e2b5bd5a4605a62a869",
+      "selections/w16/pairs.csv": "a04071d737d22fae55fbd962046af33c2518df44abe1c59d06334fee6932c79e",
+      "selections/w2/pairs.csv": "84ece4066d0af6587a97dca305e66573ebd2828ef138a685990135b46910a9ed",
+      "selections/w32/pairs.csv": "dff63e435b6a6416d9645e65abe1e627938596811351acc96a636def1efe4035",
+      "selections/w4/pairs.csv": "cec0b40ee6bc877827427f1d4c4394e3b21f49a850b322664d38de5a6b760aab",
+      "selections/w8/pairs.csv": "aa2c1a0432dc9d3c5cd4e5268be6ace81feee272921b57b9addf39efaba10bd2"
+    },
+    "formal-v1-E03-s42": {
+      "candidates.csv": "e527bcf186522faa4cceb16bcd849be7c71ba492eac92ff4150087f4db2d02c7",
+      "events.csv": "b208a0dc3422b6578b06b005b519925400fac80d367e67afff49e60ab7c4c6d0",
+      "hit_truth.csv": "a757d1b4230673fa4d9ee32b66cf5cbb2a2135b9e3d2ec59e8cc5b618ae6eea8",
+      "hits.csv": "d76f0625ee0e4e1a275f1fe77e1603516dc1bcfd71e74c2804d3077af002a3ab",
+      "observations.csv": "ee3b29581c7e2c19d965f444dba7f11db772d0508cade1bb376153e630b19154",
+      "selections/w1/pairs.csv": "fae614ddf9b0748644ab95b553e12503644ba483fc3d51f73c6ad2afbf785f05",
+      "selections/w16/pairs.csv": "b0157b6379cb93f71cac6c62e0c63e5cf9126ad2366b5a547084b84319a7a905",
+      "selections/w2/pairs.csv": "328a62e20c9edcf57c8e95a2fd2d5c1dcff07138161d0052ba5b06b3bc8a00a3",
+      "selections/w32/pairs.csv": "ccbf3b43b2a591b3ac56e98a7a961e9cc312184406447a4ec76226ff172b5cd0",
+      "selections/w4/pairs.csv": "41ef8a52f3e4e0f79731fdfb9e51ab6b17650ea262e7c417711b66a7cc4928cc",
+      "selections/w8/pairs.csv": "0e9f93baaa566247d1a2885c3586a140b48b1f7c0a3d7114596039499ce4a366"
+    },
+    "formal-v1-E04-s42": {
+      "candidates.csv": "a242f7c386dbd3ed224cbfa25021aa91110c8ae89b1abb18da85aee7e0ae644b",
+      "events.csv": "52bab774a9cb03a9aee1ce4569f74112526bb39b85e6d31daef2d64e2a85c37a",
+      "hit_truth.csv": "3e4749a6b20a33aef7574b12777975465e724f1b335e66ad322df9b23f8cbc93",
+      "hits.csv": "eeeb0cb69905fea8ce3c4c1cdb9106fcd975a19e5933ef1901ebbc53b6db301f",
+      "observations.csv": "4d4b2b51eccbd0421e0e55ad80a5a48703baddd695e1a09619b3e52487959200",
+      "selections/w1/pairs.csv": "34849eee6f516628232025123635f935160d7af3c4ca388404e92573be93d479",
+      "selections/w16/pairs.csv": "3bde1b72777815b09f9278f3c9979c5b9f566a9de9fd5b95c07ab020aed7469a",
+      "selections/w2/pairs.csv": "6718ed9357e28f7c5f025d3a7eb2b4bafd5e84e2a4a219b725f8adebabb17ee7",
+      "selections/w32/pairs.csv": "2ab7dbbe59de3aa554bae00f0070136a4c993d65473313640dc471cf695339af",
+      "selections/w4/pairs.csv": "a03ec5b83355129c7f59efd629d503eb4e50b0df00435714cde8fca0a3a01f5d",
+      "selections/w8/pairs.csv": "79bbce3dfa7efc51b992801e23e11db8a6c05eede1b11c474ff00438bf5c203b"
+    }
+  },
+  "background_rows": {
+    "rule": "first 8 prompts of E02 seed 42 followed by a delayed candidate within 32 us",
+    "span_us": 32,
+    "prompts_scanned": 1641,
+    "prompts_total": 200484,
+    "prompts_with_partner": 1329,
+    "rows": [
+      {
+        "prompt": 145239,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 145239,
+            "right_hit_id": 334423,
+            "time_us": 468655.308468735,
+            "energy_left_mev": 0.2909170057894548,
+            "energy_right_mev": 0.20097406157619324,
+            "stage": "prompt",
+            "origin": "background",
+            "event_id": 153264
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 272925,
+            "right_hit_id": 379079,
+            "time_us": 468670.16883811454,
+            "energy_left_mev": 2.400398487940083,
+            "energy_right_mev": 2.400398487940083,
+            "stage": "delayed",
+            "origin": "background",
+            "event_id": 266477
+          }
+        ]
+      },
+      {
+        "prompt": 391653,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 391653,
+            "right_hit_id": 339306,
+            "time_us": 2041153.3337896247,
+            "energy_left_mev": 0.2115829484239885,
+            "energy_right_mev": 0.372070133587842,
+            "stage": "prompt",
+            "origin": "background",
+            "event_id": 100582
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 50904,
+            "right_hit_id": 519336,
+            "time_us": 2041169.847735058,
+            "energy_left_mev": 2.549107826502442,
+            "energy_right_mev": 2.549107826502442,
+            "stage": "delayed",
+            "origin": "background",
+            "event_id": 371389
+          }
+        ]
+      },
+      {
+        "prompt": 169019,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 169019,
+            "right_hit_id": 758708,
+            "time_us": 4397062.987704148,
+            "energy_left_mev": 0.3158805734707186,
+            "energy_right_mev": 0.22990073353960272,
+            "stage": "prompt",
+            "origin": "background",
+            "event_id": 162477
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 95673,
+            "right_hit_id": 253497,
+            "time_us": 4397080.787217012,
+            "energy_left_mev": 2.156068129732079,
+            "energy_right_mev": 2.156068129732079,
+            "stage": "delayed",
+            "origin": "background",
+            "event_id": 316645
+          }
+        ]
+      },
+      {
+        "prompt": 536545,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 536545,
+            "right_hit_id": 255135,
+            "time_us": 5182125.9908712,
+            "energy_left_mev": 0.39685327993330377,
+            "energy_right_mev": 0.25127339080705186,
+            "stage": "prompt",
+            "origin": "background",
+            "event_id": 195967
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 664229,
+            "right_hit_id": 751874,
+            "time_us": 5182146.41681547,
+            "energy_left_mev": 2.4207975438608633,
+            "energy_right_mev": 2.4207975438608633,
+            "stage": "delayed",
+            "origin": "background",
+            "event_id": 381533
+          }
+        ]
+      },
+      {
+        "prompt": 163549,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 163549,
+            "right_hit_id": 436387,
+            "time_us": 5519081.592421426,
+            "energy_left_mev": 0.22995866104826504,
+            "energy_right_mev": 0.2748952130293905,
+            "stage": "prompt",
+            "origin": "background",
+            "event_id": 177132
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 657530,
+            "right_hit_id": 214719,
+            "time_us": 5519112.461236597,
+            "energy_left_mev": 2.554445090628235,
+            "energy_right_mev": 2.554445090628235,
+            "stage": "delayed",
+            "origin": "background",
+            "event_id": 394685
+          }
+        ]
+      },
+      {
+        "prompt": 176149,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 176149,
+            "right_hit_id": 757462,
+            "time_us": 6487581.260920417,
+            "energy_left_mev": 0.28393409876628384,
+            "energy_right_mev": 0.24607121403003562,
+            "stage": "prompt",
+            "origin": "background",
+            "event_id": 729
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 176546,
+            "right_hit_id": 587207,
+            "time_us": 6487608.4702398805,
+            "energy_left_mev": 2.1762919556740066,
+            "energy_right_mev": 2.1762919556740066,
+            "stage": "delayed",
+            "origin": "background",
+            "event_id": 358730
+          }
+        ]
+      },
+      {
+        "prompt": 454855,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 454855,
+            "right_hit_id": 158475,
+            "time_us": 7277966.289831351,
+            "energy_left_mev": 0.32281607263050066,
+            "energy_right_mev": 0.3239158875557165,
+            "stage": "prompt",
+            "origin": "background",
+            "event_id": 113090
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 8289,
+            "right_hit_id": 793716,
+            "time_us": 7277973.392661008,
+            "energy_left_mev": 2.363495143021993,
+            "energy_right_mev": 2.363495143021993,
+            "stage": "delayed",
+            "origin": "background",
+            "event_id": 376255
+          }
+        ]
+      },
+      {
+        "prompt": 126693,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 126693,
+            "right_hit_id": 317559,
+            "time_us": 8201975.552227902,
+            "energy_left_mev": 0.3400770434919417,
+            "energy_right_mev": 0.340193574778116,
+            "stage": "prompt",
+            "origin": "background",
+            "event_id": 184570
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 718211,
+            "right_hit_id": 419450,
+            "time_us": 8201994.575382398,
+            "energy_left_mev": 2.262929228829634,
+            "energy_right_mev": 2.262929228829634,
+            "stage": "delayed",
+            "origin": "background",
+            "event_id": 356803
+          }
+        ]
+      }
+    ]
+  },
+  "signal_rows": {
+    "rule": "first 8 signal events of E03 seed 42, without any selection",
+    "span_us": 32,
+    "rows": [
+      {
+        "prompt": 222221,
+        "candidates": [
+          {
+            "observation_id": 0,
+            "left_hit_id": 222221,
+            "right_hit_id": 128178,
+            "time_us": 0.0,
+            "energy_left_mev": 0.3084443324770341,
+            "energy_right_mev": 0.32891015874833296,
+            "stage": "prompt",
+            "origin": "signal",
+            "event_id": 0
+          },
+          {
+            "observation_id": 0,
+            "left_hit_id": 122462,
+            "right_hit_id": 19024,
+            "time_us": 0.16256625532211666,
+            "energy_left_mev": 2.8194951063838847,
+            "energy_right_mev": 2.8194951063838847,
+            "stage": "delayed",
+            "origin": "signal",
+            "event_id": 0
+          }
+        ]
+      },
+      {
+        "prompt": 50719,
+        "candidates": [
+          {
+            "observation_id": 1,
+            "left_hit_id": 50719,
+            "right_hit_id": 15791,
+            "time_us": 0.0,
+            "energy_left_mev": 0.33155736217773,
+            "energy_right_mev": 0.26663700516429006,
+            "stage": "prompt",
+            "origin": "signal",
+            "event_id": 1
+          },
+          {
+            "observation_id": 1,
+            "left_hit_id": 294397,
+            "right_hit_id": 344723,
+            "time_us": 0.25141438733115645,
+            "energy_left_mev": 2.505412602258935,
+            "energy_right_mev": 2.505412602258935,
+            "stage": "delayed",
+            "origin": "signal",
+            "event_id": 1
+          }
+        ]
+      },
+      {
+        "prompt": 327285,
+        "candidates": [
+          {
+            "observation_id": 2,
+            "left_hit_id": 327285,
+            "right_hit_id": 122386,
+            "time_us": 0.0,
+            "energy_left_mev": 0.2201802294882366,
+            "energy_right_mev": 0.286830987568217,
+            "stage": "prompt",
+            "origin": "signal",
+            "event_id": 2
+          },
+          {
+            "observation_id": 2,
+            "left_hit_id": 394328,
+            "right_hit_id": 188357,
+            "time_us": 13.235467935631723,
+            "energy_left_mev": 2.602509363906884,
+            "energy_right_mev": 2.602509363906884,
+            "stage": "delayed",
+            "origin": "signal",
+            "event_id": 2
+          }
+        ]
+      },
+      {
+        "prompt": 87884,
+        "candidates": [
+          {
+            "observation_id": 3,
+            "left_hit_id": 87884,
+            "right_hit_id": 88247,
+            "time_us": 0.0,
+            "energy_left_mev": 0.26537577316758,
+            "energy_right_mev": 0.3746879251283094,
+            "stage": "prompt",
+            "origin": "signal",
+            "event_id": 3
+          },
+          {
+            "observation_id": 3,
+            "left_hit_id": 29377,
+            "right_hit_id": 243135,
+            "time_us": 4.102583032133078,
+            "energy_left_mev": 2.5421224147603816,
+            "energy_right_mev": 2.5421224147603816,
+            "stage": "delayed",
+            "origin": "signal",
+            "event_id": 3
+          }
+        ]
+      },
+      {
+        "prompt": 159751,
+        "candidates": [
+          {
+            "observation_id": 4,
+            "left_hit_id": 159751,
+            "right_hit_id": 67574,
+            "time_us": 0.0,
+            "energy_left_mev": 0.2245376622874517,
+            "energy_right_mev": 0.3568857236791384,
+            "stage": "prompt",
+            "origin": "signal",
+            "event_id": 4
+          },
+          {
+            "observation_id": 4,
+            "left_hit_id": 179217,
+            "right_hit_id": 340019,
+            "time_us": 17.368172325900574,
+            "energy_left_mev": 2.0442965165686355,
+            "energy_right_mev": 2.0442965165686355,
+            "stage": "delayed",
+            "origin": "signal",
+            "event_id": 4
+          }
+        ]
+      },
+      {
+        "prompt": 245776,
+        "candidates": [
+          {
+            "observation_id": 5,
+            "left_hit_id": 245776,
+            "right_hit_id": 63935,
+            "time_us": 0.0,
+            "energy_left_mev": 0.35479483561110436,
+            "energy_right_mev": 0.38882371891384837,
+            "stage": "prompt",
+            "origin": "signal",
+            "event_id": 5
+          },
+          {
+            "observation_id": 5,
+            "left_hit_id": 347309,
+            "right_hit_id": 353058,
+            "time_us": 2.215126711324475,
+            "energy_left_mev": 2.107222341822877,
+            "energy_right_mev": 2.107222341822877,
+            "stage": "delayed",
+            "origin": "signal",
+            "event_id": 5
+          }
+        ]
+      },
+      {
+        "prompt": 33345,
+        "candidates": [
+          {
+            "observation_id": 6,
+            "left_hit_id": 33345,
+            "right_hit_id": 324422,
+            "time_us": 0.0,
+            "energy_left_mev": 0.2248888683215952,
+            "energy_right_mev": 0.386072890214169,
+            "stage": "prompt",
+            "origin": "signal",
+            "event_id": 6
+          },
+          {
+            "observation_id": 6,
+            "left_hit_id": 299063,
+            "right_hit_id": 346391,
+            "time_us": 4.9673100661737575,
+            "energy_left_mev": 2.741042746845649,
+            "energy_right_mev": 2.741042746845649,
+            "stage": "delayed",
+            "origin": "signal",
+            "event_id": 6
+          }
+        ]
+      },
+      {
+        "prompt": 231583,
+        "candidates": [
+          {
+            "observation_id": 7,
+            "left_hit_id": 231583,
+            "right_hit_id": 282208,
+            "time_us": 0.0,
+            "energy_left_mev": 0.3181054874108839,
+            "energy_right_mev": 0.3132777804211864,
+            "stage": "prompt",
+            "origin": "signal",
+            "event_id": 7
+          },
+          {
+            "observation_id": 7,
+            "left_hit_id": 6320,
+            "right_hit_id": 340837,
+            "time_us": 0.8002606221564693,
+            "energy_left_mev": 2.6472656306615208,
+            "energy_right_mev": 2.6472656306615208,
+            "stage": "delayed",
+            "origin": "signal",
+            "event_id": 7
+          }
+        ]
+      }
+    ]
+  },
+  "mixed": {
+    "rule": "first 2000 us block of E04 seed 42 with exactly one true and one false pair accepted at W = 8 us",
+    "start_us": 340000,
+    "duration_us": 2000,
+    "window_us": 8,
+    "candidates": [
+      {
+        "observation_id": 0,
+        "left_hit_id": 587131,
+        "right_hit_id": 707335,
+        "time_us": 340039.4724502598,
+        "energy_left_mev": 0.3690689889629909,
+        "energy_right_mev": 0.3876053818897491,
+        "stage": "prompt",
+        "origin": "background",
+        "event_id": 84196
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 465660,
+        "right_hit_id": 546833,
+        "time_us": 340302.5614310717,
+        "energy_left_mev": 2.2387295130815015,
+        "energy_right_mev": 2.2387295130815015,
+        "stage": "delayed",
+        "origin": "background",
+        "event_id": 226778
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 137885,
+        "right_hit_id": 358583,
+        "time_us": 340349.4024183495,
+        "energy_left_mev": 0.3882698220601369,
+        "energy_right_mev": 0.2581119045965195,
+        "stage": "prompt",
+        "origin": "background",
+        "event_id": 146176
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 505796,
+        "right_hit_id": 538257,
+        "time_us": 340355.86125418235,
+        "energy_left_mev": 2.786845246335751,
+        "energy_right_mev": 2.786845246335751,
+        "stage": "delayed",
+        "origin": "background",
+        "event_id": 290277
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 269866,
+        "right_hit_id": 311534,
+        "time_us": 340438.7764144312,
+        "energy_left_mev": 2.433578788976567,
+        "energy_right_mev": 2.433578788976567,
+        "stage": "delayed",
+        "origin": "background",
+        "event_id": 264273
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 307703,
+        "right_hit_id": 473036,
+        "time_us": 340467.67881533713,
+        "energy_left_mev": 0.3361428714987854,
+        "energy_right_mev": 0.25320736338794664,
+        "stage": "prompt",
+        "origin": "background",
+        "event_id": 112282
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 600878,
+        "right_hit_id": 474386,
+        "time_us": 341267.57764133543,
+        "energy_left_mev": 0.22608004897750683,
+        "energy_right_mev": 0.2522426040601332,
+        "stage": "prompt",
+        "origin": "background",
+        "event_id": 101576
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 738125,
+        "right_hit_id": 413049,
+        "time_us": 341297.1875430659,
+        "energy_left_mev": 0.24743299144164843,
+        "energy_right_mev": 0.36914012907708565,
+        "stage": "prompt",
+        "origin": "signal",
+        "event_id": 6681
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 677732,
+        "right_hit_id": 815030,
+        "time_us": 341303.1158078812,
+        "energy_left_mev": 2.1369106788637966,
+        "energy_right_mev": 2.1369106788637966,
+        "stage": "delayed",
+        "origin": "signal",
+        "event_id": 6681
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 748451,
+        "right_hit_id": 734119,
+        "time_us": 341386.71838230826,
+        "energy_left_mev": 2.833668610883537,
+        "energy_right_mev": 2.833668610883537,
+        "stage": "delayed",
+        "origin": "background",
+        "event_id": 245188
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 370901,
+        "right_hit_id": 270864,
+        "time_us": 341432.42944744136,
+        "energy_left_mev": 0.33208638454958395,
+        "energy_right_mev": 0.22043145153131538,
+        "stage": "prompt",
+        "origin": "background",
+        "event_id": 121124
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 213798,
+        "right_hit_id": 522201,
+        "time_us": 341498.7445193973,
+        "energy_left_mev": 0.30666914968134074,
+        "energy_right_mev": 0.27363818392330425,
+        "stage": "prompt",
+        "origin": "background",
+        "event_id": 202876
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 628188,
+        "right_hit_id": 273893,
+        "time_us": 341560.9113582518,
+        "energy_left_mev": 2.909017397936153,
+        "energy_right_mev": 2.909017397936153,
+        "stage": "delayed",
+        "origin": "background",
+        "event_id": 344372
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 401752,
+        "right_hit_id": 491878,
+        "time_us": 341627.07041150983,
+        "energy_left_mev": 0.33709607552096443,
+        "energy_right_mev": 0.23418545698311075,
+        "stage": "prompt",
+        "origin": "background",
+        "event_id": 168568
+      }
+    ],
+    "pairs": [
+      {
+        "prompt": 137885,
+        "delayed": 505796,
+        "true": false
+      },
+      {
+        "prompt": 738125,
+        "delayed": 677732,
+        "true": true
+      }
+    ]
+  },
+  "stolen": {
+    "rule": "first signal of E04 seed 42 accepted at W = 16 us whose delayed candidate goes to a background prompt at W = 32 us, with only these three candidates in 50 us and every interval at least 2 us away from a window edge",
+    "windows_us": [
+      16,
+      32
+    ],
+    "candidates": [
+      {
+        "observation_id": 0,
+        "left_hit_id": 495276,
+        "right_hit_id": 817509,
+        "time_us": 2459525.213285296,
+        "energy_left_mev": 0.2411098519659393,
+        "energy_right_mev": 0.3187616075035206,
+        "stage": "prompt",
+        "origin": "background",
+        "event_id": 31770
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 418387,
+        "right_hit_id": 220005,
+        "time_us": 2459543.991384872,
+        "energy_left_mev": 0.25486910919930966,
+        "energy_right_mev": 0.26599261028925075,
+        "stage": "prompt",
+        "origin": "signal",
+        "event_id": 8096
+      },
+      {
+        "observation_id": 0,
+        "left_hit_id": 697079,
+        "right_hit_id": 126249,
+        "time_us": 2459548.54985014,
+        "energy_left_mev": 2.736571758691386,
+        "energy_right_mev": 2.736571758691386,
+        "stage": "delayed",
+        "origin": "signal",
+        "event_id": 8096
+      }
+    ]
+  }
+}

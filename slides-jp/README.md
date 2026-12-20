@@ -4,29 +4,35 @@ VRChat 物理学集会 LT「見えないニュートリノを、どう見つけ�
 
 ## 概要
 
-- [構成案](../docs/talk_outline.md) の **Python 優先版（30 分）** に沿った下書き（M2-05）。Geant4 の結果は入っていない
-- 本編 24 枚と Appendix 7 枚。章ごとの持ち時間は下の表のとおり（発表者ノートの合計は 30:00）
+- [構成案](../docs/talk_outline.md) に沿った下書き（M2-05）。Python の数値実験（E01〜E04）に、Geant4 の結果を 2 枚（E05 と E10）加えてある
+- 本編 31 枚と Appendix 13 枚。歴史、反応、検出器の説明（前史 3 枚、捕まえ方 1 枚、陽電子と中性子の仕組み 2 枚、ガンマ線の検出の仕組み 1 枚、1953 年と 1956 年の図 2 枚）と、合成した記録の 1 枚、Geant4 の 2 枚を増やしたので、持ち時間は 30 分を超えている。
+  時間の配分は素材をそろえてから見直し、本編から外したスライドは Appendix に移して補足に使う。新しいスライドのノートは「持ち時間: 未配分」
 - 各スライドの発表者ノート（`Note:`）に、持ち時間と話の運びを書いてある。プレビュー中に S キーを押すと発表者ウィンドウに出る
 - ノートの `【要確認】` は、発表までに一次文献で確かめる項目。`grep -n '【要確認】' slides-jp/index.html` で一覧できる
 
 | 章 | スライド | 持ち時間 | 構成案の節 |
 | --- | --- | --- | --- |
 | はじめに | 1〜4 | 1:00 | #1 |
-| 歴史 | 5〜6 | 4:00 | #2 |
-| 反応と検出器 | 7〜10 | 6:00 | #3、#4 |
-| 時間差で選ぶ | 11〜12 | 4:00 | #5 |
-| 数値実験 | 13〜19 | 11:00 | #6、#7 |
-| 発見とは | 20〜21 | 3:00 | #9 |
-| まとめ | 22〜24 | 1:00 | #10 |
-| Appendix | 25〜31 | — | 補足の図、条件、全窓の結果、限界、文献、再現手順 |
+| 歴史 | 5〜9 | 未調整（年表のみ 2:00） | #2 |
+| 反応と検出器 | 10〜16 | 未調整 | #3、#4 |
+| 時間差で選ぶ | 17〜18 | 4:00 | #4、#5 |
+| 数値実験 | 19〜24 | 10:00 と未配分 1 枚（20） | #6、#7 |
+| 粒子で確かめる | 25〜26 | 未配分 | #8 |
+| 発見とは | 27〜28 | 3:00 | #9 |
+| まとめ | 29〜31 | 1:00 | #10 |
+| Appendix | 32〜44 | — | 1953 年と 1956 年の装置の比較、1956 年の検出器の部品、補足の図（F3、F4、F6）、Python と Geant4 の条件、全窓の結果、横取りの実例、限界、文献、再現手順 |
 
 ### 数値と図の出所
 
-- スライドの数値は、正式数値実験 formal-v1 の集計 [`data/results/formal-v1/aggregate.json`](../data/results/formal-v1/aggregate.json) の値（[M2-03 の結果](../docs/m2_03_formal_experiments.md)）。当時の実測値ではない
-- 図 F3〜F6（`assets/images/F*.svg`）は `scripts/make_figures.py` の出力をそのまま使っている（[M2-04 の図の記録](../docs/m2_04_presentation_figures.md)）。
-  F5 は画像を編集せず、`figure-crop` で左右のパネルを切り出して 2 枚に分けている
+- 数値実験のスライドの数値は、正式試行の集計の値。当時の実測値ではない
+  - Python（E01〜E04）: [`data/results/formal-v1/aggregate.json`](../data/results/formal-v1/aggregate.json)（[M2-03 の結果](../docs/m2_03_formal_experiments.md)）
+  - 陽電子（E05）: [`data/results/e05-v1/aggregate.json`](../data/results/e05-v1/aggregate.json)（[E05 の結果](../docs/e05_positron_response_results.md)）
+  - Cd の量（E10）: [`data/results/e10-v1/aggregate.json`](../data/results/e10-v1/aggregate.json)（[E10 の結果](../docs/e10_cadmium_dependence_results.md)）
+- グラフと波形（`assets/images/` の `F*.svg` と、`record_and_pairs.svg` など内容で名付けた 7 点）は `scripts/make_figures.py` の出力をそのまま使っている（[M2-04 の図の記録](../docs/m2_04_presentation_figures.md)）。
+  スライドで使うのは F3、F4、F6 と内容で名付けた 7 点。F5、F7、F7b は使っていない
+- 波形の例（20、22、23、40）は、正式試行の生データから規則で選んだ [`examples.json`](../data/results/formal-v1-waveforms/examples.json) を描いたもの。パルスの形は表示用で、実測の波形ではない
 - スライド内の模式図（インライン SVG）と表紙の `assets/images/title.svg` は手描きの説明図で、実測でも数値実験の出力でもない
-- 史実と文献は [物理メモ](../docs/physics_notes.md) の R1〜R6 に従う
+- 史実と文献は [物理メモ](../docs/physics_notes.md) の R1〜R8 に従う
 
 ## 開発環境
 
@@ -101,7 +107,7 @@ make update-reveal
 | `styles/custom-style.css` | lt-slide-template のテーマ。**テンプレートと同一に保つ**（再同期できるようにするため） |
 | `styles/talk.css` | この発表だけの追加。テーマの後に読む |
 | `vendor/` | reveal.js とフォント。直接編集しない |
-| `assets/images/` | 図（F3〜F6 は `scripts/make_figures.py` の出力）、表紙の絵、アイコン、QR コード |
+| `assets/images/` | 図（`scripts/make_figures.py` の出力）、表紙の絵、アイコン、QR コード |
 
 ### 版面
 
@@ -122,6 +128,8 @@ make update-reveal
 - 図と文を横に並べるときは `two-column` の中に `column-figure`（図の幅のまま）と `column-text`（残りの幅）を置く
 - 図の一部だけを見せるときは、画像を編集せず `figure-crop`（縦横とも切るなら `figure-crop figure-crop-2d`）で切り抜く。手順は `custom-style.css` のコメント
 - この発表の追加（`styles/talk.css`）:
+  - `figure-wide`: 題を持たない横長の図を、本文の幅いっぱいに出す。図は表示サイズ（96 px/in）で描いてあるので、`width` と `height` を変えない
+  - `confusion`: 混同行列の表。`prompt-mark` / `delayed-mark`: 文中の即発（●）と遅延（◆）の印
   - `figure-plate` と `img.plate`: 題を持つ 16:9 の図（F3、F4、F6）をスライド全面に出す。フッターは出ない
   - `reaction`（`.term` / `.op`）: 反応式を、項ごとの名前と役割つきで並べる
   - `box-row` と `box-title`: 箱を横に並べる
@@ -133,7 +141,8 @@ make update-reveal
 
 - `svg.diagram` で書き、ラベルは表示上 24 px 以上にする
 - **SVG の中に空行を入れない。** Markdown の HTML ブロックがそこで切れる
-- `marker` などの `id` は文書全体で一意にする（`s8-blue`、`s10-arrow` のようにスライド番号を付けている）
+- `marker` などの `id` は文書全体で一意にする（`s8-blue`、`s10-arrow` のようなスライド番号か、`h53-arrow`、`sr56-stack` のような内容の略号を付ける。
+  スライドを足すと番号がずれるので、新しい図は内容の略号にしている）
 
 ### 数式と文字
 

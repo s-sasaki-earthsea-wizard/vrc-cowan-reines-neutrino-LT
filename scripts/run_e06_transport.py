@@ -1,4 +1,4 @@
-"""Run serial E06 neutron transport and save the native output."""
+"""Run serial E06/E10 neutron transport and save the native output."""
 
 import argparse
 import json
@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 
-def run(seed, count, output, image):
+def run(seed, count, output, image, cdcl2_mass_fraction=None):
     """Publish only completed transport with its conditions and image provenance."""
     if min(seed, count) < 1 or max(seed, count) > 2**31 - 1:
         raise ValueError("Seed and count must be positive 32-bit integers")
@@ -25,6 +25,8 @@ def run(seed, count, output, image):
         stage = Path(tmp).resolve()
         native = stage / "native"
         native_args = ["cowan_reines_neutron", str(seed), str(count), "/data/native"]
+        if cdcl2_mass_fraction is not None:
+            native_args.append(repr(cdcl2_mass_fraction))
         cmd = [
             "docker", "run", "--rm", "--network", "none",
             "--mount", f"type=bind,src={stage},dst=/data", "--entrypoint", "sh",
@@ -40,6 +42,8 @@ def run(seed, count, output, image):
         conditions = json.loads((native / "conditions.json").read_text())
         if (conditions["seed"], conditions["completed"]) != (seed, count):
             raise ValueError("Transport completion manifest mismatch")
+        if cdcl2_mass_fraction is not None and conditions["cdcl2_mass_fraction"] != cdcl2_mass_fraction:
+            raise ValueError("Transport used an unexpected CdCl2 mass fraction")
         log.rename(native / log.name)
         elapsed = time.monotonic() - start
         execution = {
@@ -61,5 +65,7 @@ if __name__ == "__main__":
     parser.add_argument("count", type=int)
     parser.add_argument("output", type=Path)
     parser.add_argument("--image", default="cowan-reines-e06:11.4.3")
+    parser.add_argument("--cdcl2-mass-fraction", type=float,
+                        help="CdCl2 mass fraction of the target (default: 0.005, as in E06)")
     args = parser.parse_args()
-    run(args.seed, args.count, args.output, args.image)
+    run(args.seed, args.count, args.output, args.image, args.cdcl2_mass_fraction)

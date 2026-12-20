@@ -5,11 +5,32 @@
 - 参照対象: 1956 年 Savannah River 実験（1960 年の詳細報告を含む）
 - 関連する判断: [ADR-0001](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/wiki/ADR-0001-Implementation-and-Experiment-Plan)
 
-VRChat 物理学集会 LT の説明と、後続の Python / Geant4 シミュレーションの設計に共通する物理的な根拠を整理する。歴史的な実測値・装置条件、物理法則から得られる値、教育用モデルの仮定を区別する。出典番号 R1〜R6 は末尾の参考文献に対応する。
+VRChat 物理学集会 LT の説明と、後続の Python / Geant4 シミュレーションの設計に共通する物理的な根拠を整理する。歴史的な実測値・装置条件、物理法則から得られる値、教育用モデルの仮定を区別する。出典番号 R1〜R8 は末尾の参考文献に対応する。
 
 ## 1. 発見までの経緯と二つの実験の違い
 
 Pauli はベータ崩壊におけるエネルギー・運動量保存を説明するため、未観測の粒子を提案し、Fermi がベータ崩壊の理論に組み込んだ。1953 年の Hanford 実験はその粒子の検出を試みた先行実験であり、1956 年の Savannah River 実験は装置を変更して反ニュートリノの検出を確証したものとして区別する（[R1]、[R2]、[R3]、[R4]）。
+
+### 前史：連続スペクトルと Pauli の提案
+
+- 追記日: 2026-12-14（M2-05 のスライド修正で、前史の 3 枚の根拠として確認した）
+- ベータ崩壊で放出される電子のエネルギーは一定値ではなく連続に分布する。Pauli の手紙は、N と Li-6 の原子核の「誤った」統計と連続ベータスペクトルを挙げ、「統計の交換定理」とエネルギー定理を救う「窮余の策」として、原子核中に電気的に中性でスピン 1/2 の粒子（Pauli の呼称は「中性子」）が存在する可能性を述べた。ベータ崩壊で電子と一緒にこの粒子が放出され、両者のエネルギーの和が一定になると仮定すれば連続スペクトルが理解できる、とする（[R7]、1930 年 12 月 4 日付）。手紙は、この案を当面は公表しないこと、そうした粒子が存在すればとうに観測されていたはずだという疑問も書いている（[R7]）。
+- Bohr は 1930 年に、この場合のエネルギー保存を支持する経験的・理論的な根拠がないと指摘し、原子核の領域でエネルギー保存を放棄する可能性も検討した（[R4]、Bohr, J. Chem. Soc. 349 (1932) を引用）。
+- Chadwick による中性子の発見後、Fermi が Pauli の粒子を neutrino と呼び直した（[R4] の脚注）。
+- Bethe と Peierls は 1934 年、数 MeV の領域で断面積を約 $10^{-44}\ \mathrm{cm}^2$ と見積もり、「ニュートリノを観測する実際的な方法はない」と結論した。[R4] は平均自由行程を液体水素で約 1000 光年と紹介している（Bethe, Peierls, Nature 133, 532 (1934) を [R4] が引用。原論文は未読）。
+- スライドでは、Pauli の手紙の「統計」の問題を、現代の言い方で「角運動量（スピン）の勘定」と言い換えている。手紙の原文の論点は N と Li-6 の原子核の統計である。
+- 連続スペクトルを熱量測定で確かめた C. D. Ellis, W. A. Wooster, *The average energy of disintegration of radium E*, Proc. R. Soc. Lond. A **117**, 109–123 (1927) [DOI](https://doi.org/10.1098/rspa.1927.0168) は、Crossref で書誌だけを確認した。本文は未読なので、主張の出典には使っていない。
+
+### Hanford と Savannah River の装置の差（スライドの模式図の根拠）
+
+- 液体シンチレータを使った理由（2026-12-20 追記）: ライネスは、有機液体のシンチレーションが見つかったばかりで、約 1 m³ の規模に使えそうだと考えたと書いている。当時の「大きな」検出器は約 1 L で、3 桁を超える拡大だった。陽電子が起こした発光を光電子増倍管で受け、電気パルスに変える構想も同じ箇所にある（[R4] pp. 204–205）。1953 年の標的は、陽子を多く含む「水素を含む液体シンチレータ」（hydrogenous liquid scintillator）である（[R2] p. 103）。
+- 1956 年の標的槽: 光電子増倍管が見ているのは検出槽だけである（[R2] p. 103）。速い陽電子は水中でもチェレンコフ光を出しうるので、スライドでは「標的は光らない」とは書かず、「光を見るのは両側の槽」と書く。
+- Hanford（1953 年）: 液体シンチレータ 300 L を 2 インチの光電子増倍管 90 本で見る。原子炉と無関係な背景（宇宙線と電気的雑音）が大きく、地下での試験で背景が宇宙線由来であることを確かめた（[R4] The Hanford Experiment）。設計段階の手紙は、事象の位置にはあまり敏感でない系としている（[R4] に引用された 1952 年 10 月 4 日付の Fermi 宛ての手紙）。
+- Savannah River（1956 年）: 薄い水標的を検出槽で挟む「クラブサンドイッチ」配置で、陽電子消滅放射線と Cd 捕獲ガンマ線群に特徴的な即発の空間的同時を観測できる。3 槽の出力を同時に記録し、突き抜ける宇宙線による擬似事象を除いた（2 組の triad が互いの遮蔽になる）。検出器はパラフィンと鉛の遮蔽で囲み、原子炉建屋の地下室に置いた（[R2] p. 103）。
+- Savannah River で原子炉からの放射線と宇宙線がどう減るか（2026-12-20 追記）: [R2] p. 103 は、この地下室が原子炉の中性子・ガンマ線と宇宙線の両方をよく遮ると書いている。反ニュートリノは遮蔽でほとんど減らない。[R2] p. 104 (1) の断面積 $6.3 \times 10^{-44}\ \mathrm{cm}^2$ と水中の水素の数密度 $6.7 \times 10^{22}\ \mathrm{cm}^{-3}$ から、平均自由行程は約 $2.4 \times 10^{20}$ cm（約 250 光年）、12 m の水で反応する割合は約 $5 \times 10^{-18}$ と計算できる。一方、粒子束は距離の 2 乗に反比例して減る。
+- 遮蔽を追加した対照測定: 水を含ませたおがくずの袋（密度 0.5 g/cm³、平均約 40 インチ）を足し、中性子とガンマ線による信号が約 1/10 になる条件でも、原子炉に由来する信号は減らなかった（[R2] p. 104 (5)）。[R4] Absorption Test の値は、遮蔽なしで 1.69 ± 0.17 /h、ありで 1.74 ± 0.12 /h。
+- 宇宙線ミューオンの減り方: 平均自由行程ではなく、電離でエネルギーを失う飛程で決まる。地上での平均エネルギーは約 4 GeV（[PDG 2022, Cosmic Rays §30.3.1](https://pdg.lbl.gov/2022/reviews/rpp2022-rev-cosmic-rays.pdf)）。最小電離の値は[水](https://pdg.lbl.gov/2022/AtomicNuclearProperties/HTML/water_liquid.html)で 1.981、[標準岩石](https://pdg.lbl.gov/2022/AtomicNuclearProperties/HTML/standard_rock.html)（2.65 g/cm³）で 1.688 MeV cm²/g なので、厚さ 12 m での損失は約 2.4〜5.4 GeV になる。当時の建屋の材質と実効的な厚さは未確認で、減少率は見積もっていない。
+- Savannah River の配置: 炉心から 11 m、地下約 12 m。反ニュートリノの粒子束は $1.2 \times 10^{13}\ \mathrm{cm^{-2}\,s^{-1}}$。検出槽 I〜III は液体シンチレータ 1400 L で両端を 55 本ずつの光電子増倍管で見る。標的 A、B は 200 L の水で、CdCl₂ を最大 40 kg 溶かす（[R4] Fig. 5 と本文）。[R2] p. 103 は各槽を 5 インチの光電子増倍管 110 本で見ると書いている。
 
 | 観点 | 1953 年 Hanford | 1956 年 Savannah River |
 | --- | --- | --- |
@@ -48,6 +69,15 @@ $$
 当時の詳細報告で述べられている Cd 捕獲ガンマ線群の総放出エネルギーは約 9.1 MeV であり、第 2 パルスの観測スペクトルは約 5 MeV 付近にピーク、約 9 MeV 付近に終端が見られた（[R3] p. 170, Fig. 15）。M0-02 / M4-03（E06）では放出エネルギーと検出槽への付与エネルギーを区別する。約 9.1 MeV はすべての捕獲経路の放出エネルギーが同じになるという仮定ではない。
 
 遅延は主として中性子の輸送・減速・捕獲に関係する確率的な時間であり、一定の待ち時間や自由中性子の寿命ではない。電子回路・光学応答による時刻測定のずれも区別する。Cd 以外への捕獲や未検出もあり得るため、すべての IBD 発生が観測可能な二つのパルスになるとは限らない。
+
+### 減速材と Cd の役割（スライドの模式図の根拠）
+
+- 追記日: 2026-12-20（陽電子と中性子の仕組みのスライドの根拠として確認した）
+- **ガンマ線と中性子の違い**: どちらも電荷を持たない。ガンマ線は電磁波なので電子にエネルギーを渡せ、はじかれた電子がシンチレータを光らせる。0.511 MeV の水中では、ほぼすべてがコンプトン散乱である（Klein–Nishina の式から計算した値が約 0.096 cm²/g で、[NIST の全質量減弱係数](https://physics.nist.gov/PhysRefData/XrayMassCoef/ComTab/water.html)の 0.5 MeV での 0.0969 cm²/g とほぼ一致する）。中性子は主に原子核と相互作用する。
+- **減速には軽い原子核が要る**: 静止した自由な原子核（質量数 $A$）との弾性散乱で、中性子が 1 回に失うエネルギーの割合は最大 $4A/(A+1)^2$、等方散乱なら平均はその半分になる。水素では最大 100%・平均 50%、鉛（$A \simeq 207$）では最大 約 1.9% である。10 keV から 0.025 eV までの平均衝突回数は、同じ近似で水素が約 13 回、鉛が約 1300 回になる。数 eV 以下で効く分子の結合は無視している。
+- **Cd は遅い中性子をよく吸収する**: 2200 m/s の中性子に対する吸収断面積は、天然の Cd が 2520 ± 50 b、H が 0.3326 b（[R8]）。原子核 1 個あたりの比は約 7600 倍である。Cd-113（存在比 12.22%）が 20600 ± 400 b で、天然の Cd の吸収をほぼ担う。
+- **捕獲でガンマ線が出る理由**: 中性子が原子核に束縛されると、分離エネルギーの分だけ余り、励起した原子核がガンマ線を出して基底状態へ移る。Cd-113 が捕獲してできる Cd-114 の中性子分離エネルギーは 9.043 MeV、陽子が捕獲してできる重水素では 2.225 MeV（[IAEA LiveChart](https://nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) の基底状態データ、2026-12-20 取得）。前者は [R3] の約 9.1 MeV と整合する。
+- 標的から Cd を除くと相関した計数率が消え、偶発を超える計数率は 0.2 ± 0.7 /h だった（[R4] Observation of the Neutrino）。
 
 ## 3. 1956 年型の検出器構成
 
@@ -154,6 +184,8 @@ $$
 - **R4**: F. Reines, *The Neutrino: From Poltergeist to Particle*, Nobel Lecture, 8 December 1995. [講演 PDF][R4]（当事者による回顧、Hanford Experiment、Savannah River Experiment、Observation of the Neutrino）。
 - **R5**: P. Vogel, J. F. Beacom, *Angular distribution of neutron inverse beta decay*, Physical Review D **60**, 053003 (1999). [DOI](https://doi.org/10.1103/PhysRevD.60.053003) / [著者プレプリント][R5]（Appendix A, Eq. A2）。
 - **R6**: NIST, CODATA 2022 recommended values, *electron mass energy equivalent in MeV*. [定数表][R6]（電子の静止エネルギーの値）。
+- **R7**: W. Pauli, open letter to the group of radioactive people at the Gauverein meeting in Tübingen, Zürich, 4 December 1930 (typed copy dated 15 December 1956). CERN Archives, Archives of Wolfgang Pauli, Letter Collection, [Letter-0259][R7] / [scan on Wikimedia Commons][R7-scan] (CC BY 4.0)（連続ベータスペクトルと、スピン 1/2 の中性粒子の提案）。
+- **R8**: NIST Center for Neutron Research, *Neutron scattering lengths and cross sections*. [表][R8]（熱中性子の吸収断面積。値の出典は Neutron News **3**, No. 3, 29–37 (1992)）。
 
 [R1]: https://journals.aps.org/pr/pdf/10.1103/PhysRev.92.830
 [R2]: https://www.nssp.uni-saarland.de/lehre/Vorlesung/Kernphysik_SS19/History/Papers/Cowan_Reines.pdf
@@ -161,3 +193,6 @@ $$
 [R4]: https://www.nobelprize.org/uploads/2018/06/reines-lecture.pdf
 [R5]: https://arxiv.org/pdf/hep-ph/9903554
 [R6]: https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev
+[R7]: https://archives.cern.ch/index.php/letter-0259-2
+[R8]: https://www.ncnr.nist.gov/resources/n-lengths/list.html
+[R7-scan]: https://commons.wikimedia.org/wiki/File:Pauli_letter_collection,_letter_to_Lise_Meitner_4_December_1930.pdf

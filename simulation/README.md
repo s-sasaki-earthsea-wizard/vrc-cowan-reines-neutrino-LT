@@ -59,3 +59,37 @@ done
 ```
 
 生の `events.csv` は一次中性子の終了台帳で、時刻と捕獲核種を保存する。`detector_deposits.csv` は左右の槽への正の付与を記録し、`capture_photons.csv` と `capture_deposit_ids.csv` で由来を別に照合できる。輸送時の条件、ログ、ビルドに含めたソースとデータセット一覧は各 run に保存する。集計は3シードの台帳・参照・時刻を検証し、全生成数を分母とした指標を出力する。
+
+## E10 を再現する
+
+E06 の検出器で、標的の CdCl₂ の質量比だけを変える。質量比を指定しなければ E06 と同じ 0.005 になる。条件と事前の判定基準は [E10 の計画](../docs/e10_cadmium_dependence_plan.md)、結果は [E10 の検証結果](../docs/e10_cadmium_dependence_results.md) を参照。
+
+```sh
+docker build --platform linux/arm64 --tag cowan-reines-e10:11.4.3 simulation/geant4
+work_dir=$(mktemp -d)
+
+# Without a mass fraction the transport must reproduce the recorded E06 tables (seed 10601).
+.venv/bin/python scripts/run_e06_transport.py 10601 10000 "$work_dir/e06-check" --image cowan-reines-e10:11.4.3
+.venv/bin/python - "$work_dir/e06-check" <<'PY' || exit 1
+import hashlib, json, pathlib, sys
+runs = json.loads(pathlib.Path("data/results/e06-v1/aggregate.json").read_text())["runs"]
+recorded = next(run["raw_sha256"] for run in runs if run["conditions"]["seed"] == 10601)
+for name in ("events", "capture_photons", "detector_deposits", "capture_deposit_ids"):
+    table = pathlib.Path(sys.argv[1], name + ".csv").read_bytes()
+    assert hashlib.sha256(table).hexdigest() == recorded[name + ".csv"], name
+print("E06 tables reproduced")
+PY
+
+for level in "0 1100" "0.005 1110" "0.0484 1120" "0.1691 1130"; do
+  fraction=${level% *}
+  for trial in 1 2 3; do
+    seed="${level#* }$trial"
+    .venv/bin/python scripts/run_e06_transport.py "$seed" 10000 "$work_dir/e10-v1-s$seed" \
+      --image cowan-reines-e10:11.4.3 --cdcl2-mass-fraction "$fraction" || exit 1
+  done
+done
+.venv/bin/python scripts/summarize_e10_cadmium.py "$work_dir/results/e10-v1/aggregate.json" "$work_dir"/e10-v1-s*
+.venv/bin/python scripts/make_figures.py --batch-id e10-v1 --results-dir "$work_dir/results" --output-dir "$work_dir/figures"
+```
+
+`conditions.json` に質量比、溶液の密度、Cd/H 原子数比を記録する。溶液の密度は、水の分を 0.995 g/cm³ に固定して決めた仮定の値である。

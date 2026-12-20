@@ -209,8 +209,49 @@
     max-height: none;
 }
 
+/* Eight references on one slide: a little smaller than the theme's 0.75em. */
+.reveal .ref-list {
+    font-size: 0.68em;
+}
+
 /* Long URLs in the reference slides may break anywhere. */
 .reveal .ref-list a,
 .reveal .link-list a {
     overflow-wrap: anywhere;
+}
+
+/*********************************************
+ * A figure drawn at its displayed size by scripts/make_figures.py. The white
+ * margin matches .figure-crop, so plots keep their own ground on the paper.
+ *********************************************/
+
+.reveal .slides section img.figure-wide,
+.reveal .slides section .column-figure > img {
+    flex: 0 0 auto;
+    margin: 8px auto;
+    max-width: none;
+    max-height: none;
+    border: none;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 8px #FFFFFF, 0 0 0 9px var(--atlas-rule);
+}
+
+/* The 2 x 2 table of accepted and true pairs: equal outcome columns. */
+.reveal .confusion table td:not(:first-child),
+.reveal .confusion table th:not(:first-child) {
+    width: 38%;
+}
+
+/* A table that follows a sentence in the same box. */
+.reveal .results-box p + table {
+    margin-top: 14px;
+}
+
+/* Marker samples in a caption, in the colours of the plotted candidates. */
+.reveal .prompt-mark {
+    color: var(--talk-prompt);
+}
+
+.reveal .delayed-mark {
+    color: var(--talk-delayed);
 }
