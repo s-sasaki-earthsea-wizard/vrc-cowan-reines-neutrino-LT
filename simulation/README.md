@@ -143,6 +143,11 @@ Docker のバインドマウントを NAS（SMB）に直接向けると、削除
 `scripts/summarize_e07_ibd.py` が全表を検証して段階 1・段階 2 を集計し、`scripts/verify_e07_sqlite.py` が集計コードを通さずに SQLite で数え直す。
 集計は段階 2 の観測と真値を `data/raw/e07-v1/` に書く。NAS（SMB）への小さなファイルの書き込みは遅いので、`--stage-dir` で SSD に書いてから SHA-256 を照合して移す。
 
+追加の計算（`e07-cd113-v1`）では、`run_e07_transport.py --cd113-scale K` で Cd-113 の存在比を K 倍にし、増減した分を Cd-112 で埋める（`cowan_reines_ibd` の省略できる 5 番目の引数）。元素ごとの原子の数密度は天然の材料と同じにする。
+倍率を与えたときは、標的の材料の記録 `target_material.json`（密度、電子の密度、原子番号ごとの原子の数密度、放射長、平均励起エネルギー、Cd の同位体の存在比など）も書く。倍率を与えないとき、出力は変わらない。
+この計算は `cowan-reines-e07-cd113:11.4.3` のイメージで行い、既定の E05・E06・E10・E11・E12 と `e07-v1` の出力がバイト単位で一致することを先に確かめた。
+`scripts/summarize_e07_cd113.py` が事前の確認と段階 1 を集計し、`scripts/verify_e07_sqlite.py` が SQLite で数え直す（段階 2 がない合算も読む）。条件は [追加の計算の計画](../docs/e07_cd113_substitution_plan.md)、結果とコマンドは [追加の計算の結果](../docs/e07_cd113_substitution_results.md#検算と再現) を参照。
+
 ## E06 の同位体ごとの登録をやめた確認
 
 `run_e06_transport.py --target-composition natural` で、標的の Cd と Cl を天然組成の元素のまま登録する（既定は `isotopes`）。Geant4 11.4.3 の HP 捕獲の同位体選択の不具合を確かめるためだけのもので、正式試行には使わない。[E06 の結果の付録](../docs/e06_neutron_response_results.md#付録-同位体ごとの登録をやめた確認2026-12-21)

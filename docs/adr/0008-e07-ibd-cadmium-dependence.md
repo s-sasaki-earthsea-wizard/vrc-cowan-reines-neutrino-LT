@@ -1,9 +1,9 @@
 # ADR-0008: E07 で逆ベータ崩壊の事象を追跡し、Cd の量による時間差の変化を調べる
 
 - 日付: 2026-12-21
-- ステータス: Proposed（範囲と方法の決定。条件・事前の予想・判定は [E07 の計画](../e07_ibd_cadmium_plan.md) で固定し、正式試行 `e07-v1` の結果を [E07 の結果](../e07_ibd_cadmium_results.md) にまとめた。2026-12-21、[同位体の置き換えによる追加の計算](#追加の決定-cd-113-の数密度と標的の材料を分ける2026-12-21)を決定に加えた）
+- ステータス: Proposed（範囲と方法の決定。条件・事前の予想・判定は [E07 の計画](../e07_ibd_cadmium_plan.md) で固定し、正式試行 `e07-v1` の結果を [E07 の結果](../e07_ibd_cadmium_results.md) にまとめた。2026-12-21、[同位体の置き換えによる追加の計算](#追加の決定-cd-113-の数密度と標的の材料を分ける2026-12-21)を決定に加え、正式試行 `e07-cd113-v1` の結果を [追加の計算の結果](../e07_cd113_substitution_results.md) にまとめた）
 - 更新対象: [ADR-0007 の E07](0007-geant4-positron-scope.md)、[実装・数値実験計画の E07](../implementation_plan.md#5-数値実験計画)
-- 関連資料: [E07 の計画](../e07_ibd_cadmium_plan.md)、[E07 追加の計算の計画](../e07_cd113_substitution_plan.md)、[物理メモ §4 の Cd の量を変えた確認](../physics_notes.md#cd-の量を変えた確認)、[E10 の検証報告](../e10_cadmium_dependence_results.md)、[E09 の計画](../e09_correlated_background_plan.md)
+- 関連資料: [E07 の計画](../e07_ibd_cadmium_plan.md)、[E07 追加の計算の計画](../e07_cd113_substitution_plan.md)、[E07 追加の計算の結果](../e07_cd113_substitution_results.md)、[物理メモ §4 の Cd の量を変えた確認](../physics_notes.md#cd-の量を変えた確認)、[E10 の検証報告](../e10_cadmium_dependence_results.md)、[E09 の計画](../e09_correlated_background_plan.md)
 
 ## 背景
 
