@@ -7,8 +7,10 @@ natural level with the same material, although the electromagnetic inputs are th
 The four cells share their primaries, so event i of run k is the same inverse beta decay
 in every cell. For each event (main selection, its own 64 us interval) this records
 whether it has a prompt candidate, one in bin 0 (the bin of the positron) or one in a later
-bin, and the truth sources of the prompt candidates. Pairs of cells are compared with
-the paired count (events prompt in one cell only), whose sigma is sqrt(b + c) / n.
+bin, and the truth sources of the prompt candidates. It also selects each event again
+with the capture photon deposits removed and records whether bin 0 then has a prompt
+candidate. Pairs of cells are compared with the paired count (events prompt in one cell
+only), whose sigma is sqrt(b + c) / n.
 The runs of every cell are ordered by Python seed, and the cells must share the primaries
 file and the event count of each seed. The e07-v1 aggregate must be the one the
 e07-cd113-v1 summary used, and the input files must match the SHA-256 values in the
@@ -17,6 +19,7 @@ Usage: python scripts/diagnose_e07_cd113_prompt.py E07_AGGREGATE CD113_AGGREGATE
 """
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import math
@@ -32,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NATIVE_FILES = ("conditions.json", "inputs/primaries.csv", "primaries.csv", "fates.csv",
                 "capture_photons.csv", "deposits.csv", "captures.csv",
                 "annihilation_photons.csv", "flight_checks.csv", "transport.log")
-KINDS = ("any", "bin0", "later")
+KINDS = ("any", "bin0", "later", "bin0_without_capture")
 COMPARISONS = (("m010c005", "cd010"), ("m005c010", "cd005"), ("cd010", "cd005"),
                ("m010c005", "m005c010"), ("m010c005", "cd005"), ("cd010", "m005c010"))
 
@@ -42,9 +45,8 @@ def sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def event_flags(native: Path, seed: int) -> tuple[list[tuple[bool, bool, bool]], Counter]:
+def prompt_flags(run: ibd.NativeRun, seed: int) -> tuple[list[tuple[bool, bool, bool]], Counter]:
     """Per event: any prompt candidate, one in bin 0, one later; and their truth sources."""
-    run = ibd.read_native(native)
     binned = ibd._bin_events(run, None, ibd.STAGE1_DURATION_US)
     # Same hit IDs as the summarizer; the classification does not depend on them.
     ids = make_rng(seed, ibd.EXPERIMENT_ID, StreamId.HIT_ID_ASSIGNMENT).permutation(len(binned))
@@ -66,6 +68,18 @@ def event_flags(native: Path, seed: int) -> tuple[list[tuple[bool, bool, bool]],
         flags.append((bool(prompts), any(c.time_us == 0 for c in prompts),
                       any(c.time_us > 0 for c in prompts)))
     return flags, labels
+
+
+def event_flags(native: Path, seed: int) -> tuple[list[tuple[bool, ...]], Counter]:
+    """The flags of KINDS per event, and the truth sources of the prompt candidates."""
+    run = ibd.read_native(native)
+    flags, labels = prompt_flags(run, seed)
+    # The same events without the capture photon deposits. The hit IDs change with the
+    # number of hits, which does not matter for the classification.
+    without = dataclasses.replace(run, deposits=tuple(
+        tuple(d for d in deposits if d.source != "capture") for deposits in run.deposits))
+    bare, _ = prompt_flags(without, seed)
+    return [(*f, b[1]) for f, b in zip(flags, bare, strict=True)], labels
 
 
 def aligned(sources: dict, seeds: list[int]) -> dict:
@@ -142,8 +156,14 @@ def main() -> None:
         n = len(rows)
         flags[cell] = rows
         fractions = {kind: sum(r[j] for r in rows) / n for j, kind in enumerate(KINDS)}
+        bin0, bare = KINDS.index("bin0"), KINDS.index("bin0_without_capture")
         cells[cell] = {"events": n, "fractions": fractions,
-                       "prompt_candidates_by_origin": dict(sorted(labels.items()))}
+                       "prompt_candidates_by_origin": dict(sorted(labels.items())),
+                       # Events whose bin 0 prompt candidate needs the capture photon
+                       # deposits, and events it loses to them (over the 0.50 MeV cut).
+                       "bin0_capture_photons": {
+                           "gained": sum(r[bin0] and not r[bare] for r in rows),
+                           "lost": sum(r[bare] and not r[bin0] for r in rows)}}
 
     def git(*command):
         return subprocess.check_output(["git", *command], cwd=ROOT, text=True).strip()
@@ -152,7 +172,9 @@ def main() -> None:
         "experiment_id": "E07", "batch_id": cd113["batch_id"], "post_hoc": True,
         "description": "Stage 1 prompt candidates (main selection), compared event by event "
                        "across the four cells that share their primaries. Added after the "
-                       "formal run; not in the plan.",
+                       "formal run; not in the plan. bin0_without_capture selects bin 0 "
+                       "again without the capture photon deposits (added in the review of "
+                       "PR #33).",
         "aggregate_sha256": {"e07-v1": sha256(args.e07_aggregate),
                              "e07-cd113-v1": sha256(args.cd113_aggregate)},
         "provenance": {"git_commit": git("rev-parse", "HEAD"),
