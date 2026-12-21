@@ -4,7 +4,9 @@ Conditions, seeds, predictions and judgments are fixed in docs/e07_ibd_cadmium_p
 The raw root holds the primaries (e07-v1-primaries-s7SS), the transports
 (e07-v1-<level>-s<seed>) and the check runs. Stage 2 observations, truth, candidates
 and pairs are written next to them (e07-v1-on-<level>-s7SS, e07-v1-off-s75SS).
-Usage: python scripts/summarize_e07_ibd.py RAW_ROOT RESULTS_DIR
+Usage: python scripts/summarize_e07_ibd.py RAW_ROOT RESULTS_DIR [--stage-dir LOCAL_DIR]
+With --stage-dir, stage 2 files are written on local disk first and copied to the raw
+root after their SHA-256 is checked.
 """
 
 import argparse
@@ -16,6 +18,7 @@ import platform
 import shlex
 import subprocess
 import sys
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -381,6 +384,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("raw_root", type=Path)
     parser.add_argument("results", type=Path)
+    parser.add_argument("--stage-dir", type=Path, help="local directory for stage 2 files")
     args = parser.parse_args()
     raw_root, results = args.raw_root, args.results
     on_ids = [f"{BATCH}-on-{label}-s{700 + i}" for label, _, _ in LEVELS for i in RUNS]
@@ -391,7 +395,7 @@ def main() -> None:
     print("Checking the single-particle references and the pilot", flush=True)
     checks = single_particle_checks(raw_root)
     primaries = {i: read_times(raw_root / f"{BATCH}-primaries-s{700 + i}") for i in RUNS}
-    with tempfile.TemporaryDirectory(prefix=".e07-", dir=raw_root) as temp:
+    with tempfile.TemporaryDirectory(prefix=".e07-", dir=args.stage_dir or raw_root) as temp:
         stage = Path(temp)
         records = {label: [] for label, _, _ in LEVELS}
         for label, cdcl2, prefix in LEVELS:
@@ -472,8 +476,18 @@ def main() -> None:
             "off_runs": off,
             "provenance": source,
         })
+        recorded = {f"{BATCH}-on-{label}-s{r['python_seed']}": r["stage2_on"]["raw_sha256"]
+                    for label, rs in records.items() for r in rs}
+        recorded |= {f"{BATCH}-off-s{r['seed']}": r["raw_sha256"] for r in off}
         for run_id in on_ids + off_ids:
-            (stage / run_id).rename(raw_root / run_id)
+            if args.stage_dir is None:
+                (stage / run_id).rename(raw_root / run_id)
+                continue
+            # Copy under a hidden name, check every file, then expose it.
+            hidden = raw_root / f".{run_id}"
+            shutil.copytree(stage / run_id, hidden)
+            ibd.require(raw_manifest(hidden) == recorded[run_id], f"Copy of {run_id} differs")
+            hidden.rename(raw_root / run_id)
         results_stage.rename(results)
     print(f"Saved {results / 'aggregate.json'}", flush=True)
     for name, item in judgments.items():
