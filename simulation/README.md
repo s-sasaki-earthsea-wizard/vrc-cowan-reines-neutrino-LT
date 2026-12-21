@@ -146,7 +146,7 @@ Docker のバインドマウントを NAS（SMB）に直接向けると、削除
 追加の計算（`e07-cd113-v1`）では、`run_e07_transport.py --cd113-scale K` で Cd-113 の存在比を K 倍にし、増減した分を Cd-112 で埋める（`cowan_reines_ibd` の省略できる 5 番目の引数）。元素ごとの原子の数密度は天然の材料と同じにする。
 倍率を与えたときは、標的の材料の記録 `target_material.json`（密度、電子の密度、原子番号ごとの原子の数密度、放射長、平均励起エネルギー、Cd の同位体の存在比など）も書く。倍率を与えないとき、出力は変わらない。
 この計算は `cowan-reines-e07-cd113:11.4.3` のイメージで行い、既定の E05・E06・E10・E11・E12 と `e07-v1` の出力がバイト単位で一致することを先に確かめた。
-`scripts/summarize_e07_cd113.py` が事前の確認と段階 1 を集計し、`scripts/verify_e07_sqlite.py` が SQLite で数え直す（段階 2 がない合算も読む）。条件は [追加の計算の計画](../docs/e07_cd113_substitution_plan.md)、結果とコマンドは [追加の計算の結果](../docs/e07_cd113_substitution_results.md#検算と再現) を参照。
+`scripts/summarize_e07_cd113.py` が事前の確認と段階 1 を集計し、`scripts/verify_e07_sqlite.py` が SQLite で数え直す（バッチの計画にある段階だけを求め、`e07-cd113-v1` は段階 1 だけ）。条件は [追加の計算の計画](../docs/e07_cd113_substitution_plan.md)、結果とコマンドは [追加の計算の結果](../docs/e07_cd113_substitution_results.md#検算と再現) を参照。
 
 ## E06 の同位体ごとの登録をやめた確認
 
