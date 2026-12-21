@@ -1,0 +1,550 @@
+{
+  "aggregate_sha256": "d0752b83fb42b1d4eacd6fc52b314679924fa597f0ac1a8f1bda10eba82d3560",
+  "batch_id": "e07-v1",
+  "description": "Stage 1 delayed-type candidates (main selection) by bin and truth source. Added after the formal run; not in the plan.",
+  "experiment_id": "E07",
+  "levels": {
+    "cd0": {
+      "delayed_candidates": {
+        "bin0:positron": 708,
+        "bin0:positron+capture": 6,
+        "bin0:positron+neutron": 527,
+        "later:neutron+capture": 16
+      },
+      "delayed_events": {
+        "any": 1257,
+        "bin0_only": 1241,
+        "later_only": 16
+      },
+      "events": 100117,
+      "runs": {
+        "e07-v1-cd0-s107001": {
+          "delayed_candidates": {
+            "bin0:positron": 80,
+            "bin0:positron+neutron": 36,
+            "later:neutron+capture": 1
+          },
+          "delayed_events": {
+            "any": 117,
+            "bin0_only": 116,
+            "later_only": 1
+          },
+          "events": 10071
+        },
+        "e07-v1-cd0-s107002": {
+          "delayed_candidates": {
+            "bin0:positron": 68,
+            "bin0:positron+neutron": 53,
+            "later:neutron+capture": 3
+          },
+          "delayed_events": {
+            "any": 124,
+            "bin0_only": 121,
+            "later_only": 3
+          },
+          "events": 9805
+        },
+        "e07-v1-cd0-s107003": {
+          "delayed_candidates": {
+            "bin0:positron": 66,
+            "bin0:positron+neutron": 55,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 123,
+            "bin0_only": 121,
+            "later_only": 2
+          },
+          "events": 9961
+        },
+        "e07-v1-cd0-s107004": {
+          "delayed_candidates": {
+            "bin0:positron": 80,
+            "bin0:positron+neutron": 54,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 136,
+            "bin0_only": 134,
+            "later_only": 2
+          },
+          "events": 9824
+        },
+        "e07-v1-cd0-s107005": {
+          "delayed_candidates": {
+            "bin0:positron": 57,
+            "bin0:positron+neutron": 50,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 109,
+            "bin0_only": 107,
+            "later_only": 2
+          },
+          "events": 9996
+        },
+        "e07-v1-cd0-s107006": {
+          "delayed_candidates": {
+            "bin0:positron": 71,
+            "bin0:positron+capture": 2,
+            "bin0:positron+neutron": 56
+          },
+          "delayed_events": {
+            "any": 129,
+            "bin0_only": 129
+          },
+          "events": 10127
+        },
+        "e07-v1-cd0-s107007": {
+          "delayed_candidates": {
+            "bin0:positron": 75,
+            "bin0:positron+capture": 2,
+            "bin0:positron+neutron": 66,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 145,
+            "bin0_only": 143,
+            "later_only": 2
+          },
+          "events": 10104
+        },
+        "e07-v1-cd0-s107008": {
+          "delayed_candidates": {
+            "bin0:positron": 70,
+            "bin0:positron+neutron": 55
+          },
+          "delayed_events": {
+            "any": 125,
+            "bin0_only": 125
+          },
+          "events": 9948
+        },
+        "e07-v1-cd0-s107009": {
+          "delayed_candidates": {
+            "bin0:positron": 71,
+            "bin0:positron+capture": 2,
+            "bin0:positron+neutron": 50,
+            "later:neutron+capture": 1
+          },
+          "delayed_events": {
+            "any": 124,
+            "bin0_only": 123,
+            "later_only": 1
+          },
+          "events": 10141
+        },
+        "e07-v1-cd0-s107010": {
+          "delayed_candidates": {
+            "bin0:positron": 70,
+            "bin0:positron+neutron": 52,
+            "later:neutron+capture": 3
+          },
+          "delayed_events": {
+            "any": 125,
+            "bin0_only": 122,
+            "later_only": 3
+          },
+          "events": 10140
+        }
+      }
+    },
+    "cd005": {
+      "delayed_candidates": {
+        "bin0:capture": 5,
+        "bin0:positron": 508,
+        "bin0:positron+capture": 120,
+        "bin0:positron+neutron": 404,
+        "bin0:positron+neutron+capture": 8,
+        "later:capture": 32117,
+        "later:neutron+capture": 15
+      },
+      "delayed_events": {
+        "any": 32880,
+        "bin0_only": 756,
+        "both": 289,
+        "later_only": 31835
+      },
+      "events": 100117,
+      "runs": {
+        "e07-v1-cd005-s107101": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 44,
+            "bin0:positron+capture": 9,
+            "bin0:positron+neutron": 36,
+            "bin0:positron+neutron+capture": 2,
+            "later:capture": 3194,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 3262,
+            "bin0_only": 66,
+            "both": 26,
+            "later_only": 3170
+          },
+          "events": 10071
+        },
+        "e07-v1-cd005-s107102": {
+          "delayed_candidates": {
+            "bin0:positron": 51,
+            "bin0:positron+capture": 14,
+            "bin0:positron+neutron": 39,
+            "bin0:positron+neutron+capture": 1,
+            "later:capture": 3131,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 3216,
+            "bin0_only": 83,
+            "both": 22,
+            "later_only": 3111
+          },
+          "events": 9805
+        },
+        "e07-v1-cd005-s107103": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 69,
+            "bin0:positron+capture": 11,
+            "bin0:positron+neutron": 42,
+            "later:capture": 3166,
+            "later:neutron+capture": 1
+          },
+          "delayed_events": {
+            "any": 3253,
+            "bin0_only": 87,
+            "both": 36,
+            "later_only": 3130
+          },
+          "events": 9961
+        },
+        "e07-v1-cd005-s107104": {
+          "delayed_candidates": {
+            "bin0:positron": 46,
+            "bin0:positron+capture": 16,
+            "bin0:positron+neutron": 50,
+            "later:capture": 3238,
+            "later:neutron+capture": 1
+          },
+          "delayed_events": {
+            "any": 3318,
+            "bin0_only": 80,
+            "both": 32,
+            "later_only": 3206
+          },
+          "events": 9824
+        },
+        "e07-v1-cd005-s107105": {
+          "delayed_candidates": {
+            "bin0:positron": 45,
+            "bin0:positron+capture": 8,
+            "bin0:positron+neutron": 43,
+            "bin0:positron+neutron+capture": 2,
+            "later:capture": 3230,
+            "later:neutron+capture": 1
+          },
+          "delayed_events": {
+            "any": 3301,
+            "bin0_only": 71,
+            "both": 27,
+            "later_only": 3203
+          },
+          "events": 9996
+        },
+        "e07-v1-cd005-s107106": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 48,
+            "bin0:positron+capture": 7,
+            "bin0:positron+neutron": 40,
+            "later:capture": 3298
+          },
+          "delayed_events": {
+            "any": 3361,
+            "bin0_only": 66,
+            "both": 30,
+            "later_only": 3265
+          },
+          "events": 10127
+        },
+        "e07-v1-cd005-s107107": {
+          "delayed_candidates": {
+            "bin0:positron": 50,
+            "bin0:positron+capture": 12,
+            "bin0:positron+neutron": 54,
+            "bin0:positron+neutron+capture": 1,
+            "later:capture": 3242,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 3324,
+            "bin0_only": 80,
+            "both": 37,
+            "later_only": 3207
+          },
+          "events": 10104
+        },
+        "e07-v1-cd005-s107108": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 42,
+            "bin0:positron+capture": 14,
+            "bin0:positron+neutron": 32,
+            "bin0:positron+neutron+capture": 1,
+            "later:capture": 3193,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 3258,
+            "bin0_only": 65,
+            "both": 25,
+            "later_only": 3168
+          },
+          "events": 9948
+        },
+        "e07-v1-cd005-s107109": {
+          "delayed_candidates": {
+            "bin0:positron": 60,
+            "bin0:positron+capture": 14,
+            "bin0:positron+neutron": 21,
+            "later:capture": 3210,
+            "later:neutron+capture": 1
+          },
+          "delayed_events": {
+            "any": 3277,
+            "bin0_only": 66,
+            "both": 29,
+            "later_only": 3182
+          },
+          "events": 10141
+        },
+        "e07-v1-cd005-s107110": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 53,
+            "bin0:positron+capture": 15,
+            "bin0:positron+neutron": 47,
+            "bin0:positron+neutron+capture": 1,
+            "later:capture": 3215,
+            "later:neutron+capture": 3
+          },
+          "delayed_events": {
+            "any": 3310,
+            "bin0_only": 92,
+            "both": 25,
+            "later_only": 3193
+          },
+          "events": 10140
+        }
+      }
+    },
+    "cd010": {
+      "delayed_candidates": {
+        "bin0:capture": 13,
+        "bin0:neutron+capture": 1,
+        "bin0:positron": 431,
+        "bin0:positron+capture": 237,
+        "bin0:positron+neutron": 317,
+        "bin0:positron+neutron+capture": 15,
+        "later:capture": 31183,
+        "later:neutron+capture": 24
+      },
+      "delayed_events": {
+        "any": 31994,
+        "bin0_only": 794,
+        "both": 220,
+        "later_only": 30980
+      },
+      "events": 100117,
+      "runs": {
+        "e07-v1-cd010-s107201": {
+          "delayed_candidates": {
+            "bin0:capture": 2,
+            "bin0:positron": 44,
+            "bin0:positron+capture": 21,
+            "bin0:positron+neutron": 34,
+            "bin0:positron+neutron+capture": 1,
+            "later:capture": 3139,
+            "later:neutron+capture": 3
+          },
+          "delayed_events": {
+            "any": 3221,
+            "bin0_only": 80,
+            "both": 22,
+            "later_only": 3119
+          },
+          "events": 10071
+        },
+        "e07-v1-cd010-s107202": {
+          "delayed_candidates": {
+            "bin0:positron": 45,
+            "bin0:positron+capture": 21,
+            "bin0:positron+neutron": 29,
+            "bin0:positron+neutron+capture": 2,
+            "later:capture": 3025,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 3104,
+            "bin0_only": 77,
+            "both": 20,
+            "later_only": 3007
+          },
+          "events": 9805
+        },
+        "e07-v1-cd010-s107203": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 38,
+            "bin0:positron+capture": 29,
+            "bin0:positron+neutron": 40,
+            "bin0:positron+neutron+capture": 2,
+            "later:capture": 3111,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 3193,
+            "bin0_only": 81,
+            "both": 29,
+            "later_only": 3083
+          },
+          "events": 9961
+        },
+        "e07-v1-cd010-s107204": {
+          "delayed_candidates": {
+            "bin0:capture": 2,
+            "bin0:positron": 33,
+            "bin0:positron+capture": 27,
+            "bin0:positron+neutron": 31,
+            "later:capture": 3112,
+            "later:neutron+capture": 1
+          },
+          "delayed_events": {
+            "any": 3186,
+            "bin0_only": 73,
+            "both": 20,
+            "later_only": 3093
+          },
+          "events": 9824
+        },
+        "e07-v1-cd010-s107205": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 45,
+            "bin0:positron+capture": 22,
+            "bin0:positron+neutron": 23,
+            "bin0:positron+neutron+capture": 1,
+            "later:capture": 3112,
+            "later:neutron+capture": 5
+          },
+          "delayed_events": {
+            "any": 3182,
+            "bin0_only": 66,
+            "both": 26,
+            "later_only": 3090
+          },
+          "events": 9996
+        },
+        "e07-v1-cd010-s107206": {
+          "delayed_candidates": {
+            "bin0:capture": 2,
+            "bin0:positron": 44,
+            "bin0:positron+capture": 21,
+            "bin0:positron+neutron": 33,
+            "bin0:positron+neutron+capture": 1,
+            "later:capture": 3106,
+            "later:neutron+capture": 1
+          },
+          "delayed_events": {
+            "any": 3180,
+            "bin0_only": 73,
+            "both": 28,
+            "later_only": 3079
+          },
+          "events": 10127
+        },
+        "e07-v1-cd010-s107207": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 54,
+            "bin0:positron+capture": 38,
+            "bin0:positron+neutron": 32,
+            "bin0:positron+neutron+capture": 3,
+            "later:capture": 3164
+          },
+          "delayed_events": {
+            "any": 3268,
+            "bin0_only": 107,
+            "both": 21,
+            "later_only": 3140
+          },
+          "events": 10104
+        },
+        "e07-v1-cd010-s107208": {
+          "delayed_candidates": {
+            "bin0:capture": 1,
+            "bin0:positron": 40,
+            "bin0:positron+capture": 19,
+            "bin0:positron+neutron": 30,
+            "bin0:positron+neutron+capture": 1,
+            "later:capture": 3093,
+            "later:neutron+capture": 5
+          },
+          "delayed_events": {
+            "any": 3172,
+            "bin0_only": 74,
+            "both": 17,
+            "later_only": 3081
+          },
+          "events": 9948
+        },
+        "e07-v1-cd010-s107209": {
+          "delayed_candidates": {
+            "bin0:capture": 3,
+            "bin0:neutron+capture": 1,
+            "bin0:positron": 40,
+            "bin0:positron+capture": 25,
+            "bin0:positron+neutron": 30,
+            "bin0:positron+neutron+capture": 2,
+            "later:capture": 3127,
+            "later:neutron+capture": 2
+          },
+          "delayed_events": {
+            "any": 3210,
+            "bin0_only": 81,
+            "both": 20,
+            "later_only": 3109
+          },
+          "events": 10141
+        },
+        "e07-v1-cd010-s107210": {
+          "delayed_candidates": {
+            "bin0:positron": 48,
+            "bin0:positron+capture": 14,
+            "bin0:positron+neutron": 35,
+            "bin0:positron+neutron+capture": 2,
+            "later:capture": 3194,
+            "later:neutron+capture": 3
+          },
+          "delayed_events": {
+            "any": 3278,
+            "bin0_only": 82,
+            "both": 17,
+            "later_only": 3179
+          },
+          "events": 10140
+        }
+      }
+    }
+  },
+  "post_hoc": true,
+  "provenance": {
+    "git_commit": "3597ab54052382b77bee54ee0c6dc054a33ef6f6",
+    "git_dirty": false,
+    "source_sha256": {
+      "scripts/diagnose_e07_delayed_origin.py": "be43b99b834cca89dea0fb79bec6c5e23b5b27e6cf37fe6eaa0d7dede3a60a18",
+      "simulation/pylogic/src/cowan_reines/ibd_response.py": "810ec96e7807edf09278eadabdc6731d0d5c859d6ddb6bc76dca88ca4b8d61bf"
+    }
+  }
+}

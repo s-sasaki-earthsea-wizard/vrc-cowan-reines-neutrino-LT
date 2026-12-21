@@ -77,9 +77,13 @@ F3〜F7b は題を持つ 16:9 の図で、スライド全面に出す。
 | [on_off_subtraction](../slides-jp/assets/images/on_off_subtraction.svg) | e09-v1 | 偶発を見積もって引いた ON − OFF から本物の対を引いた残り、誤差棒 ±3σ、炉連動の対の真値 |
 | [external_neutron_shield](../slides-jp/assets/images/external_neutron_shield.svg) | e11-v1 | 遅延型の候補を含むイベントの割合（対数目盛、Wilson 95% 区間、0 件は上限） |
 | [muon_veto](../slides-jp/assets/images/muon_veto.svg) | e12-v1 | I・II が同時のミューオンの、エネルギーの条件 × 3 槽目の veto の 2×2 |
+| [ibd_delay_cadmium](../slides-jp/assets/images/ibd_delay_cadmium.svg) | e07-v1 の段階 1 | Cd/H 0.005・0.010 で受理した対の Δt の分布（0.5 µs ごと、生成した事象に対する割合）と 0.75〜7 µs の平均 $m_1$ |
+| [ibd_cadmium_ratios](../slides-jp/assets/images/ibd_cadmium_ratios.svg) | e07-v1 の段階 1 | Cd/H 0.010 / 0.005 の比（即発・遅延の候補、0.75〜7 µs の Cd 捕獲、2 つの範囲の対）、誤差棒 ±3σ |
 
-2026-12-21 に、E09・E11・E12 の 5 点（上の表の最後の 5 行）を加えた。スライドへの配置はまだしていない。
+2026-12-21 に、E09・E11・E12 の 5 点（上の表の最後から 3〜7 行目）を加えた。スライドへの配置はまだしていない。
+同日、E07 の 2 点（最後の 2 行）を加えた。E07 は発表とは別の確認なので、スライドには配置していない（入れるかは未定）。
 2 型色覚の模擬（Machado ほか 2009 の行列）で、青緑と灰の色差が小さかったので（CIE76 の ΔE ≈ 7）、E09 の図では灰の代わりに濃い紺（`INK`）を使った（ΔE ≈ 29）。線種・記号・直接のラベルでも区別している。
+E07 の比の図でも同じ理由で灰をやめ、即発・遅延を `INK`、Cd 捕獲を青緑、対を濃い橙にした（同じ模擬で ΔE ≥ 29）。Δt の図の 2 色の橙は ΔE ≥ 36 で、線種（実線・破線）と直接のラベルでも区別している。
 
 ### 窓の選び方と F1
 

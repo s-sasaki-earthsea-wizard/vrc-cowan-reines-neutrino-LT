@@ -6,7 +6,7 @@ Python の理想化ロジックと Geant4 の検出器応答シミュレーシ�
 スライド本体は [reveal.js](https://github.com/hakimel/reveal.js) で構成し、
 [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template) をベースにしている。
 
-**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・共通 v1 データの読み戻しを実装・検証済み。Python 優先版（30 分）のスライドの下書きを作成済み（史実の一部の確認と通しリハーサルは未実施）。Geant4 の陽電子即発応答（E05）、中性子捕獲（E06）、Cd の量への依存（E10）も検証し、E05 と E10 をスライドの本編に入れた。遅延同時計測だけでは除けない背景として、相関背景と原子炉 ON/OFF の差引き（E09、Python）、外から来た中性子と遮蔽（E11）、宇宙線ミューオンと 3 槽目の veto（E12）を調べ、図を生成済み（スライドへの配置は未実施）。**
+**現状: 物理・数値モデルと共通データ契約を設計済み。Python の共通型・信号／背景生成器・観測候補選別器・表示専用の模式波形を実装し、生成から遅延同時計測まで結合検証済み。真値による評価・計数・遅延分布も実装・結合検証済み。E01〜E04 の正式数値実験（3 seed・6窓）を実行し、事前判定を満たす結果と発表用の F3〜F6 を生成済み。汎用 CLI・共通 v1 データの読み戻しを実装・検証済み。Python 優先版（30 分）のスライドの下書きを作成済み（史実の一部の確認と通しリハーサルは未実施）。Geant4 の陽電子即発応答（E05）、中性子捕獲（E06）、Cd の量への依存（E10）も検証し、E05 と E10 をスライドの本編に入れた。遅延同時計測だけでは除けない背景として、相関背景と原子炉 ON/OFF の差引き（E09、Python）、外から来た中性子と遮蔽（E11）、宇宙線ミューオンと 3 槽目の veto（E12）を調べ、図を生成済み（スライドへの配置は未実施）。逆ベータ崩壊の陽電子と中性子を同じ事象で追跡し、Cd の量を当時の 3 水準に変える確認（E07）も行った（スライドには入れていない）。**
 
 実装・数値実験の優先順位、依存関係、マイルストーンについては [実装・数値実験計画（案）](docs/implementation_plan.md) を参照。
 
@@ -55,6 +55,7 @@ TODO — 発表の切り口、聞きどころを議論してから書く。
 E05 の成立割合・物理検算・発表図は [陽電子の即発応答の結果](docs/e05_positron_response_results.md) に記録した。
 E06 では捕獲時刻・核種・検出槽への付与を記録した。[中性子の捕獲と遅延応答の結果](docs/e06_neutron_response_results.md)
 E10 では標的の Cd の量だけを変え、遅延信号の数と時刻の変化を調べた。[Cd の量と遅延時間の結果](docs/e10_cadmium_dependence_results.md)
+E07 では逆ベータ崩壊の陽電子と中性子を同じ事象で追跡し、Cd/H を 0、0.005、0.010 に変えて、時間差の分布と対の数を調べた。[逆ベータ崩壊と Cd の量の結果](docs/e07_ibd_cadmium_results.md)
 E09 では信号と同じ遅延の相関背景を足し、純度の上限と原子炉 ON − OFF の差引きで残るものを調べた。[相関背景と ON/OFF の差引きの結果](docs/e09_correlated_background_results.md)
 E11 では外から入る中性子が遅延信号に見えるものを作ることと、水素を含む遮蔽による減衰を調べた。[外から入る中性子と遮蔽の結果](docs/e11_external_neutron_shield_results.md)
 E12 では突き抜ける宇宙線ミューオンの偽の候補が、エネルギーの条件と 3 槽目の veto でどれだけ残るかを調べた。[宇宙線ミューオンと veto の結果](docs/e12_cosmic_muon_veto_results.md)
@@ -126,7 +127,7 @@ make geant4-build
 ```bash
 .venv/bin/python -u scripts/run_formal_experiments.py --data-dir /tmp/cowan-reproduce
 .venv/bin/python scripts/make_figures.py
-# Other figures: --batch-id e05-v1, e06-v1, e10-v1, e11-v1 or e12-v1 (Geant4), e09-v1 (Python)
+# Other figures: --batch-id e05-v1, e06-v1, e07-v1, e10-v1, e11-v1 or e12-v1 (Geant4), e09-v1 (Python)
 ```
 
 図の再生成は保存済みの正式集計を読むだけで、生データは不要。詳細は M2-03 / M2-04 の記録を参照。

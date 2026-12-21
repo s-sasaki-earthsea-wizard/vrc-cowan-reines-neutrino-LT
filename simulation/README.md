@@ -133,6 +133,16 @@ PY
 
 Docker のバインドマウントを NAS（SMB）に直接向けると、削除できない一時ファイルが残ることがあった。輸送は SSD の作業領域で行い、全ファイルの SHA-256 を照合してから NAS へコピーする。
 
+## E07 を再現する
+
+逆ベータ崩壊（E07）は、別のプログラム `cowan_reines_ibd` で輸送する。一次粒子は Python（`scripts/make_e07_primaries.py`）で作った CSV を読むだけで、検出器と world は E05・E06・E10 と同じ（一辺 2,000 mm）。
+条件・事前の予想は [E07 の計画](../docs/e07_ibd_cadmium_plan.md)、結果と正式試行のコマンドは [E07 の結果](../docs/e07_ibd_cadmium_results.md#検算と再現) を参照。
+新しいイメージ（`cowan-reines-e07:11.4.3`）でも、E05・E06・E10・E11・E12 の既定の出力が保存済みのものとバイト単位で一致することを先に確かめた。
+
+輸送の出力は `primaries.csv`（読んだ一次粒子の写し）、`fates.csv`（一次粒子の終わり方）、`captures.csv`（すべての中性子捕獲）、`capture_photons.csv`（捕獲光子）、`annihilation_photons.csv`（陽電子の消滅光子）、`deposits.csv`（槽への付与。時刻、由来、捕獲光子の track ID を持つ）、`flight_checks.csv`（飛行中の消滅の保存則の残差）と `conditions.json`。
+`scripts/summarize_e07_ibd.py` が全表を検証して段階 1・段階 2 を集計し、`scripts/verify_e07_sqlite.py` が集計コードを通さずに SQLite で数え直す。
+集計は段階 2 の観測と真値を `data/raw/e07-v1/` に書く。NAS（SMB）への小さなファイルの書き込みは遅いので、`--stage-dir` で SSD に書いてから SHA-256 を照合して移す。
+
 ## E06 の同位体ごとの登録をやめた確認
 
 `run_e06_transport.py --target-composition natural` で、標的の Cd と Cl を天然組成の元素のまま登録する（既定は `isotopes`）。Geant4 11.4.3 の HP 捕獲の同位体選択の不具合を確かめるためだけのもので、正式試行には使わない。[E06 の結果の付録](../docs/e06_neutron_response_results.md#付録-同位体ごとの登録をやめた確認2026-12-21)
