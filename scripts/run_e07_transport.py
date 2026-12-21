@@ -2,7 +2,9 @@
 
 The primaries come from scripts/make_e07_primaries.py. The output directory gets the
 native tables, conditions.json, the transport log, the build provenance and a copy of the
-primaries and their metadata.
+primaries and their metadata. With --cd113-scale, the transport also writes
+target_material.json and moves Cd-113 abundance to or from Cd-112 at fixed atom number
+densities (docs/e07_cd113_substitution_plan.md).
 """
 
 import argparse
@@ -21,10 +23,13 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(seed: int, primaries: Path, output: Path, image: str, cdcl2_mass_fraction: float) -> None:
+def run(seed: int, primaries: Path, output: Path, image: str, cdcl2_mass_fraction: float,
+        cd113_scale: float | None = None) -> None:
     """Publish only a completed transport with its inputs and image provenance."""
     if not 1 <= seed <= 2**31 - 1:
         raise ValueError("Seed must be a positive 32-bit integer")
+    if cd113_scale is not None and not cd113_scale >= 0:
+        raise ValueError("The Cd-113 scale must be nonnegative")
     if output.exists():
         raise FileExistsError(output)
     metadata = json.loads((primaries / "primaries.json").read_text())
@@ -41,6 +46,8 @@ def run(seed: int, primaries: Path, output: Path, image: str, cdcl2_mass_fractio
         shutil.copytree(primaries, inputs)
         native_args = ["cowan_reines_ibd", str(seed), "/data/inputs/primaries.csv", "/data/native",
                        repr(cdcl2_mass_fraction)]
+        if cd113_scale is not None:
+            native_args.append(repr(cd113_scale))
         cmd = [
             "docker", "run", "--rm", "--network", "none",
             "--mount", f"type=bind,src={stage},dst=/data", "--entrypoint", "sh",
@@ -59,6 +66,10 @@ def run(seed: int, primaries: Path, output: Path, image: str, cdcl2_mass_fractio
             raise ValueError("Transport completion manifest mismatch")
         if conditions["cdcl2_mass_fraction"] != cdcl2_mass_fraction:
             raise ValueError("Transport used an unexpected CdCl2 mass fraction")
+        if conditions.get("cd113_scale", 1.0) != (1.0 if cd113_scale is None else cd113_scale):
+            raise ValueError("Transport used an unexpected Cd-113 scale")
+        if (native / "target_material.json").exists() != (cd113_scale is not None):
+            raise ValueError("The target material record does not match the arguments")
         log.rename(native / log.name)
         inputs.rename(native / "inputs")
         execution = {
@@ -72,7 +83,8 @@ def run(seed: int, primaries: Path, output: Path, image: str, cdcl2_mass_fractio
         (native / "execution.json").write_text(json.dumps(execution, indent=2) + "\n")
         output.mkdir()
         native.replace(output)
-    print(f"Completed {metadata['count']} events, seed {seed}, CdCl2 {cdcl2_mass_fraction}, "
+    scale = "" if cd113_scale is None else f", Cd-113 x{cd113_scale}"
+    print(f"Completed {metadata['count']} events, seed {seed}, CdCl2 {cdcl2_mass_fraction}{scale}, "
           f"in {execution['elapsed_s']:.1f} s: {output}")
 
 
@@ -83,5 +95,8 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="new directory")
     parser.add_argument("cdcl2_mass_fraction", type=float)
     parser.add_argument("--image", default="cowan-reines-e07:11.4.3")
+    parser.add_argument("--cd113-scale", type=float,
+                        help="factor on the Cd-113 abundance, taken from or given to Cd-112")
     args = parser.parse_args()
-    run(args.seed, args.primaries, args.output, args.image, args.cdcl2_mass_fraction)
+    run(args.seed, args.primaries, args.output, args.image, args.cdcl2_mass_fraction,
+        args.cd113_scale)

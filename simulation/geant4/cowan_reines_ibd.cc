@@ -8,10 +8,15 @@
 #include "G4DynamicParticle.hh"
 #include "G4EmParameters.hh"
 #include "G4EmProcessSubType.hh"
+#include "G4Element.hh"
 #include "G4Event.hh"
 #include "G4Gamma.hh"
 #include "G4HadronicProcess.hh"
 #include "G4HadronicProcessType.hh"
+#include "G4IonisParamMat.hh"
+#include "G4Isotope.hh"
+#include "G4Material.hh"
+#include "G4NistManager.hh"
 #include "G4Navigator.hh"
 #include "G4Neutron.hh"
 #include "G4PhysicalConstants.hh"
@@ -38,6 +43,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <map>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -446,18 +452,106 @@ void WriteProcesses(std::ostream& out, const G4ParticleDefinition* particle) {
   out << ']';
 }
 
-void WriteConditions(const std::filesystem::path& path, int seed, int count, double salt) {
+const G4Material& TargetMaterial() {
+  auto material = G4Material::GetMaterial("CdCl2Solution", false);
+  if (!material) throw std::runtime_error("The target material was not built");
+  return *material;
+}
+
+int SingleIsotope(const G4Element& element) {
+  return element.GetNumberOfIsotopes() == 1 ? (*element.GetIsotopeVector())[0]->GetN() : 0;
+}
+
+// Atoms per volume of the target, summed by atomic number.
+std::map<int, double> AtomsByZ(const G4Material& material) {
+  std::map<int, double> atoms;
+  const auto density = material.GetVecNbOfAtomsPerVolume();
+  for (std::size_t i = 0; i < material.GetNumberOfElements(); ++i) {
+    atoms[static_cast<int>(material.GetElement(i)->GetZ())] += density[i];
+  }
+  return atoms;
+}
+
+double IsotopeAtoms(const G4Material& material, int z, int nucleons) {
+  double atoms = 0;
+  const auto density = material.GetVecNbOfAtomsPerVolume();
+  for (std::size_t i = 0; i < material.GetNumberOfElements(); ++i) {
+    const auto element = material.GetElement(i);
+    if (static_cast<int>(element->GetZ()) == z && SingleIsotope(*element) == nucleons) atoms += density[i];
+  }
+  return atoms;
+}
+
+// Written only when CD113_SCALE is given: the target as the electromagnetic and the neutron
+// processes see it, to compare a substituted target with its natural material.
+void WriteTargetMaterial(const std::filesystem::path& path, double salt, double scale) {
+  const auto& material = TargetMaterial();
+  const auto composition = DetectorConstruction::Salt(salt, scale);
+  const auto byZ = AtomsByZ(material);
+  std::ofstream out;
+  out.exceptions(std::ios::failbit | std::ios::badbit);
+  out.open(path);
+  out << std::setprecision(17) << "{\n  \"cd113_scale\": " << scale
+      << ",\n  \"cdcl2_mass_fraction_natural\": " << salt
+      << ",\n  \"cdcl2_mass_fraction\": " << composition.saltMassFraction
+      << ",\n  \"density_g_cm3\": " << material.GetDensity() / (g / cm3)
+      << ",\n  \"electron_density_per_cm3\": " << material.GetElectronDensity() * cm3
+      << ",\n  \"total_atom_density_per_cm3\": " << material.GetTotNbOfAtomsPerVolume() * cm3
+      << ",\n  \"radiation_length_mm\": " << material.GetRadlen() / mm
+      << ",\n  \"nuclear_interaction_length_mm\": " << material.GetNuclearInterLength() / mm
+      << ",\n  \"mean_excitation_energy_ev\": " << material.GetIonisation()->GetMeanExcitationEnergy() / eV
+      << ",\n  \"atoms_per_cm3_by_z\": {";
+  bool first = true;
+  for (const auto& [z, atoms] : byZ) {
+    out << (first ? "" : ", ") << '"' << z << "\": " << atoms * cm3;
+    first = false;
+  }
+  const double hydrogen = byZ.count(1) ? byZ.at(1) : 0;
+  out << "},\n  \"cd_per_h\": " << (byZ.count(48) ? byZ.at(48) : 0) / hydrogen
+      << ",\n  \"cd113_per_h\": " << IsotopeAtoms(material, 48, 113) / hydrogen
+      << ",\n  \"cadmium_abundances\": {";
+  const auto& isotopes = *G4NistManager::Instance()->FindOrBuildElement("Cd")->GetIsotopeVector();
+  for (std::size_t i = 0; i < isotopes.size(); ++i) {
+    out << (i ? ", " : "") << '"' << isotopes[i]->GetN() << "\": " << composition.cadmiumAbundances[i];
+  }
+  out << "},\n  \"components\": [";
+  const auto density = material.GetVecNbOfAtomsPerVolume();
+  for (std::size_t i = 0; i < material.GetNumberOfElements(); ++i) {
+    const auto element = material.GetElement(i);
+    out << (i ? ",\n    " : "\n    ") << "{\"name\": " << std::quoted(element->GetName())
+        << ", \"z\": " << static_cast<int>(element->GetZ()) << ", \"n\": " << SingleIsotope(*element)
+        << ", \"a_g_per_mole\": " << element->GetA() / (g / mole)
+        << ", \"mass_fraction\": " << material.GetFractionVector()[i]
+        << ", \"atoms_per_cm3\": " << density[i] * cm3 << '}';
+  }
+  out << "\n  ]\n}\n";
+  out.close();
+}
+
+void WriteConditions(const std::filesystem::path& path, int seed, int count, double salt, double scale) {
   const auto parameters = G4EmParameters::Instance();
+  const auto composition = DetectorConstruction::Salt(salt, scale);
   std::ofstream out;
   out.exceptions(std::ios::failbit | std::ios::badbit);
   out.open(path);
   out << std::setprecision(17) << "{\n  \"study\": \"e07\",\n  \"seed\": " << seed << ",\n  \"completed\": " << count
       << ",\n  \"layout\": \"single_triad\",\n  \"world_half_mm\": " << DetectorConstruction::DefaultWorldHalf / mm
       << ",\n  \"cdcl2_mass_fraction\": " << salt
-      << ",\n  \"solution_density_g_cm3\": " << DetectorConstruction::SolutionDensity(salt) / (g / cm3)
-      << ",\n  \"cd_per_h\": " << DetectorConstruction::CadmiumPerHydrogen(salt)
-      << ",\n  \"target_composition\": \"isotope_components\""
-      << ",\n  \"production_cut_mm\": " << kProductionCut / mm
+      << ",\n  \"solution_density_g_cm3\": " << composition.density / (g / cm3);
+  if (scale == 1) {
+    out << ",\n  \"cd_per_h\": " << DetectorConstruction::CadmiumPerHydrogen(salt)
+        << ",\n  \"target_composition\": \"isotope_components\"";
+  } else {
+    // The natural mass fraction above names the material level; these are the actual target.
+    const auto& material = TargetMaterial();
+    const auto byZ = AtomsByZ(material);
+    out << ",\n  \"cd_per_h\": " << byZ.at(48) / byZ.at(1)
+        << ",\n  \"target_composition\": \"isotope_components\""
+        << ",\n  \"cd113_scale\": " << scale
+        << ",\n  \"cdcl2_mass_fraction_effective\": " << composition.saltMassFraction
+        << ",\n  \"cd113_per_h\": " << IsotopeAtoms(material, 48, 113) / byZ.at(1);
+  }
+  out << ",\n  \"production_cut_mm\": " << kProductionCut / mm
       << ",\n  \"positron_at_rest_model\": " << static_cast<int>(parameters->PositronAtRestModelType())
       << ",\n  \"three_gamma_annihilation_on_fly\": " << (parameters->Use3GammaAnnihilationOnFly() ? "true" : "false")
       << ",\n  \"electron_mass_mev\": " << electron_mass_c2 / MeV
@@ -472,8 +566,9 @@ void WriteConditions(const std::filesystem::path& path, int seed, int count, dou
 }
 
 int main(int argc, char** argv) {
-  if (argc != 5) {
-    std::cerr << "Usage: cowan_reines_ibd SEED PRIMARIES_CSV NEW_OUTPUT_DIRECTORY CDCL2_MASS_FRACTION\n";
+  if (argc != 5 && argc != 6) {
+    std::cerr << "Usage: cowan_reines_ibd SEED PRIMARIES_CSV NEW_OUTPUT_DIRECTORY CDCL2_MASS_FRACTION"
+                 " [CD113_SCALE]\n";
     return 2;
   }
   try {
@@ -481,10 +576,14 @@ int main(int argc, char** argv) {
     const auto events = ReadPrimaries(argv[2]);
     const double salt = Decimal(argv[4]);
     if (!(salt >= 0 && salt < 1)) throw std::runtime_error("CdCl2 mass fraction must be in [0, 1)");
+    // CD113_SCALE (docs/e07_cd113_substitution_plan.md) keeps the material of the natural salt
+    // at CDCL2_MASS_FRACTION and moves Cd-113 abundance to or from Cd-112.
+    const bool scaled = argc == 6;
+    const double scale = scaled ? Decimal(argv[5]) : 1.0;
     const int count = static_cast<int>(events.size());
     DetectorConstruction::Options options{DetectorConstruction::TargetComposition::IsotopeComponents, salt,
                                           DetectorConstruction::Layout::SingleTriad, 0,
-                                          DetectorConstruction::DefaultWorldHalf};
+                                          DetectorConstruction::DefaultWorldHalf, scale};
     auto detector = new DetectorConstruction(options);
     Output output(argv[3]);
     EventRecord record;
@@ -501,7 +600,8 @@ int main(int argc, char** argv) {
     CheckGeometry();
     manager.BeamOn(count);
     output.Finish(count);
-    WriteConditions(std::filesystem::path(argv[3]) / "conditions.json", seed, count, salt);
+    WriteConditions(std::filesystem::path(argv[3]) / "conditions.json", seed, count, salt, scale);
+    if (scaled) WriteTargetMaterial(std::filesystem::path(argv[3]) / "target_material.json", salt, scale);
     std::cout << "Completed " << count << " events, seed " << seed << '\n';
     return 0;
   } catch (const std::exception& error) {

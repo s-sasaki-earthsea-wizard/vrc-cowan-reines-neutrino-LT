@@ -6,12 +6,19 @@
 #include "G4Material.hh"
 #include "G4NistManager.hh"
 #include "G4PVPlacement.hh"
+#include <cmath>
 #include <stdexcept>
 
 namespace {
-void AddIsotopeComponents(G4Material& material, const G4Element& element, double massFraction) {
-  const auto& isotopes = *element.GetIsotopeVector();
+std::vector<double> NaturalAbundances(const G4Element& element) {
   const auto abundances = element.GetRelativeAbundanceVector();
+  return {abundances, abundances + element.GetNumberOfIsotopes()};
+}
+
+void AddIsotopeComponents(G4Material& material, const G4Element& element, double massFraction,
+                          const std::vector<double>& abundances) {
+  const auto& isotopes = *element.GetIsotopeVector();
+  if (abundances.size() != isotopes.size()) throw std::runtime_error("One abundance per isotope expected");
   double meanMass = 0;
   for (std::size_t i = 0; i < isotopes.size(); ++i) {
     meanMass += abundances[i] * isotopes[i]->GetA();
@@ -24,6 +31,25 @@ void AddIsotopeComponents(G4Material& material, const G4Element& element, double
     material.AddElement(component, massFraction * abundances[i] * isotope->GetA() / meanMass);
   }
 }
+
+// Mass per atom of an element with these relative abundances.
+double MolarMass(const G4Element& element, const std::vector<double>& abundances) {
+  const auto& isotopes = *element.GetIsotopeVector();
+  double weights = 0, mass = 0;
+  for (std::size_t i = 0; i < isotopes.size(); ++i) {
+    weights += abundances[i];
+    mass += abundances[i] * isotopes[i]->GetA();
+  }
+  return mass / weights;
+}
+
+std::size_t IsotopeIndex(const G4Element& element, int nucleons) {
+  const auto& isotopes = *element.GetIsotopeVector();
+  for (std::size_t i = 0; i < isotopes.size(); ++i) {
+    if (isotopes[i]->GetN() == nucleons) return i;
+  }
+  throw std::runtime_error("Isotope not in the element");
+}
 }
 
 DetectorConstruction::DetectorConstruction(TargetComposition composition, double saltMassFraction)
@@ -34,6 +60,13 @@ DetectorConstruction::DetectorConstruction(const Options& options) : fOptions(op
   // The negated comparisons also reject NaN.
   if (!(options.saltMassFraction >= 0 && options.saltMassFraction <= 0.5)) {
     throw std::runtime_error("CdCl2 mass fraction must be between 0 and 0.5");
+  }
+  if (!(options.cd113Scale >= 0 && std::isfinite(options.cd113Scale))) {
+    throw std::runtime_error("The Cd-113 scale must be finite and nonnegative");
+  }
+  if (options.cd113Scale != 1 && (options.composition != TargetComposition::IsotopeComponents ||
+                                  !(options.saltMassFraction > 0))) {
+    throw std::runtime_error("A Cd-113 scale needs CdCl2 registered by isotope");
   }
   if (!(options.shieldThickness >= 0) ||
       (options.shieldThickness > 0 && options.layout != Layout::SingleTriad)) {
@@ -57,28 +90,58 @@ double DetectorConstruction::CadmiumPerHydrogen(double saltMassFraction) {
   return saltMoles / (2 * waterMoles);
 }
 
+DetectorConstruction::SaltComposition DetectorConstruction::Salt(double naturalSaltMassFraction,
+                                                                double cd113Scale) {
+  auto nist = G4NistManager::Instance();
+  auto cd = nist->FindOrBuildElement("Cd");
+  auto cl = nist->FindOrBuildElement("Cl");
+  const double natural = naturalSaltMassFraction;
+  const double saltMass = cd->GetA() + 2 * cl->GetA();
+  SaltComposition salt{natural, natural * cd->GetA() / saltMass, natural * 2 * cl->GetA() / saltMass,
+                       SolutionDensity(natural), NaturalAbundances(*cd)};
+  if (cd113Scale == 1) return salt;
+  if (!(cd113Scale >= 0 && std::isfinite(cd113Scale) && natural > 0)) {
+    throw std::runtime_error("A Cd-113 scale needs CdCl2 and a finite nonnegative factor");
+  }
+  auto& abundances = salt.cadmiumAbundances;
+  const auto i112 = IsotopeIndex(*cd, 112), i113 = IsotopeIndex(*cd, 113);
+  const double natural113 = abundances[i113];
+  abundances[i113] = cd113Scale * natural113;
+  abundances[i112] -= (cd113Scale - 1) * natural113;
+  if (!(abundances[i112] >= 0)) throw std::runtime_error("Not enough Cd-112 for this Cd-113 scale");
+  // Keep the Cd and Cl atoms per unit mass of water, and the water partial density.
+  const double ratio = MolarMass(*cd, abundances) / MolarMass(*cd, NaturalAbundances(*cd));
+  const double perWater = (salt.cadmiumMassFraction * ratio + salt.chlorineMassFraction) / (1 - natural);
+  const double fraction = perWater / (1 + perWater);
+  salt.cadmiumMassFraction = (1 - fraction) * salt.cadmiumMassFraction * ratio / (1 - natural);
+  salt.chlorineMassFraction = (1 - fraction) * salt.chlorineMassFraction / (1 - natural);
+  salt.saltMassFraction = fraction;
+  salt.density = SolutionDensity(fraction);
+  return salt;
+}
+
 G4VPhysicalVolume* DetectorConstruction::Construct() {
   auto nist = G4NistManager::Instance();
   auto water = nist->FindOrBuildMaterial("G4_WATER");
   auto cd = nist->FindOrBuildElement("Cd");
   auto cl = nist->FindOrBuildElement("Cl");
-  const double saltMass = cd->GetA() + 2 * cl->GetA();
-  const double saltFraction = fOptions.saltMassFraction;
+  const auto salt = Salt(fOptions.saltMassFraction, fOptions.cd113Scale);
+  const double saltFraction = salt.saltMassFraction;
   const bool useIsotopes = fOptions.composition == TargetComposition::IsotopeComponents;
   const bool hasSalt = saltFraction > 0;
   const auto saltComponents = useIsotopes ? cd->GetNumberOfIsotopes() + cl->GetNumberOfIsotopes() : 2;
-  auto solution = new G4Material("CdCl2Solution", SolutionDensity(saltFraction),
+  auto solution = new G4Material("CdCl2Solution", salt.density,
                                  hasSalt ? 1 + saltComponents : 1, kStateLiquid);
   solution->AddMaterial(water, 1 - saltFraction);
-  const double cdFraction = saltFraction * cd->GetA() / saltMass;
-  const double clFraction = saltFraction * 2 * cl->GetA() / saltMass;
+  const double cdFraction = salt.cadmiumMassFraction;
+  const double clFraction = salt.chlorineMassFraction;
   if (!hasSalt) {
     // Pure water: the target has no cadmium or chlorine component.
   } else if (useIsotopes) {
     // Geant4 11.4.3 HP capture takes the element-wide cross section from its data set.
     // One isotope per component weights the sampled target by its own cross section.
-    AddIsotopeComponents(*solution, *cd, cdFraction);
-    AddIsotopeComponents(*solution, *cl, clFraction);
+    AddIsotopeComponents(*solution, *cd, cdFraction, salt.cadmiumAbundances);
+    AddIsotopeComponents(*solution, *cl, clFraction, NaturalAbundances(*cl));
   } else {
     solution->AddElement(cd, cdFraction);
     solution->AddElement(cl, clFraction);
