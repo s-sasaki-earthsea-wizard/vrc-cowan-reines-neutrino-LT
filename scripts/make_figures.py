@@ -6,6 +6,7 @@ sit inside a slide: they are drawn at their displayed size, so 18 pt is 24 px on
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -163,6 +164,11 @@ def figure_f3(output: Path) -> None:
     ax.set_xticks(range(9))
     ax.set_xlabel("離散ヒットの記録時刻 (µs)   ｜   Δt = 3 µs   ｜   0 < Δt ≤ W")
     save(fig, output, "F3_waveform_and_windows")
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def read_json(path: Path) -> dict:
@@ -1025,6 +1031,48 @@ def figure_ibd_ratios(output: Path, data: dict) -> None:
     save(fig, output, "ibd_cadmium_ratios", 192)
 
 
+E07_CD113_ROWS = (
+    ("Cd-113 を 2 倍\n（材料 0.005）", "A5", TEAL),
+    ("Cd-113 を 2 倍\n（材料 0.010）", "A10", TEAL),
+    ("材料を 0.010 に\n（Cd-113 0.005）", "B5", "#9c3d0a"),
+    ("材料を 0.010 に\n（Cd-113 0.010）", "B10", "#9c3d0a"),
+)
+
+
+def figure_ibd_cd113(output: Path, data: dict, natural: dict) -> None:
+    """Split R1 into the Cd-113 and target-material factors (E07 Cd-113 substitution)."""
+    stage1 = e07_levels(natural)
+    if (list(data["cells"]) != ["cd005", "m010c005", "m005c010", "cd010"]
+            or not data["all_judgments_pass"]):
+        raise ValueError("Expected the judged e07-cd113-v1 2x2")
+    factors = data["factors"]["0.75-7"]
+    low, high = (stage1[key]["main"]["ranges"]["0.75-7"] for key in ("cd005", "cd010"))
+    r1 = high / low
+    if not np.isclose(r1, factors["R1_check"]["R1"], rtol=1e-12):
+        raise ValueError("The e07-v1 aggregate does not match the substitution's R1")
+    rows = [(label, factors[key]["value"], factors[key]["sigma"], data["predictions"][key]["predicted"],
+             color) for label, key, color in E07_CD113_ROWS]
+    rows.append(("両方を変える\n（e07-v1 の R₁）", r1, r1 * np.sqrt(1 / high + 1 / low), None, INK))
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.335, .155, .515, .72])
+    axis_label(fig, "0.75〜7 µs の対の比（±3σ、帯は事前の予想）")
+    for y, (label, value, sigma, predicted, color) in enumerate(reversed(rows)):
+        if predicted is not None:
+            ax.fill_betweenx([y - .3, y + .3], *predicted, color=color, alpha=.16, lw=0)
+        ax.errorbar(value, y, xerr=3 * sigma, fmt="o", color=color, ms=10, capsize=5, lw=2.4)
+        ax.text(1.03, y, f"{value:.3f}", va="center", ha="left", fontsize=17, weight="bold",
+                color=color, transform=ax.get_yaxis_transform())
+    ax.axvline(1, color=INK, lw=1.4)
+    ax.set_yticks(range(len(rows)), [row[0] for row in reversed(rows)], fontsize=15)
+    ax.set_xlim(.8, 1.25)
+    ax.set_ylim(-.6, len(rows) - .4)
+    ax.set_xticks([.8, .9, 1, 1.1, 1.2])
+    ax.set_xlabel("比")
+    ax.tick_params(axis="y", length=0)
+    ax.yaxis.grid(False)
+    save(fig, output, "ibd_cd113_factors", 192)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "data/results")
@@ -1059,6 +1107,13 @@ def main():
         return
     if data.get("experiment_id") == "E12":
         figure_muon_veto(args.output_dir, data)
+        return
+    if data.get("experiment_id") == "E07" and data["batch_id"] == "e07-cd113-v1":
+        reference = data["prerequisite_checks"]["e07_v1_aggregate"]
+        path = ROOT / reference["path"]
+        if not reference["pass"] or sha256(path) != reference["sha256"]:
+            raise ValueError("The e07-v1 aggregate differs from the one the substitution used")
+        figure_ibd_cd113(args.output_dir, data, read_json(path))
         return
     if data.get("experiment_id") == "E07":
         figure_ibd_delay(args.output_dir, data)
