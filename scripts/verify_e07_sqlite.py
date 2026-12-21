@@ -13,6 +13,9 @@ the earliest such delayed. Truth: primary neutron fates and E10's capture condit
 Stage 2, from the saved hits: within each bin and tank, hits are taken in hit-ID order and
 the n-th left hit pairs with the n-th right hit. Pairs are read from the saved selection;
 a pair is a signal pair when all its hits come from one signal event.
+
+An aggregate without stage 2 (e07-cd113-v1, docs/e07_cd113_substitution_plan.md) is
+recounted for stage 1 only.
 Usage: python scripts/verify_e07_sqlite.py AGGREGATE RAW_ROOT OUTPUT
 """
 
@@ -204,9 +207,10 @@ def main():
                 compare(checks, run["run_id"], f"stage1_{name}", expected, got)
             for key in ("target_captured", "target_cadmium_0.75_7us", "capture_condition_met"):
                 compare(checks, run["run_id"], f"stage1_truth_{key}", theirs["truth"][key], mine[key])
-            on_id = f"{aggregate['batch_id']}-on-{label}-s{run['python_seed']}"
-            check_stage2(checks, on_id, run["stage2_on"], stage2(args.raw_root / on_id))
-    for off in aggregate["off_runs"]:
+            if "stage2_on" in run:
+                on_id = f"{aggregate['batch_id']}-on-{label}-s{run['python_seed']}"
+                check_stage2(checks, on_id, run["stage2_on"], stage2(args.raw_root / on_id))
+    for off in aggregate.get("off_runs", []):
         off_id = f"{aggregate['batch_id']}-off-s{off['seed']}"
         print(f"Recounting {off_id}", flush=True)
         check_stage2(checks, off_id, off, stage2(args.raw_root / off_id))
