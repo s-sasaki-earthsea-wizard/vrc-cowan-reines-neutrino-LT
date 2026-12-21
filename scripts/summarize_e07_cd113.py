@@ -28,7 +28,7 @@ import summarize_e07_ibd as e07  # noqa: E402  (helpers shared with the e07-v1 s
 from cowan_reines import ibd_response as ibd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-ANALYSIS_VERSION = "1.0.0"
+ANALYSIS_VERSION = "1.1.0"
 BATCH = "e07-cd113-v1"
 PLAN = "docs/e07_cd113_substitution_plan.md"
 # Plan check 8: the e07-v1 aggregate committed in 3597ab5.
@@ -41,6 +41,11 @@ CELLS = (("m010c005", 0.1691, 0.5, 1073, "cd010", "cd005"),
          ("m005c010", 0.09236, 2.0, 1074, "cd005", "cd010"))
 NATURAL = {"cd005": (0.09236, 107101), "cd010": (0.1691, 107201)}
 PILOTS = {"m010c005": ("pilot-a-s9073", "pilot-b-s9073"), "m005c010": ("pilot-m005c010-s9074",)}
+PILOT_SEEDS = {"m010c005": 9073, "m005c010": 9074}
+# Plan check 3: the e07-v1 pilot primaries, Python seed 799 with 1,000 events
+# (data/raw/e07-v1/e07-v1-check-primaries-s799/primaries.csv).
+PILOT_PRIMARIES = {"seed": 799, "count": 1000,
+                   "sha256": "9bee2f19eced4865fdb1bae9ae0d64b8cade9230c1ed0be119fd7cacb2bdbeb8"}
 MATERIAL_KEYS = ("electron_density_per_cm3", "total_atom_density_per_cm3", "radiation_length_mm",
                  "mean_excitation_energy_ev")
 PROVENANCE_ONLY = ("execution.json", "build/transport-source.tar.gz")
@@ -102,6 +107,35 @@ def natural_reference(raw_root: Path, record: dict, label: str, seed: int) -> di
             and "cd113_scale" not in conditions}
 
 
+def pilot_check(directory: Path, files: set, fraction: float, scale: float, seed: int) -> dict:
+    """Plan check 3 for one pilot: every file is there and it ran on the planned inputs."""
+    manifest = e07.raw_manifest(directory)
+    missing, extra = sorted(files - set(manifest)), sorted(set(manifest) - files)
+    record = {"run_id": directory.name, "missing_files": missing, "extra_files": extra}
+    if missing or extra:
+        return record | {"pass": False}
+    _, meta = e07.read_times(directory / "inputs")
+    run = ibd.read_native(directory)
+    transport = e07.check_transport(directory, run, seed, fraction, meta)
+    conditions = run.conditions
+    record |= {"seed": conditions["seed"], "python_seed": meta["seed"], "events": run.count,
+               "completed": conditions["completed"], "cd113_scale": conditions["cd113_scale"],
+               "primaries_sha256": meta["sha256"]["primaries.csv"],
+               "image_id": transport["image_id"]}
+    return record | {"pass": meta["seed"] == PILOT_PRIMARIES["seed"]
+                     and run.count == conditions["completed"] == PILOT_PRIMARIES["count"]
+                     and meta["sha256"]["primaries.csv"] == PILOT_PRIMARIES["sha256"]
+                     and conditions["cd113_scale"] == scale}
+
+
+def cd113_atoms(material: dict) -> float:
+    """Cd-113 atoms per cm3, from the per-isotope components of a target record."""
+    matches = [c["atoms_per_cm3"] for c in material["components"]
+               if c["z"] == 48 and c["n"] == 113]
+    ibd.require(len(matches) == 1, "Expected one Cd-113 component")
+    return matches[0]
+
+
 def material_check(cell: dict, same_material: dict, same_cd113: dict) -> dict:
     """Plan check 4: the electromagnetic inputs match; Cd-113 matches the other level."""
     worst = {k: relative(cell[k], same_material[k]) for k in MATERIAL_KEYS}
@@ -114,9 +148,9 @@ def material_check(cell: dict, same_material: dict, same_cd113: dict) -> dict:
     expected["113"] = scale * natural["113"]
     expected["112"] = natural["112"] - (scale - 1) * natural["113"]
     abundance_error = max(abs(cell["cadmium_abundances"][k] - v) for k, v in expected.items())
-    cd113 = relative(cell["cd113_per_h"], same_cd113["cd113_per_h"])
+    cd113 = relative(cd113_atoms(cell), cd113_atoms(same_cd113))
     return {"max_relative_difference": max(worst.values()), "by_quantity": worst,
-            "cd113_per_h_relative_difference": cd113, "abundance_error": abundance_error,
+            "cd113_atoms_relative_difference": cd113, "abundance_error": abundance_error,
             "density_ratio": cell["density_g_cm3"] / same_material["density_g_cm3"],
             "pass": max(worst.values()) <= 1e-12 and cd113 <= 1e-4 and abundance_error <= 1e-12}
 
@@ -268,6 +302,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.results.exists():
         parser.error("Output already exists; choose a new batch")
+    args.results.parent.mkdir(parents=True, exist_ok=True)
     source = provenance()
     e07_digest = e07.sha256(args.e07_aggregate)
     ibd.require(e07_digest == E07_AGGREGATE_SHA256, "The e07-v1 aggregate changed")
@@ -280,8 +315,15 @@ def main() -> None:
     reference_material = {label: load_json(raw_root / f"{BATCH}-natural-{label}-s{seed}"
                                            / "target_material.json")
                           for label, (_, seed) in NATURAL.items()}
+    # A pilot holds the files of a natural reference: the e07-v1 run and its target record.
+    files = set(natural["runs"]["cd005"][0]["raw_sha256"]) | {"target_material.json"}
+    pilots = {name: pilot_check(raw_root / f"{BATCH}-{name}", files, fraction, scale,
+                                PILOT_SEEDS[label])
+              for label, fraction, scale, *_ in CELLS for name in PILOTS[label]}
+    ibd.require(all(p["pass"] for p in pilots.values()),
+                "A pilot misses files or ran on other inputs")
     pilot_a, pilot_b = (e07.raw_manifest(raw_root / f"{BATCH}-{name}") for name in PILOTS["m010c005"])
-    differing = sorted(k for k in pilot_a.keys() | pilot_b.keys() if pilot_a.get(k) != pilot_b.get(k))
+    differing = sorted(k for k in files - {"execution.json"} if pilot_a[k] != pilot_b[k])
     materials, pilot_material = {}, {}
     for label, _, _, _, same_material, same_cd113 in CELLS:
         path = raw_root / f"{BATCH}-{PILOTS[label][0]}" / "target_material.json"
@@ -297,8 +339,7 @@ def main() -> None:
                                    pilot_material[label])
         images |= {r["transport"]["image_id"] for r in records[label]}
         cells[label] = e07.stage1_level(records[label])
-    for name in [p for names in PILOTS.values() for p in names]:
-        images.add(load_json(raw_root / f"{BATCH}-{name}" / "execution.json")["image_id"])
+    images |= {p["image_id"] for p in pilots.values()}
     for label, (_, seed) in NATURAL.items():
         images.add(load_json(raw_root / f"{BATCH}-natural-{label}-s{seed}" / "execution.json")["image_id"])
     ibd.require(source == provenance(), "Source changed during the summary")
@@ -312,12 +353,15 @@ def main() -> None:
         "e07_v1_aggregate": {"path": str(args.e07_aggregate), "sha256": e07_digest,
                              "pass": e07_digest == E07_AGGREGATE_SHA256},
         "natural_references": references,
-        "pilot_repeat": {"files_differing": differing, "pass": differing == ["execution.json"]},
+        "pilots": pilots,
+        "pilot_repeat": {"files_compared": len(files) - 1, "excluded": ["execution.json"],
+                         "files_differing": differing, "pass": not differing},
         "materials": materials,
         "thermal_cadmium": {r["run_id"]: r["thermal_check"] for rs in records.values() for r in rs},
         "single_image": {"image_ids": sorted(images), "pass": len(images) == 1},
     }
     passed = [references[k]["pass"] for k in references] + [
+        *(p["pass"] for p in pilots.values()),
         prerequisite["pilot_repeat"]["pass"], prerequisite["single_image"]["pass"],
         prerequisite["e07_v1_aggregate"]["pass"],
         *(m["pass"] for m in materials.values()),
@@ -326,8 +370,7 @@ def main() -> None:
     for item in [r for rs in records.values() for r in rs]:
         strip_histograms(item)
 
-    stage = Path(tempfile.mkdtemp(prefix=".e07-cd113-", dir=args.results.parent))
-    e07.write_json(stage / "aggregate.json", {
+    aggregate = {
         "analysis_version": ANALYSIS_VERSION, "experiment_id": "E07", "batch_id": BATCH,
         "plan": PLAN,
         "cells": {
@@ -349,8 +392,13 @@ def main() -> None:
         "all_judgments_pass": all(j["pass"] for j in judgments.values()),
         "runs": records,
         "provenance": source,
-    })
-    stage.rename(args.results)
+    }
+    # Write into a temporary directory next to the output, removed if anything fails.
+    with tempfile.TemporaryDirectory(prefix=".e07-cd113-", dir=args.results.parent) as scratch:
+        stage = Path(scratch) / BATCH
+        stage.mkdir()
+        e07.write_json(stage / "aggregate.json", aggregate)
+        stage.rename(args.results)
     print(f"Saved {args.results / 'aggregate.json'}", flush=True)
     for name, item in judgments.items():
         print(f"{name}: {'pass' if item['pass'] else 'FAIL'} value {item['value']:.4f} "
