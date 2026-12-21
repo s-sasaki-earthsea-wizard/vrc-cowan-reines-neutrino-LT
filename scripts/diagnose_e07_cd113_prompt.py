@@ -9,7 +9,10 @@ in every cell. For each event (main selection, its own 64 us interval) this reco
 whether it has a prompt candidate, one in bin 0 (the bin of the positron) or one in a later
 bin, and the truth sources of the prompt candidates. Pairs of cells are compared with
 the paired count (events prompt in one cell only), whose sigma is sqrt(b + c) / n.
-The input files are checked against the SHA-256 values in the aggregates before reading.
+The runs of every cell are ordered by Python seed, and the cells must share the primaries
+file and the event count of each seed. The e07-v1 aggregate must be the one the
+e07-cd113-v1 summary used, and the input files must match the SHA-256 values in the
+aggregates.
 Usage: python scripts/diagnose_e07_cd113_prompt.py E07_AGGREGATE CD113_AGGREGATE RAW_ROOT OUTPUT
 """
 
@@ -65,6 +68,24 @@ def event_flags(native: Path, seed: int) -> tuple[list[tuple[bool, bool, bool]],
     return flags, labels
 
 
+def aligned(sources: dict, seeds: list[int]) -> dict:
+    """Order the runs of each cell by Python seed; the cells must share their primaries."""
+    ordered = {cell: (batch, sorted(records, key=lambda r: r["python_seed"]))
+               for cell, (batch, records) in sources.items()}
+    _, base = ordered["cd005"]
+    for cell, (_, records) in ordered.items():
+        ibd.require([r["python_seed"] for r in records] == seeds,
+                    f"{cell}: the runs have other Python seeds")
+        for record, reference in zip(records, base, strict=True):
+            ibd.require(record["raw_sha256"]["inputs/primaries.csv"]
+                        == reference["raw_sha256"]["inputs/primaries.csv"],
+                        f"{record['run_id']}: primaries differ from cd005")
+            ibd.require(record["stage1"]["truth"]["events"]
+                        == reference["stage1"]["truth"]["events"],
+                        f"{record['run_id']}: event count differs from cd005")
+    return ordered
+
+
 def paired(a: list, b: list) -> dict:
     n = len(a)
     result = {}
@@ -87,12 +108,20 @@ def main() -> None:
     parser.add_argument("raw_root", type=Path, help="data/raw, holding e07-v1 and e07-cd113-v1")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Output already exists")
     natural = json.loads(args.e07_aggregate.read_text())
     cd113 = json.loads(args.cd113_aggregate.read_text())
-    sources = {"cd005": ("e07-v1", natural["runs"]["cd005"]),
-               "cd010": ("e07-v1", natural["runs"]["cd010"]),
-               "m010c005": ("e07-cd113-v1", cd113["runs"]["m010c005"]),
-               "m005c010": ("e07-cd113-v1", cd113["runs"]["m005c010"])}
+    ibd.require(natural["batch_id"] == "e07-v1" and cd113["batch_id"] == "e07-cd113-v1",
+                "Expected the e07-v1 and e07-cd113-v1 aggregates")
+    reference = cd113["prerequisite_checks"]["e07_v1_aggregate"]
+    ibd.require(reference["pass"] and reference["sha256"] == sha256(args.e07_aggregate),
+                "The e07-v1 aggregate differs from the one e07-cd113-v1 used")
+    sources = aligned({"cd005": ("e07-v1", natural["runs"]["cd005"]),
+                       "cd010": ("e07-v1", natural["runs"]["cd010"]),
+                       "m010c005": ("e07-cd113-v1", cd113["runs"]["m010c005"]),
+                       "m005c010": ("e07-cd113-v1", cd113["runs"]["m005c010"])},
+                      cd113["python_seeds"])
     flags, cells = {}, {}
     for cell, (batch, records) in sources.items():
         rows, labels = [], Counter()
@@ -103,6 +132,8 @@ def main() -> None:
                             f"{record['run_id']}/{name} differs from the aggregate")
             print(f"Prompt flags: {record['run_id']}", flush=True)
             run_flags, run_labels = event_flags(native, record["seed"])
+            ibd.require(len(run_flags) == record["stage1"]["truth"]["events"],
+                        f"{record['run_id']}: event count differs from the aggregate")
             ibd.require(sum(f[0] for f in run_flags)
                         == record["stage1"]["selections"]["main"]["prompt_events"],
                         f"{record['run_id']}: prompt events differ from the aggregate")
@@ -133,7 +164,8 @@ def main() -> None:
         "cells": cells,
         "paired": {f"{a}-{b}": paired(flags[a], flags[b]) for a, b in COMPARISONS},
     }
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    with args.output.open("x") as output:
+        output.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     for name, entry in result["paired"].items():
         print(name, {k: f"{v['difference'] * 100:+.3f} ± {v['paired_sigma'] * 100:.3f} points"
                      for k, v in entry.items()})
