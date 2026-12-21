@@ -5,7 +5,7 @@
 - 参照対象: 1956 年 Savannah River 実験（1960 年の詳細報告を含む）
 - 関連する判断: [ADR-0001](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/wiki/ADR-0001-Implementation-and-Experiment-Plan)
 
-VRChat 物理学集会 LT の説明と、後続の Python / Geant4 シミュレーションの設計に共通する物理的な根拠を整理する。歴史的な実測値・装置条件、物理法則から得られる値、教育用モデルの仮定を区別する。出典番号 R1〜R8 は末尾の参考文献に対応する。
+VRChat 物理学集会 LT の説明と、後続の Python / Geant4 シミュレーションの設計に共通する物理的な根拠を整理する。歴史的な実測値・装置条件、物理法則から得られる値、教育用モデルの仮定を区別する。出典番号 R1〜R9 は末尾の参考文献に対応する。
 
 ## 1. 発見までの経緯と二つの実験の違い
 
@@ -204,9 +204,10 @@ $$
 - **R3**: F. Reines, C. L. Cowan, Jr., F. B. Harrison, A. D. McGuire, H. W. Kruse, *Detection of the Free Antineutrino*, Physical Review **117**, 159–173 (1960). [DOI](https://doi.org/10.1103/PhysRev.117.159) / [詳細報告 PDF][R3]（装置、時間差・エネルギースペクトル、対照検証）。
 - **R4**: F. Reines, *The Neutrino: From Poltergeist to Particle*, Nobel Lecture, 8 December 1995. [講演 PDF][R4]（当事者による回顧、Hanford Experiment、Savannah River Experiment、Observation of the Neutrino）。
 - **R5**: P. Vogel, J. F. Beacom, *Angular distribution of neutron inverse beta decay*, Physical Review D **60**, 053003 (1999). [DOI](https://doi.org/10.1103/PhysRevD.60.053003) / [著者プレプリント][R5]（Appendix A, Eq. A2）。
-- **R6**: NIST, CODATA 2022 recommended values, *electron mass energy equivalent in MeV*. [定数表][R6]（電子の静止エネルギーの値）。
+- **R6**: NIST, CODATA 2022 recommended values, *electron mass energy equivalent in MeV*. [定数表][R6]（電子の静止エネルギーの値）。陽子と中性子は同じ表の [proton][R6-p] と [neutron][R6-n] の値（E07 の運動学で使う）。
 - **R7**: W. Pauli, open letter to the group of radioactive people at the Gauverein meeting in Tübingen, Zürich, 4 December 1930 (typed copy dated 15 December 1956). CERN Archives, Archives of Wolfgang Pauli, Letter Collection, [Letter-0259][R7] / [scan on Wikimedia Commons][R7-scan] (CC BY 4.0)（連続ベータスペクトルと、スピン 1/2 の中性粒子の提案）。
 - **R8**: NIST Center for Neutron Research, *Neutron scattering lengths and cross sections*. [表][R8]（熱中性子の吸収断面積。値の出典は Neutron News **3**, No. 3, 29–37 (1992)）。
+- **R9**: P. Huber, *On the determination of anti-neutrino spectra from nuclear reactors*, Physical Review C **84**, 024617 (2011). [DOI](https://doi.org/10.1103/PhysRevC.84.024617) / [arXiv:1106.0687v4][R9]（Eq. (22) と Table III の U-235 の係数。著者は、この式を実際のデータ解析や誤差の伝播に使わず、表を使うよう求めている）。
 
 [R1]: https://journals.aps.org/pr/pdf/10.1103/PhysRev.92.830
 [R2]: https://www.nssp.uni-saarland.de/lehre/Vorlesung/Kernphysik_SS19/History/Papers/Cowan_Reines.pdf
@@ -214,6 +215,9 @@ $$
 [R4]: https://www.nobelprize.org/uploads/2018/06/reines-lecture.pdf
 [R5]: https://arxiv.org/pdf/hep-ph/9903554
 [R6]: https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev
+[R6-p]: https://physics.nist.gov/cgi-bin/cuu/Value?mpc2mev
+[R6-n]: https://physics.nist.gov/cgi-bin/cuu/Value?mnc2mev
 [R7]: https://archives.cern.ch/index.php/letter-0259-2
 [R8]: https://www.ncnr.nist.gov/resources/n-lengths/list.html
+[R9]: https://arxiv.org/pdf/1106.0687v4
 [R7-scan]: https://commons.wikimedia.org/wiki/File:Pauli_letter_collection,_letter_to_Lise_Meitner_4_December_1930.pdf

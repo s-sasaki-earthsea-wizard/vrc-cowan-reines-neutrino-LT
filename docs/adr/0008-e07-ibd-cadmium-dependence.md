@@ -1,9 +1,9 @@
 # ADR-0008: E07 で逆ベータ崩壊の事象を追跡し、Cd の量による時間差の変化を調べる
 
 - 日付: 2026-12-21
-- ステータス: Proposed（範囲と方法の決定。未着手。条件・事前の予想・判定は、実装の前に計画書で固定する）
+- ステータス: Proposed（範囲と方法の決定。条件・事前の予想・判定は [E07 の計画](../e07_ibd_cadmium_plan.md) で固定した。実装は未着手）
 - 更新対象: [ADR-0007 の E07](0007-geant4-positron-scope.md)、[実装・数値実験計画の E07](../implementation_plan.md#5-数値実験計画)
-- 関連資料: [物理メモ §4 の Cd の量を変えた確認](../physics_notes.md#cd-の量を変えた確認)、[E10 の検証報告](../e10_cadmium_dependence_results.md)、[E09 の計画](../e09_correlated_background_plan.md)
+- 関連資料: [E07 の計画](../e07_ibd_cadmium_plan.md)、[物理メモ §4 の Cd の量を変えた確認](../physics_notes.md#cd-の量を変えた確認)、[E10 の検証報告](../e10_cadmium_dependence_results.md)、[E09 の計画](../e09_correlated_background_plan.md)
 
 ## 背景
 
@@ -118,5 +118,6 @@ E07 の範囲を次のとおりとする。
 
 - [R2] Cowan et al., Science **124**, 103–104 (1956)
 - [R3] Reines et al., Physical Review **117**, 159–173 (1960)
+- [R4] Reines, Nobel Lecture (1995)
 - [R5] Vogel and Beacom, Physical Review D **60**, 053003 (1999)
-- 原子炉の反ニュートリノのスペクトル: 実装の前に一次文献で決め、物理メモの参考文献に加える
+- [R9] Huber, Physical Review C **84**, 024617 (2011)（原子炉の反ニュートリノのスペクトル。[E07 の計画](../e07_ibd_cadmium_plan.md#一次粒子)で確かめて決めた）
