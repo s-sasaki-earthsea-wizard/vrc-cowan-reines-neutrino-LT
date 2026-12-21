@@ -1110,7 +1110,7 @@ def main():
         return
     if data.get("experiment_id") == "E07" and data["batch_id"] == "e07-cd113-v1":
         reference = data["prerequisite_checks"]["e07_v1_aggregate"]
-        path = ROOT / reference["path"]
+        path = args.results_dir / "e07-v1" / "aggregate.json"
         if not reference["pass"] or sha256(path) != reference["sha256"]:
             raise ValueError("The e07-v1 aggregate differs from the one the substitution used")
         figure_ibd_cd113(args.output_dir, data, read_json(path))
