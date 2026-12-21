@@ -941,6 +941,90 @@ def figure_muon_veto(output: Path, data: dict) -> None:
     save(fig, output, "muon_veto", 192)
 
 
+E07_STYLES = {"cd005": ("#e0a47c", "--", "Cd/H = 0.005"), "cd010": ("#9c3d0a", "-", "Cd/H = 0.010")}
+
+
+def e07_levels(data: dict) -> dict:
+    """Return the two cadmium levels compared in E07, checked against the plan."""
+    levels = {level["label"]: level for level in data["levels"]}
+    if list(levels) != ["cd0", "cd005", "cd010"] or data["bin_width_us"] != .125:
+        raise ValueError("Expected the three E07 levels on the 0.125 us lattice")
+    return data["stage1"]
+
+
+def figure_ibd_delay(output: Path, data: dict, group: int = 4) -> None:
+    """Compare the stage 1 delay distributions of the two cadmium levels (E07)."""
+    stage1 = e07_levels(data)
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.125, .155, .84, .745])
+    axis_label(fig, f"対 / 生成した事象（{group * .125:g} µs ごと、各約 10 万事象）")
+    for low, high, name in ((.75, 7, "0.75〜7 µs"), (11, 25, "11〜25 µs")):
+        ax.axvspan(low, high, color="#eef2f6", lw=0, zorder=0)
+        ax.text((low + high) / 2, .0076, name, ha="center", va="top", fontsize=15, color=GRAY)
+    for key, (color, dash, name) in E07_STYLES.items():
+        level = stage1[key]["main"]
+        counts = np.asarray(level["delta_t_histogram"][1:])
+        if len(counts) != 240 or counts.sum() != level["pairs"]:
+            raise ValueError("Expected 240 delay bins holding every pair")
+        share = counts.reshape(-1, group).sum(axis=1) / level["events"]
+        edges = np.arange(len(share) + 1) * group * .125
+        ax.stairs(share, edges, color=color, ls=dash, lw=3)
+        mean = level["m1_us"]["mean"]
+        ax.axvline(mean, ymax=.9, color=color, ls=dash, lw=1.4)
+    ax.text(8.2, .0058, "Cd/H = 0.010\n" f"m₁ = {stage1['cd010']['main']['m1_us']['mean']:.2f} µs",
+            color="#9c3d0a", weight="bold", fontsize=16, va="center")
+    ax.text(12.6, .0030, "Cd/H = 0.005\n" f"m₁ = {stage1['cd005']['main']['m1_us']['mean']:.2f} µs",
+            color="#b8693b", weight="bold", fontsize=16, va="center")
+    ax.set(xlim=(0, 30), xlabel="即発から遅延までの時間差 Δt (µs)")
+    ax.set_ylim(0, .0078)
+    ax.set_xticks([0, 7, 11, 25, 30])
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
+    ax.xaxis.grid(False)
+    save(fig, output, "ibd_delay_cadmium", 192)
+
+
+def figure_ibd_ratios(output: Path, data: dict) -> None:
+    """Split the 0.010 / 0.005 ratio into detection and capture factors (E07 stage 1)."""
+    stage1 = e07_levels(data)
+    low, high = stage1["cd005"], stage1["cd010"]
+
+    def counts(level, key):
+        main, truth = level["main"], level["truth"]
+        return {
+            "prompt": main["prompt_events"], "delayed": main["delayed_events"],
+            "capture": truth["target_cadmium_0.75_7us"],
+            "pairs_short": main["ranges"]["0.75-7"], "pairs_long": main["ranges"]["0-30"],
+        }[key]
+
+    rows = [
+        ("即発の候補", "prompt", INK),
+        ("遅延の候補", "delayed", INK),
+        ("Cd 捕獲\n（0.75〜7 µs）", "capture", TEAL),
+        ("対\n（0.75〜7 µs）", "pairs_short", "#9c3d0a"),
+        ("対\n（0〜30 µs）", "pairs_long", "#9c3d0a"),
+    ]
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.3, .155, .67, .72])
+    axis_label(fig, "Cd/H 0.010 / 0.005 の比（段階 1、誤差棒 ±3σ）")
+    for y, (label, key, color) in enumerate(reversed(rows)):
+        a, b = counts(high, key), counts(low, key)
+        if high["truth"]["events"] != low["truth"]["events"]:
+            raise ValueError("Both levels must use the same primaries")
+        value = a / b
+        sigma = value * np.sqrt(1 / a + 1 / b)
+        ax.errorbar(value, y, xerr=3 * sigma, fmt="o", color=color, ms=10, capsize=5, lw=2.4)
+        ax.text(1.255, y, f"{value:.3f}", va="center", ha="right", fontsize=17, weight="bold",
+                color=color)
+    ax.axvline(1, color=INK, lw=1.4)
+    ax.set_yticks(range(len(rows)), [label for label, _, _ in reversed(rows)], fontsize=16)
+    ax.set_xlim(.84, 1.26)
+    ax.set_xticks([.9, 1, 1.1, 1.2])
+    ax.set_xlabel("比")
+    ax.tick_params(axis="y", length=0)
+    ax.yaxis.grid(False)
+    save(fig, output, "ibd_cadmium_ratios", 192)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "data/results")
@@ -975,6 +1059,10 @@ def main():
         return
     if data.get("experiment_id") == "E12":
         figure_muon_veto(args.output_dir, data)
+        return
+    if data.get("experiment_id") == "E07":
+        figure_ibd_delay(args.output_dir, data)
+        figure_ibd_ratios(args.output_dir, data)
         return
     if (data["aggregation_version"], data["model"], data["tau_us"],
         data["seeds"], data["windows_us"], data["all_preregistered_checks_pass"]) != (
