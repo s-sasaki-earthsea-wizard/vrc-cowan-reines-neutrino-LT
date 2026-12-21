@@ -483,7 +483,8 @@ def test_correlated_initializes_each_stream_once_per_key(monkeypatch):
     decay_model.generate_continuous_correlated(
         CONFIG, sources, duration_s=0.1, seed=SEED, experiment_id=4)
     base = [stream for stream in StreamId if stream < StreamId.HIT_ID_ASSIGNMENT]
-    correlated = [stream for stream in StreamId if stream > StreamId.HIT_ID_ASSIGNMENT]
+    correlated = [stream for stream in StreamId
+                  if StreamId.CORRELATED_COUNT <= stream <= StreamId.CORRELATED_DELAYED_ENERGY]
     assert initialized == [
         *((4, stream) for stream in base),
         *((901, stream) for stream in correlated),
