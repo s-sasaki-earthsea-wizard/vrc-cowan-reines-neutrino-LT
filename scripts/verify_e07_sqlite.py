@@ -13,6 +13,10 @@ the earliest such delayed. Truth: primary neutron fates and E10's capture condit
 Stage 2, from the saved hits: within each bin and tank, hits are taken in hit-ID order and
 the n-th left hit pairs with the n-th right hit. Pairs are read from the saved selection;
 a pair is a signal pair when all its hits come from one signal event.
+
+Each batch must hold the stages its plan has: e07-v1 every ON run and the OFF runs
+(Python seeds 751-760), e07-cd113-v1 (docs/e07_cd113_substitution_plan.md) stage 1 only.
+Other batches are refused.
 Usage: python scripts/verify_e07_sqlite.py AGGREGATE RAW_ROOT OUTPUT
 """
 
@@ -22,6 +26,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+# Whether each batch's plan has stage 2, and the Python seeds of its OFF runs.
+STAGE2_OFF_SEEDS = {"e07-v1": list(range(751, 761)), "e07-cd113-v1": None}
 RANGES = {"0-30": (1, 241), "0.75-7": (6, 56), "11-25": (88, 200), "0.75-30": (6, 241)}
 GATES = {
     "main": "CASE WHEN l.e BETWEEN 0.15 AND 0.50 AND r.e BETWEEN 0.15 AND 0.50 THEN 'prompt' "
@@ -174,6 +180,23 @@ def stage2(raw: Path) -> dict:
     return result
 
 
+def check_stages(aggregate):
+    """Refuse an aggregate whose stage 2 records differ from what its plan has."""
+    batch = aggregate["batch_id"]
+    if batch not in STAGE2_OFF_SEEDS:
+        raise SystemExit(f"Unknown E07 batch {batch}")
+    runs = [run for runs in aggregate["runs"].values() for run in runs]
+    on = sum("stage2_on" in run for run in runs)
+    off = [off["seed"] for off in aggregate.get("off_runs", [])]
+    expected = STAGE2_OFF_SEEDS[batch]
+    if expected is None:
+        if on or "off_runs" in aggregate:
+            raise SystemExit(f"{batch} has stage 1 only, but the aggregate holds stage 2 records")
+    elif on != len(runs) or off != expected:
+        raise SystemExit(f"{batch}: stage 2 records missing ({on}/{len(runs)} ON runs, "
+                         f"OFF seeds {off}, expected {expected})")
+
+
 def compare(checks, run_id, quantity, summarizer, sqlite):
     checks.append({"run_id": run_id, "quantity": quantity, "summarizer": summarizer,
                    "sqlite": sqlite, "match": summarizer == sqlite})
@@ -186,6 +209,7 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     aggregate = json.loads(args.aggregate.read_text())
+    check_stages(aggregate)
     checks = []
     for label, runs in aggregate["runs"].items():
         for run in runs:
@@ -204,9 +228,10 @@ def main():
                 compare(checks, run["run_id"], f"stage1_{name}", expected, got)
             for key in ("target_captured", "target_cadmium_0.75_7us", "capture_condition_met"):
                 compare(checks, run["run_id"], f"stage1_truth_{key}", theirs["truth"][key], mine[key])
-            on_id = f"{aggregate['batch_id']}-on-{label}-s{run['python_seed']}"
-            check_stage2(checks, on_id, run["stage2_on"], stage2(args.raw_root / on_id))
-    for off in aggregate["off_runs"]:
+            if "stage2_on" in run:
+                on_id = f"{aggregate['batch_id']}-on-{label}-s{run['python_seed']}"
+                check_stage2(checks, on_id, run["stage2_on"], stage2(args.raw_root / on_id))
+    for off in aggregate.get("off_runs", []):
         off_id = f"{aggregate['batch_id']}-off-s{off['seed']}"
         print(f"Recounting {off_id}", flush=True)
         check_stage2(checks, off_id, off, stage2(args.raw_root / off_id))
