@@ -1,0 +1,181 @@
+{
+  "analysis_sha256": {
+    "summarize_e06_natural.py": "fe4f14c4f82696fa731b6730fd1f88c3cc0156338a7b238b7af1a4f4c1267761",
+    "summarize_e06_neutron.py": "03436205495ec5631b83720ee9e834a6bd755fec7c67f94c8f8b6b4a177818d4",
+    "summarize_e10_cadmium.py": "5d0e28ee5791232789b41970d58e6c0714af55eacd80bd30adf824779594eb28"
+  },
+  "cd113_natural_abundance": 0.1222,
+  "check": "E06 cadmium capture isotopes without the per-isotope workaround",
+  "delayed_condition": "as in E10: capture-photon deposits in both tanks, sum 3-11 MeV",
+  "runs": [
+    {
+      "cadmium_captures": 449,
+      "cadmium_cd113": {
+        "fraction": 0.11358574610244988,
+        "k": 51,
+        "n": 449,
+        "wilson95": [
+          0.0874553934581924,
+          0.14627201104299933
+        ]
+      },
+      "cadmium_isotopes": {
+        "106": 6,
+        "108": 5,
+        "110": 73,
+        "111": 52,
+        "112": 105,
+        "113": 51,
+        "114": 124,
+        "116": 33
+      },
+      "delayed": {
+        "fraction": 0.171,
+        "k": 171,
+        "n": 1000,
+        "wilson95": [
+          0.1489338551805487,
+          0.1955841519029466
+        ]
+      },
+      "fates": {
+        "captured": 875,
+        "escaped": 125
+      },
+      "generated": 1000,
+      "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+      "native_command": "cowan_reines_neutron 9061 1000 /data/native 0.005 natural",
+      "raw_sha256": {
+        "capture_deposit_ids.csv": "62d7b93e2908dfa19b1d2c097ced0ea82bdcd9183a0d515b39f85b7c7321cdc8",
+        "capture_photons.csv": "a41b56cbbabbade52c5d1ca49cfdba5c90b13fd8f66997a1a9e657fd408dc27d",
+        "conditions.json": "9d1f7dfd5c879bff541e1089f5870aef0359c98c797560fee3b1e1b1b90bcd98",
+        "detector_deposits.csv": "f5a92683a0c7adfd21b42a22087a2c610ecf1e7d0dfd571fb1bb741f9de3cfec",
+        "events.csv": "e8236acd19978a200a2059413f779ad91c9d29fc7ab5f6e77bcc675a2efacd14"
+      },
+      "run": "natural-s9061",
+      "seed": 9061,
+      "target_composition": "natural_elements",
+      "thermal_cadmium_cd113": {
+        "fraction": 0.08737864077669903,
+        "k": 18,
+        "n": 206,
+        "wilson95": [
+          0.05598510953048707,
+          0.13387946272612292
+        ]
+      }
+    },
+    {
+      "cadmium_captures": 4449,
+      "cadmium_cd113": {
+        "fraction": 0.9991009215554058,
+        "k": 4445,
+        "n": 4449,
+        "wilson95": [
+          0.9976903839187369,
+          0.9996503121446189
+        ]
+      },
+      "cadmium_isotopes": {
+        "110": 3,
+        "111": 1,
+        "113": 4445
+      },
+      "delayed": {
+        "fraction": 0.2287,
+        "k": 2287,
+        "n": 10000,
+        "wilson95": [
+          0.2205733374372383,
+          0.23703502007869084
+        ]
+      },
+      "fates": {
+        "captured": 8732,
+        "escaped": 1261,
+        "stopped": 7
+      },
+      "generated": 10000,
+      "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+      "native_command": "cowan_reines_neutron 10601 10000 /data/native",
+      "raw_sha256": {
+        "capture_deposit_ids.csv": "da6ff9e6f224c94dc4e1d89a533e6ee1be1e7a76670132cd7a2c416d69dfe9c6",
+        "capture_photons.csv": "0c56f03cb80efb2b519b698af80eb3af67ebbb332cfc1bbb8a25ea11e3ccbb8c",
+        "conditions.json": "049e58ef157e2b96cd0556b8b330e23b2c5a226dbf2c0316b2a34059d8cb9d2e",
+        "detector_deposits.csv": "0b6046c0e8a3c7d9298a88a48c35105c41c573999a318c2d2feb9caeaa1e4e0b",
+        "events.csv": "cef9ac1b6ef78ff2282768610c2da04f0950d5d125a8f9239459ce329d214cce"
+      },
+      "run": "isotopes-s10601",
+      "seed": 10601,
+      "target_composition": "isotope_components",
+      "thermal_cadmium_cd113": {
+        "fraction": 0.9990710636321412,
+        "k": 2151,
+        "n": 2153,
+        "wilson95": [
+          0.9966191634985913,
+          0.9997452151678956
+        ]
+      }
+    },
+    {
+      "cadmium_captures": 4511,
+      "cadmium_cd113": {
+        "fraction": 0.12059410330303702,
+        "k": 544,
+        "n": 4511,
+        "wilson95": [
+          0.11141229160800586,
+          0.1304215510150948
+        ]
+      },
+      "cadmium_isotopes": {
+        "106": 70,
+        "108": 34,
+        "110": 561,
+        "111": 606,
+        "112": 1068,
+        "113": 544,
+        "114": 1278,
+        "116": 350
+      },
+      "delayed": {
+        "fraction": 0.1777,
+        "k": 1777,
+        "n": 10000,
+        "wilson95": [
+          0.1703320205704891,
+          0.18531550477924905
+        ]
+      },
+      "fates": {
+        "captured": 8758,
+        "escaped": 1241,
+        "stopped": 1
+      },
+      "generated": 10000,
+      "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+      "native_command": "cowan_reines_neutron 10601 10000 /data/native 0.005 natural",
+      "raw_sha256": {
+        "capture_deposit_ids.csv": "bb38c528fff550efa1b7b9fb6e4ddee15d57f49ca0a402088de2436178873d68",
+        "capture_photons.csv": "35765b7c75bc342b8e2b9706b6cad99716b22098ba53a0db19bad9656ed2e216",
+        "conditions.json": "4d90994e6912cfb1f1c1ec585f8a19f898f5f43d9a3774cb42e62bc8590e8611",
+        "detector_deposits.csv": "c15b9cdbdbe1fa56e653cdb13115244defcde120bb106514a8ae2e4de88e75d3",
+        "events.csv": "a1af3ab5f43e6bce46cb9c23640a4373c11fca6fbfa4e508decf91e06916d7f0"
+      },
+      "run": "natural-s10601",
+      "seed": 10601,
+      "target_composition": "natural_elements",
+      "thermal_cadmium_cd113": {
+        "fraction": 0.12623097582811102,
+        "k": 282,
+        "n": 2234,
+        "wilson95": [
+          0.11309775128419844,
+          0.14064741756254248
+        ]
+      }
+    }
+  ],
+  "thermal_max_mev": 5e-08
+}

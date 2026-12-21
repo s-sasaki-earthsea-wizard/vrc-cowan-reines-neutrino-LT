@@ -116,7 +116,13 @@ def test_other_streams_cannot_advance_signal_sequence():
 
 
 def test_stream_ids_unique_and_fixed():
-    assert [member.value for member in StreamId] == list(range(1, 13))
+    # IDs 1-12 are the E01-E04 streams; E09 appended 13-17 without renumbering.
+    assert [member.value for member in StreamId] == list(range(1, 18))
+    assert StreamId.HIT_ID_ASSIGNMENT == 12
+    assert [member.name for member in StreamId if member.value > 12] == [
+        "CORRELATED_COUNT", "CORRELATED_TIME", "CORRELATED_DELAY",
+        "CORRELATED_PROMPT_ENERGY", "CORRELATED_DELAYED_ENERGY",
+    ]
 
 
 @pytest.mark.parametrize("seed, experiment, stream", [

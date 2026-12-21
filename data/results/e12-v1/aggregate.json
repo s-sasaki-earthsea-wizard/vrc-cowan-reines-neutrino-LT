@@ -1,0 +1,581 @@
+{
+  "analysis_sha256": {
+    "summarize_e06_neutron.py": "03436205495ec5631b83720ee9e834a6bd755fec7c67f94c8f8b6b4a177818d4",
+    "summarize_external.py": "4705d16a59a5305e5ea04a36ba80021701a3f0b5ef645546a9a983584f9b5117"
+  },
+  "analysis_version": "1.0.0",
+  "batch_id": "e12-v1",
+  "bin_width_us": 0.125,
+  "coincidence_bins": {
+    "fail_kept": 7540,
+    "fail_vetoed": 7424,
+    "pass_kept": 4,
+    "pass_vetoed": 0
+  },
+  "energy_pass_among_coincidences": {
+    "fraction": 0.0002672367717797969,
+    "k": 4,
+    "n": 14968,
+    "wilson95": [
+      0.00010392791423732384,
+      0.0006869874085880927
+    ]
+  },
+  "entered": {
+    "A": {
+      "fraction": 0.5294,
+      "k": 15882,
+      "n": 30000,
+      "wilson95": [
+        0.5237484569544923,
+        0.5350440147502069
+      ]
+    },
+    "B": {
+      "fraction": 0.2566,
+      "k": 7698,
+      "n": 30000,
+      "wilson95": [
+        0.2516891043541735,
+        0.2615732217368532
+      ]
+    },
+    "S1": {
+      "fraction": 1.0,
+      "k": 30000,
+      "n": 30000,
+      "wilson95": [
+        0.9998719677669952,
+        1.0
+      ]
+    },
+    "S2": {
+      "fraction": 0.48633333333333334,
+      "k": 14590,
+      "n": 30000,
+      "wilson95": [
+        0.4806796301866007,
+        0.49199053602776804
+      ]
+    },
+    "S3": {
+      "fraction": 0.23673333333333332,
+      "k": 7102,
+      "n": 30000,
+      "wilson95": [
+        0.23195711634570604,
+        0.24157696355937874
+      ]
+    }
+  },
+  "events": {
+    "coincidence": {
+      "fraction": 0.49893333333333334,
+      "k": 14968,
+      "n": 30000,
+      "wilson95": [
+        0.49327591631335577,
+        0.5045910234887413
+      ]
+    },
+    "energy_pass": {
+      "fraction": 0.00013333333333333334,
+      "k": 4,
+      "n": 30000,
+      "wilson95": [
+        5.185191247866888e-05,
+        0.0003428128452639737
+      ]
+    },
+    "surviving": {
+      "fraction": 0.00013333333333333334,
+      "k": 4,
+      "n": 30000,
+      "wilson95": [
+        5.185191247866888e-05,
+        0.0003428128452639737
+      ]
+    },
+    "vetoed": {
+      "fraction": 0.24746666666666667,
+      "k": 7424,
+      "n": 30000,
+      "wilson95": [
+        0.24261595768198901,
+        0.2523820404644939
+      ]
+    }
+  },
+  "events_per_seed": {
+    "coincidence": {
+      "mean": 0.49893333333333334,
+      "sample_sd": 0.005103266927501806,
+      "values": [
+        0.5046,
+        0.4947,
+        0.4975
+      ]
+    },
+    "energy_pass": {
+      "mean": 0.00013333333333333334,
+      "sample_sd": 0.00011547005383792516,
+      "values": [
+        0.0002,
+        0.0002,
+        0.0
+      ]
+    },
+    "surviving": {
+      "mean": 0.00013333333333333334,
+      "sample_sd": 0.00011547005383792516,
+      "values": [
+        0.0002,
+        0.0002,
+        0.0
+      ]
+    },
+    "vetoed": {
+      "mean": 0.24746666666666667,
+      "sample_sd": 0.0026501572280401274,
+      "values": [
+        0.2501,
+        0.2448,
+        0.2475
+      ]
+    }
+  },
+  "events_with_neutron_capture": 3,
+  "experiment_id": "E12",
+  "generated": 30000,
+  "neutron_captures": 3,
+  "neutron_captures_by_nucleus": {
+    "A:Z48A113": 1,
+    "S1:Z1A1": 1,
+    "S3:Z1A1": 1
+  },
+  "plan": "docs/e12_cosmic_muon_veto_plan.md",
+  "predictions": {
+    "coincidence_about_49_percent": {
+      "geometry_s2": 0.488,
+      "observed": 0.49893333333333334
+    },
+    "energy_cut_removes_almost_all": {
+      "observed_pass_share": 0.0002672367717797969
+    },
+    "geometry_entry_fractions": {
+      "S2": {
+        "geometry": 0.488,
+        "observed": 0.48633333333333334
+      },
+      "S3": {
+        "geometry": 0.238,
+        "observed": 0.23673333333333332
+      }
+    },
+    "surviving_at_most_0_1_percent": {
+      "observed": {
+        "fraction": 0.00013333333333333334,
+        "k": 4,
+        "n": 30000,
+        "wilson95": [
+          5.185191247866888e-05,
+          0.0003428128452639737
+        ]
+      },
+      "point_in_range": true
+    },
+    "veto_removes_about_49_percent_of_coincidences": {
+      "geometry_s3_over_s2": 0.48770491803278687,
+      "observed": 0.49599144842330306
+    }
+  },
+  "runs": [
+    {
+      "coincidence_bins": {
+        "fail_kept": 2543,
+        "fail_vetoed": 2501,
+        "pass_kept": 2,
+        "pass_vetoed": 0
+      },
+      "conditions": {
+        "bin_width_us": 0.125,
+        "cd_per_h": 0.010000089731014744,
+        "cdcl2_mass_fraction": 0.1691,
+        "completed": 10000,
+        "geant4_version_code": 1143,
+        "kinetic_energy_mev": 4000,
+        "layout": "two_triads",
+        "neutron_processes": [
+          "Transportation",
+          "Decay",
+          "hadElastic",
+          "neutronInelastic",
+          "nCapture",
+          "nFission"
+        ],
+        "physics_list": "FTFP_BERT_HP",
+        "primary": "mu- (even event), mu+ (odd event)",
+        "production_cut_mm": 0.1,
+        "seed": 112001,
+        "shield_density_g_cm3": 0.5,
+        "shield_material": "G4_WATER",
+        "shield_thickness_mm": 0,
+        "solution_density_g_cm3": 1.1974966903357804,
+        "source": "cos^2 zenith intensity through the top face x = -946 mm, started 4 mm above",
+        "study": "e12",
+        "target_composition": "isotope_components",
+        "world_half_mm": 2500
+      },
+      "entered": {
+        "A": 5343,
+        "B": 2593,
+        "S1": 10000,
+        "S2": 4928,
+        "S3": 2384
+      },
+      "events": {
+        "coincidence": 5046,
+        "energy_pass": 2,
+        "surviving": 2,
+        "vetoed": 2501
+      },
+      "events_with_neutron_capture": 1,
+      "fates": {
+        "escaped:World": 9998,
+        "stopped:World": 2
+      },
+      "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+      "muon_charge": {
+        "mu+": 5000,
+        "mu-": 5000
+      },
+      "native_command": "cowan_reines_external e12 112001 10000 /data/native",
+      "neutron_captures": 1,
+      "neutron_captures_by_nucleus": {
+        "S3:Z1A1": 1
+      },
+      "raw_sha256": {
+        "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+        "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+        "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+        "captures.csv": "a8a663ac8fa3e353d3d78af2b2836eeb2f2dfe156e7442d335cc65d48bd95d0a",
+        "conditions.json": "ddeae57c61e9a914186f4999f0435f0514ef32ce271179ea3804f10ff10cd224",
+        "deposits.csv": "a49e5e3dd8495338e699466347ac039370b15a53fd68d51d5985f3f1df5ec9e9",
+        "entries.csv": "839dc4d63759f500ab5c7c58455c5936b98782b265a2236bf1fed85a46436cb2",
+        "fates.csv": "727b78d6cff14063df6129da7ceb4efec6d5cbeacfe841a12555efc22dd168e3",
+        "primaries.csv": "daa3d5b5b063404c73aa2fee5e29555b57717913c6408f37c0992fa442c85bab"
+      },
+      "source_moments": [
+        {
+          "expected": 0.8,
+          "mean": 0.8020889786939536,
+          "quantity": "mean cos(theta)",
+          "z": 1.2792329709329409
+        },
+        {
+          "expected": 0,
+          "mean": -2.1894978967001077,
+          "quantity": "mean y at top face",
+          "z": -0.7584643200299559
+        },
+        {
+          "expected": 83333.33333333333,
+          "mean": 83094.72491489479,
+          "quantity": "mean y at top face^2",
+          "z": -0.3201267861793737
+        },
+        {
+          "expected": 0,
+          "mean": 1.8009516866740574,
+          "quantity": "mean z at top face",
+          "z": 0.6238679646592665
+        },
+        {
+          "expected": 83333.33333333333,
+          "mean": 83649.31118937374,
+          "quantity": "mean z at top face^2",
+          "z": 0.4239287792945973
+        }
+      ]
+    },
+    {
+      "coincidence_bins": {
+        "fail_kept": 2497,
+        "fail_vetoed": 2448,
+        "pass_kept": 2,
+        "pass_vetoed": 0
+      },
+      "conditions": {
+        "bin_width_us": 0.125,
+        "cd_per_h": 0.010000089731014744,
+        "cdcl2_mass_fraction": 0.1691,
+        "completed": 10000,
+        "geant4_version_code": 1143,
+        "kinetic_energy_mev": 4000,
+        "layout": "two_triads",
+        "neutron_processes": [
+          "Transportation",
+          "Decay",
+          "hadElastic",
+          "neutronInelastic",
+          "nCapture",
+          "nFission"
+        ],
+        "physics_list": "FTFP_BERT_HP",
+        "primary": "mu- (even event), mu+ (odd event)",
+        "production_cut_mm": 0.1,
+        "seed": 112002,
+        "shield_density_g_cm3": 0.5,
+        "shield_material": "G4_WATER",
+        "shield_thickness_mm": 0,
+        "solution_density_g_cm3": 1.1974966903357804,
+        "source": "cos^2 zenith intensity through the top face x = -946 mm, started 4 mm above",
+        "study": "e12",
+        "target_composition": "isotope_components",
+        "world_half_mm": 2500
+      },
+      "entered": {
+        "A": 5270,
+        "B": 2521,
+        "S1": 10000,
+        "S2": 4821,
+        "S3": 2338
+      },
+      "events": {
+        "coincidence": 4947,
+        "energy_pass": 2,
+        "surviving": 2,
+        "vetoed": 2448
+      },
+      "events_with_neutron_capture": 1,
+      "fates": {
+        "escaped:World": 10000
+      },
+      "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+      "muon_charge": {
+        "mu+": 5000,
+        "mu-": 5000
+      },
+      "native_command": "cowan_reines_external e12 112002 10000 /data/native",
+      "neutron_captures": 1,
+      "neutron_captures_by_nucleus": {
+        "A:Z48A113": 1
+      },
+      "raw_sha256": {
+        "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+        "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+        "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+        "captures.csv": "580c16c675b10c0df64c7b35b218162a430a6e25261f283659d5e9ddaf1ddd12",
+        "conditions.json": "6f66ff9205944714187b1c7f5d832934c37aa72684dc44744d2827ca15794ebd",
+        "deposits.csv": "9d8ae7d690de8f37041a6c76e112e70fe9c7fcd52f3ba4fe70797c18291cacc8",
+        "entries.csv": "e6a7040b2791ff2327397097e5f4d888e010338d543085205b5e0588b949f985",
+        "fates.csv": "e4973ce47401170fbe856e24071c149906d2a0615e2e9480654c6ed3d90dffc8",
+        "primaries.csv": "d1b8681fe018c39a47c0b8dd4bfec00bda4fd762e32d8d674066a152ad903ecd"
+      },
+      "source_moments": [
+        {
+          "expected": 0.8,
+          "mean": 0.7994429429331728,
+          "quantity": "mean cos(theta)",
+          "z": -0.34112639283458496
+        },
+        {
+          "expected": 0,
+          "mean": 0.2849773994258512,
+          "quantity": "mean y at top face",
+          "z": 0.09871906696288481
+        },
+        {
+          "expected": 83333.33333333333,
+          "mean": 83062.521755371,
+          "quantity": "mean y at top face^2",
+          "z": -0.3633318584506564
+        },
+        {
+          "expected": 0,
+          "mean": -1.3034066075158175,
+          "quantity": "mean z at top face",
+          "z": -0.45151329342767643
+        },
+        {
+          "expected": 83333.33333333333,
+          "mean": 82551.49016142386,
+          "quantity": "mean z at top face^2",
+          "z": -1.0489526880801718
+        }
+      ]
+    },
+    {
+      "coincidence_bins": {
+        "fail_kept": 2500,
+        "fail_vetoed": 2475,
+        "pass_kept": 0,
+        "pass_vetoed": 0
+      },
+      "conditions": {
+        "bin_width_us": 0.125,
+        "cd_per_h": 0.010000089731014744,
+        "cdcl2_mass_fraction": 0.1691,
+        "completed": 10000,
+        "geant4_version_code": 1143,
+        "kinetic_energy_mev": 4000,
+        "layout": "two_triads",
+        "neutron_processes": [
+          "Transportation",
+          "Decay",
+          "hadElastic",
+          "neutronInelastic",
+          "nCapture",
+          "nFission"
+        ],
+        "physics_list": "FTFP_BERT_HP",
+        "primary": "mu- (even event), mu+ (odd event)",
+        "production_cut_mm": 0.1,
+        "seed": 112003,
+        "shield_density_g_cm3": 0.5,
+        "shield_material": "G4_WATER",
+        "shield_thickness_mm": 0,
+        "solution_density_g_cm3": 1.1974966903357804,
+        "source": "cos^2 zenith intensity through the top face x = -946 mm, started 4 mm above",
+        "study": "e12",
+        "target_composition": "isotope_components",
+        "world_half_mm": 2500
+      },
+      "entered": {
+        "A": 5269,
+        "B": 2584,
+        "S1": 10000,
+        "S2": 4841,
+        "S3": 2380
+      },
+      "events": {
+        "coincidence": 4975,
+        "energy_pass": 0,
+        "surviving": 0,
+        "vetoed": 2475
+      },
+      "events_with_neutron_capture": 1,
+      "fates": {
+        "escaped:World": 9997,
+        "stopped:World": 3
+      },
+      "image_id": "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75",
+      "muon_charge": {
+        "mu+": 5000,
+        "mu-": 5000
+      },
+      "native_command": "cowan_reines_external e12 112003 10000 /data/native",
+      "neutron_captures": 1,
+      "neutron_captures_by_nucleus": {
+        "S1:Z1A1": 1
+      },
+      "raw_sha256": {
+        "build/datasets.txt": "439a17d46ce3295e12c2ca12d0748768b9bf01d2cc43b2a73ac720528060c2d4",
+        "build/installed.txt": "b3317a597c5b7966656eaa9e39817228c70aa0f70cfea0c62e731b8bdccb6f8f",
+        "build/transport-source.tar.gz": "bea675a41ad884f472e56a1bfbb48d885b58d1ee27c947ad124ff90e2dfeae35",
+        "captures.csv": "cc519d2c5df0f62d2c6cd087e3e5205c597416bbabb920092c403fcccf34cc19",
+        "conditions.json": "18ed61200966a23c4210b35b91851f13472ddb1c5527c5602e6545b44874a07e",
+        "deposits.csv": "bdf692006d638ba456d1f042341b233c2a5a5708c9f84dd3cd0f61177c56bd48",
+        "entries.csv": "ed35c9dc08bf02dffb6ac21a986c8e76c2af7decca000becc7e8abd8633851a5",
+        "fates.csv": "ab18ae9f56e9ba828cb8c0c8575e6065e6373b9a52b57d69c155d78075170d91",
+        "primaries.csv": "0379adcf386c68f1ba405ffba5319de77afba2b91be66bbbc8fa7ef1f12b13a3"
+      },
+      "source_moments": [
+        {
+          "expected": 0.8,
+          "mean": 0.800927662775241,
+          "quantity": "mean cos(theta)",
+          "z": 0.5680751131786048
+        },
+        {
+          "expected": 0,
+          "mean": 1.3063170373907087,
+          "quantity": "mean y at top face",
+          "z": 0.452521495910712
+        },
+        {
+          "expected": 83333.33333333333,
+          "mean": 82670.03478037337,
+          "quantity": "mean y at top face^2",
+          "z": -0.8899083922774202
+        },
+        {
+          "expected": 0,
+          "mean": 2.468270956942135,
+          "quantity": "mean z at top face",
+          "z": 0.8550341408540859
+        },
+        {
+          "expected": 83333.33333333333,
+          "mean": 83500.56025993676,
+          "quantity": "mean z at top face^2",
+          "z": 0.2243584653321788
+        }
+      ]
+    }
+  ],
+  "survivors": [
+    {
+      "classification": "delayed",
+      "energy_left_mev": 4.512640393858511,
+      "energy_right_mev": 0.7797037644504903,
+      "event_id": 3179,
+      "muon_entered": [
+        "S1"
+      ],
+      "neutron_captures": [],
+      "seed": 112001,
+      "time_us": 0.0
+    },
+    {
+      "classification": "delayed",
+      "energy_left_mev": 8.801084856789457,
+      "energy_right_mev": 0.17081100450366501,
+      "event_id": 7222,
+      "muon_entered": [
+        "S1"
+      ],
+      "neutron_captures": [],
+      "seed": 112001,
+      "time_us": 0.0
+    },
+    {
+      "classification": "delayed",
+      "energy_left_mev": 3.7647905795301244,
+      "energy_right_mev": 1.300635857349006,
+      "event_id": 4440,
+      "muon_entered": [
+        "S1"
+      ],
+      "neutron_captures": [],
+      "seed": 112002,
+      "time_us": 0.0
+    },
+    {
+      "classification": "delayed",
+      "energy_left_mev": 6.803256544585928,
+      "energy_right_mev": 0.06530822753535653,
+      "event_id": 7767,
+      "muon_entered": [
+        "S1"
+      ],
+      "neutron_captures": [],
+      "seed": 112002,
+      "time_us": 0.0
+    }
+  ],
+  "triad": {
+    "left": "S1",
+    "right": "S2",
+    "veto": "S3"
+  },
+  "vetoed_among_coincidences": {
+    "fraction": 0.49599144842330306,
+    "k": 7424,
+    "n": 14968,
+    "wilson95": [
+      0.487983693835788,
+      0.5040012600304379
+    ]
+  }
+}

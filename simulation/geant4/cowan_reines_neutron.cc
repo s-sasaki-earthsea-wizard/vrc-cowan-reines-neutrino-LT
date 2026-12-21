@@ -216,7 +216,16 @@ private:
   Output& fOutput;
 };
 
-void WriteConditions(const std::filesystem::path& path, int seed, int count, double saltMassFraction) {
+DetectorConstruction::TargetComposition Composition(std::string_view value) {
+  // "isotopes" is the E06/E10 workaround; "natural" registers natural Cd and Cl as single
+  // elements, which exposes the Geant4 11.4.3 HP capture isotope selection (Bugzilla 2782).
+  if (value == "isotopes") return DetectorConstruction::TargetComposition::IsotopeComponents;
+  if (value == "natural") return DetectorConstruction::TargetComposition::NaturalElements;
+  throw std::runtime_error("Expected target composition 'isotopes' or 'natural'");
+}
+
+void WriteConditions(const std::filesystem::path& path, int seed, int count, double saltMassFraction,
+                     DetectorConstruction::TargetComposition composition) {
   std::ofstream out;
   out.exceptions(std::ios::failbit | std::ios::badbit);
   out.open(path);
@@ -226,8 +235,12 @@ void WriteConditions(const std::filesystem::path& path, int seed, int count, dou
       << ",\n  \"cdcl2_mass_fraction\": " << saltMassFraction
       << ",\n  \"solution_density_g_cm3\": "
       << DetectorConstruction::SolutionDensity(saltMassFraction) / (g / cm3)
-      << ",\n  \"cd_per_h\": " << DetectorConstruction::CadmiumPerHydrogen(saltMassFraction)
-      << ",\n  \"geant4_version_code\": " << G4VERSION_NUMBER
+      << ",\n  \"cd_per_h\": " << DetectorConstruction::CadmiumPerHydrogen(saltMassFraction);
+  // Only the non-default composition is recorded, so default runs keep their E06/E10 bytes.
+  if (composition == DetectorConstruction::TargetComposition::NaturalElements) {
+    out << ",\n  \"target_composition\": \"natural_elements\"";
+  }
+  out << ",\n  \"geant4_version_code\": " << G4VERSION_NUMBER
       << ",\n  \"physics_list\": \"FTFP_BERT_HP\",\n  \"neutron_processes\": [";
   const auto manager = G4Neutron::Definition()->GetProcessManager();
   const auto processes = manager->GetProcessList();
@@ -241,16 +254,18 @@ void WriteConditions(const std::filesystem::path& path, int seed, int count, dou
 }
 
 int main(int argc, char** argv) {
-  if (argc != 4 && argc != 5) {
-    std::cerr << "Usage: cowan_reines_neutron SEED EVENTS NEW_OUTPUT_DIRECTORY [CDCL2_MASS_FRACTION]\n";
+  if (argc < 4 || argc > 6) {
+    std::cerr << "Usage: cowan_reines_neutron SEED EVENTS NEW_OUTPUT_DIRECTORY "
+                 "[CDCL2_MASS_FRACTION [isotopes|natural]]\n";
     return 2;
   }
   try {
     const int seed = PositiveInteger(argv[1]), count = PositiveInteger(argv[2]);
     const double saltMassFraction =
-        argc == 5 ? SaltMassFraction(argv[4]) : DetectorConstruction::DefaultSaltMassFraction;
-    auto detector = new DetectorConstruction(
-        DetectorConstruction::TargetComposition::IsotopeComponents, saltMassFraction);
+        argc >= 5 ? SaltMassFraction(argv[4]) : DetectorConstruction::DefaultSaltMassFraction;
+    const auto composition =
+        argc == 6 ? Composition(argv[5]) : DetectorConstruction::TargetComposition::IsotopeComponents;
+    auto detector = new DetectorConstruction(composition, saltMassFraction);
     Output output(argv[3]);
     Response response;
     CLHEP::MTwistEngine engine(seed);
@@ -267,7 +282,8 @@ int main(int argc, char** argv) {
     manager.Initialize();
     manager.BeamOn(count);
     output.Finish(count);
-    WriteConditions(std::filesystem::path(argv[3]) / "conditions.json", seed, count, saltMassFraction);
+    WriteConditions(std::filesystem::path(argv[3]) / "conditions.json", seed, count, saltMassFraction,
+                    composition);
     std::cout << "Completed " << count << " events, seed " << seed << '\n';
     return 0;
   } catch (const std::exception& error) {

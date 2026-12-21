@@ -72,6 +72,14 @@ F3〜F7b は題を持つ 16:9 の図で、スライド全面に出す。
 | [stolen_pair](../slides-jp/assets/images/stolen_pair.svg) | formal-v1 の E04、シード 42 | 真の遅延が、W = 32 µs で背景の即発に横取りされる実例 |
 | [positron_outcomes](../slides-jp/assets/images/positron_outcomes.svg) | e05-v1 | 陽電子 30,000 個の帰結の内訳 |
 | [cadmium_dependence](../slides-jp/assets/images/cadmium_dependence.svg) | e10-v1 | 遅延の条件を満たした中性子の累積割合 |
+| [correlated_purity](../slides-jp/assets/images/correlated_purity.svg) | e09-v1 と formal-v1 の E04 | 窓幅と純度。相関背景 25 Hz・100 Hz の上限 80%・50% の線 |
+| [correlated_delta_t](../slides-jp/assets/images/correlated_delta_t.svg) | e09-v1 | 相関背景 100 Hz、W = 32 µs で受理した対の Δt の分布（本物・相関背景・偶発、それぞれの総数で正規化） |
+| [on_off_subtraction](../slides-jp/assets/images/on_off_subtraction.svg) | e09-v1 | 偶発を見積もって引いた ON − OFF から本物の対を引いた残り、誤差棒 ±3σ、炉連動の対の真値 |
+| [external_neutron_shield](../slides-jp/assets/images/external_neutron_shield.svg) | e11-v1 | 遅延型の候補を含むイベントの割合（対数目盛、Wilson 95% 区間、0 件は上限） |
+| [muon_veto](../slides-jp/assets/images/muon_veto.svg) | e12-v1 | I・II が同時のミューオンの、エネルギーの条件 × 3 槽目の veto の 2×2 |
+
+2026-12-21 に、E09・E11・E12 の 5 点（上の表の最後の 5 行）を加えた。スライドへの配置はまだしていない。
+2 型色覚の模擬（Machado ほか 2009 の行列）で、青緑と灰の色差が小さかったので（CIE76 の ΔE ≈ 7）、E09 の図では灰の代わりに濃い紺（`INK`）を使った（ΔE ≈ 29）。線種・記号・直接のラベルでも区別している。
 
 ### 窓の選び方と F1
 

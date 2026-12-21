@@ -27,10 +27,21 @@ void AddIsotopeComponents(G4Material& material, const G4Element& element, double
 }
 
 DetectorConstruction::DetectorConstruction(TargetComposition composition, double saltMassFraction)
-    : fComposition(composition), fSaltMassFraction(saltMassFraction) {
-  // The negated comparison also rejects NaN.
-  if (!(saltMassFraction >= 0 && saltMassFraction <= 0.5)) {
+    : DetectorConstruction(Options{composition, saltMassFraction, Layout::SingleTriad, 0,
+                                   DefaultWorldHalf}) {}
+
+DetectorConstruction::DetectorConstruction(const Options& options) : fOptions(options) {
+  // The negated comparisons also reject NaN.
+  if (!(options.saltMassFraction >= 0 && options.saltMassFraction <= 0.5)) {
     throw std::runtime_error("CdCl2 mass fraction must be between 0 and 0.5");
+  }
+  if (!(options.shieldThickness >= 0) ||
+      (options.shieldThickness > 0 && options.layout != Layout::SingleTriad)) {
+    throw std::runtime_error("A shield needs a single triad and a nonnegative thickness");
+  }
+  const double reach = options.layout == Layout::SingleTriad ? SingleTriadHalfX : TwoTriadHalfX;
+  if (!(options.worldHalf > reach && options.worldHalf > FaceHalf + options.shieldThickness)) {
+    throw std::runtime_error("The world does not contain the detector and shield");
   }
 }
 
@@ -52,14 +63,15 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
   auto cd = nist->FindOrBuildElement("Cd");
   auto cl = nist->FindOrBuildElement("Cl");
   const double saltMass = cd->GetA() + 2 * cl->GetA();
-  const bool useIsotopes = fComposition == TargetComposition::IsotopeComponents;
-  const bool hasSalt = fSaltMassFraction > 0;
+  const double saltFraction = fOptions.saltMassFraction;
+  const bool useIsotopes = fOptions.composition == TargetComposition::IsotopeComponents;
+  const bool hasSalt = saltFraction > 0;
   const auto saltComponents = useIsotopes ? cd->GetNumberOfIsotopes() + cl->GetNumberOfIsotopes() : 2;
-  auto solution = new G4Material("CdCl2Solution", SolutionDensity(fSaltMassFraction),
+  auto solution = new G4Material("CdCl2Solution", SolutionDensity(saltFraction),
                                  hasSalt ? 1 + saltComponents : 1, kStateLiquid);
-  solution->AddMaterial(water, 1 - fSaltMassFraction);
-  const double cdFraction = fSaltMassFraction * cd->GetA() / saltMass;
-  const double clFraction = fSaltMassFraction * 2 * cl->GetA() / saltMass;
+  solution->AddMaterial(water, 1 - saltFraction);
+  const double cdFraction = saltFraction * cd->GetA() / saltMass;
+  const double clFraction = saltFraction * 2 * cl->GetA() / saltMass;
   if (!hasSalt) {
     // Pure water: the target has no cadmium or chlorine component.
   } else if (useIsotopes) {
@@ -72,22 +84,42 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
     solution->AddElement(cl, clFraction);
   }
 
-  auto world = new G4LogicalVolume(new G4Box("World", m, m, m),
+  const double worldHalf = fOptions.worldHalf;
+  auto world = new G4LogicalVolume(new G4Box("World", worldHalf, worldHalf, worldHalf),
       nist->FindOrBuildMaterial("G4_AIR"), "World");
   auto outer = new G4PVPlacement(nullptr, {}, world, "World", nullptr, false, 0);
   auto target = new G4LogicalVolume(new G4Box("Target", TargetHalfX, FaceHalf, FaceHalf),
       solution, "Target");
   auto tank = new G4LogicalVolume(new G4Box("Tank", TankHalfX, FaceHalf, FaceHalf),
       nist->FindOrBuildMaterial("G4_XYLENE"), "Tank");
-  auto place = [&](G4LogicalVolume* volume, const char* name, double x, int copy) {
-    auto pv = new G4PVPlacement(nullptr, {x, 0, 0}, volume, name, world, false, copy);
+  auto place = [&](G4LogicalVolume* volume, const char* name, G4ThreeVector position, int copy) {
+    auto pv = new G4PVPlacement(nullptr, position, volume, name, world, false, copy);
     if (pv->CheckOverlaps(1000, 0, true)) {
       throw std::runtime_error("Detector volume overlap: " + G4String(name));
     }
     return pv;
   };
-  place(target, "Target", 0, 0);
-  place(tank, "T0:L", -(TargetHalfX + TankHalfX), 0);
-  place(tank, "T0:R", TargetHalfX + TankHalfX, 1);
+  if (fOptions.layout == Layout::TwoTriads) {
+    // From the top (most negative x): S1, A, S2, B, S3. S2 is shared by both triads.
+    constexpr double pitch = TankHalfX + TargetHalfX;
+    place(tank, "S1", {-2 * pitch, 0, 0}, 0);
+    place(target, "A", {-(TankHalfX + TargetHalfX), 0, 0}, 0);
+    place(tank, "S2", {}, 1);
+    place(target, "B", {TankHalfX + TargetHalfX, 0, 0}, 1);
+    place(tank, "S3", {2 * pitch, 0, 0}, 2);
+    return outer;
+  }
+  // Keep this placement order: E05, E06 and E10 depend on it.
+  place(target, "Target", {}, 0);
+  place(tank, "T0:L", {-(TargetHalfX + TankHalfX), 0, 0}, 0);
+  place(tank, "T0:R", {TargetHalfX + TankHalfX, 0, 0}, 1);
+  if (fOptions.shieldThickness > 0) {
+    const double half = fOptions.shieldThickness / 2;
+    auto material = nist->BuildMaterialWithNewDensity("ShieldWater", "G4_WATER",
+                                                       ShieldDensity * g/cm3);
+    auto shield = new G4LogicalVolume(new G4Box("Shield", SingleTriadHalfX, half, FaceHalf),
+        material, "Shield");
+    place(shield, "Shield", {0, -(FaceHalf + half), 0}, 0);
+  }
   return outer;
 }

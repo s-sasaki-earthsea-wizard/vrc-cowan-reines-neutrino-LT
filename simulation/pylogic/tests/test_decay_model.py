@@ -467,7 +467,29 @@ def test_continuous_initializes_each_stream_once(monkeypatch):
 
     monkeypatch.setattr(decay_model, "make_rng", tracking_rng)
     generate_continuous(CONFIG, duration_s=0.1, seed=SEED, experiment_id=4)
-    assert initialized == list(StreamId)
+    assert initialized == [stream for stream in StreamId if stream <= StreamId.HIT_ID_ASSIGNMENT]
+
+
+def test_correlated_initializes_each_stream_once_per_key(monkeypatch):
+    initialized = []
+
+    def tracking_rng(seed, experiment_id, stream):
+        initialized.append((experiment_id, stream))
+        return make_rng(seed, experiment_id, stream)
+
+    monkeypatch.setattr(decay_model, "make_rng", tracking_rng)
+    sources = (decay_model.CorrelatedSource("cosmic", 10, 4.0, 901),
+               decay_model.CorrelatedSource("reactor", 10, 4.0, 902))
+    decay_model.generate_continuous_correlated(
+        CONFIG, sources, duration_s=0.1, seed=SEED, experiment_id=4)
+    base = [stream for stream in StreamId if stream < StreamId.HIT_ID_ASSIGNMENT]
+    correlated = [stream for stream in StreamId if stream > StreamId.HIT_ID_ASSIGNMENT]
+    assert initialized == [
+        *((4, stream) for stream in base),
+        *((901, stream) for stream in correlated),
+        *((902, stream) for stream in correlated),
+        (4, StreamId.HIT_ID_ASSIGNMENT),
+    ]
 
 
 def test_independent_hit_ids_are_permuted_across_intervals():

@@ -53,6 +53,13 @@ NumPy の `SeedSequence` は大きな整数を複数の 32 bit 語に展開し�
 | 10 | BACKGROUND_DELAYED_TIME |
 | 11 | BACKGROUND_DELAYED_ENERGY |
 | 12 | HIT_ID_ASSIGNMENT |
+| 13 | CORRELATED_COUNT |
+| 14 | CORRELATED_TIME |
+| 15 | CORRELATED_DELAY |
+| 16 | CORRELATED_PROMPT_ENERGY |
+| 17 | CORRELATED_DELAYED_ENERGY |
+
+13〜17 は E09 の相関背景で追加した（[E09 計画](e09_correlated_background_plan.md#モデルe04-からの変更点)）。相関背景の源ごとに、`experiment_id` の位置に源の系列キー（炉非依存 901、炉連動 902）を入れて初期化する。1〜12 の番号と E01〜E04 の系列は変えていない。
 
 `make_rng` は呼び出すたびに同じ初期状態の新規生成器を作る。M1-03 で各系列を試行につき一度初期化し、系列内での抽出順を固定する。実際に使用した系列の初期化材料と抽出順は M2 でメタデータに記録する。乱数系列は窓幅ごとに再初期化しない。
 
