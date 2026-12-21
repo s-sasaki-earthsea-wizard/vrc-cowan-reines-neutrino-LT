@@ -3,7 +3,7 @@
 - 日付: 2026-12-21
 - ステータス: Proposed（範囲と方法の決定。条件・事前の予想・判定は [E07 の計画](../e07_ibd_cadmium_plan.md) で固定し、正式試行 `e07-v1` の結果を [E07 の結果](../e07_ibd_cadmium_results.md) にまとめた。2026-12-21、[同位体の置き換えによる追加の計算](#追加の決定-cd-113-の数密度と標的の材料を分ける2026-12-21)を決定に加えた）
 - 更新対象: [ADR-0007 の E07](0007-geant4-positron-scope.md)、[実装・数値実験計画の E07](../implementation_plan.md#5-数値実験計画)
-- 関連資料: [E07 の計画](../e07_ibd_cadmium_plan.md)、[物理メモ §4 の Cd の量を変えた確認](../physics_notes.md#cd-の量を変えた確認)、[E10 の検証報告](../e10_cadmium_dependence_results.md)、[E09 の計画](../e09_correlated_background_plan.md)
+- 関連資料: [E07 の計画](../e07_ibd_cadmium_plan.md)、[E07 追加の計算の計画](../e07_cd113_substitution_plan.md)、[物理メモ §4 の Cd の量を変えた確認](../physics_notes.md#cd-の量を変えた確認)、[E10 の検証報告](../e10_cadmium_dependence_results.md)、[E09 の計画](../e09_correlated_background_plan.md)
 
 ## 背景
 
@@ -144,7 +144,7 @@ Cd/H を 0.005 から 0.010 にすると、0.75〜7 µs の Cd 捕獲は 1.121 �
 4. Cd/H 0.010 と 0.005 の、0.75〜7 µs の対の数の比 $R_1$ を、Cd-113 の数密度を変えた効果（材料は同じ）と、材料を変えた効果（Cd-113 の数密度は同じ）に分けると、それぞれ 1 と区別できるか。二つの効果は掛け算で分けられるか。
 5. 即発の候補の割合、ε₃′、0.75〜7 µs の Cd 捕獲の割合は、それぞれ材料と Cd-113 の数密度のどちらに付いて変わるか。
 
-条件、事前の予想、判定は、正式試行の前に計画書で固定する。
+条件、事前の予想、判定は、正式試行の前に [E07 追加の計算の計画](../e07_cd113_substitution_plan.md) で固定した。
 
 ### 追加の事前の確認
 
