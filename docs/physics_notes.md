@@ -5,7 +5,7 @@
 - 参照対象: 1956 年 Savannah River 実験（1960 年の詳細報告を含む）
 - 関連する判断: [ADR-0001](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/wiki/ADR-0001-Implementation-and-Experiment-Plan)
 
-VRChat 物理学集会 LT の説明と、後続の Python / Geant4 シミュレーションの設計に共通する物理的な根拠を整理する。歴史的な実測値・装置条件、物理法則から得られる値、教育用モデルの仮定を区別する。出典番号 R1〜R8 は末尾の参考文献に対応する。
+VRChat 物理学集会 LT の説明と、後続の Python / Geant4 シミュレーションの設計に共通する物理的な根拠を整理する。歴史的な実測値・装置条件、物理法則から得られる値、教育用モデルの仮定を区別する。出典番号 R1〜R9 は末尾の参考文献に対応する。
 
 ## 1. 発見までの経緯と二つの実験の違い
 
@@ -117,6 +117,27 @@ $$
 
 歴史的には、信号のエネルギー分布と遅延時間分布、原子炉の稼働状態による信号の差、標的中の陽子に対する依存性、Cd 捕獲に対する依存性、他の放射線による説明を排除する対照測定を組み合わせた（[R2] p. 104 Experimental Results (1)–(5)、[R3] p. 159、[R4] Observation of the Neutrino）。LT では、時間差による選別が有力な手掛かりとなり、複数の独立した根拠が観測の確証を支えたと説明する。
 
+### Cd の量を変えた確認
+
+- 追記日: 2026-12-21（[ADR-0008](adr/0008-e07-ibd-cadmium-dependence.md) の根拠として、[R2] と [R3] の本文を確認した。[R3] p. 169 の数値は、ページの画像でも確かめた）
+- **1956 年の速報**（[R2] p. 104 (4)）には三つの記述がある。
+  - 時間差の分布は、使った Cd の濃度から予想される形とよく一致した。
+  - Cd の濃度を 2 倍にすると、時間差の分布は予想どおりずれ、信号の頻度は増えなかった。
+  - 標的の水から Cd を除くと、原子炉に伴う信号は消えた。
+- **1960 年の詳細報告**は、二つ目のパルスが中性子による根拠を、主に時間差の分布の形と、Cd の濃度を変えたときの分布の変化に置いている（[R3] pp. 168–169）。
+  - 測定は三つで、Cd/H 原子数比（[R3] の記号では α）は 0.005、0.010、0。
+  - 0.005 と 0.010 の時間差の分布は Fig. 14 で比べている。Fig. 14 は Fig. 7 と Fig. 8 のデータを並べ直したものである。
+  - 理論曲線は Monte Carlo による中性子の捕獲時間の分布に、計算した偶発背景を足したもの（[R3] の文献 4: Reines, Cowan, Harrison, and Carter, Rev. Sci. Instr. **25**, 1061 (1954)）。分布は理論曲線とよく合い、濃度を上げると短い捕獲時間の側へはっきりずれた（[R3] p. 169）。
+  - 0.005 は第 1 シリーズ全体の条件である（[R3] p. 163、Fig. 7）。Fig. 7 の理論曲線は、10 µs より先では信頼できないとされている。
+  - 第 2 シリーズの開始時には、次の五つを変えた（[R3] p. 163）。このため、当時の 0.005 と 0.010 の比較は、Cd の量だけを変えた比較ではない。
+    1. Cd の濃度を 0.010 に上げた。
+    2. 中性子側のゲートの下限を 0.2 MeV にして上限をなくし、triad ごとの中性子のエネルギーの和が 3〜11 MeV という条件を加えた。
+    3. 検出槽の上に鉛を足し、標的槽を約 730 kg のパラフィンで囲んだ。
+    4. 遅延同時計測のゲートを 15 µs から 30 µs に延ばした。
+    5. 長い上側のゲートを 60 µs に短くした。
+  - Cd なし（上の triad、原子炉は同じ出力で 118.4 h）では、0.75〜7 µs の範囲の正味の件数は −2 ± 8.7 件だった。11〜25 µs ではなく、7〜25 µs の件数の 6.25/18 を偶発として引いている。率にすると −0.02 ± 0.07 /h で、偶発だけと矛盾しない。0.010 の場合は 1.92 ± 0.09 /h（[R3] p. 169）。
+- [R4] の回顧は、Cd を除いたときの偶発を超える率を 0.2 ± 0.7 /h としている（§2 の「減速材と Cd の役割」）。[R3] の値と比べて、中心値も不確かさも一桁違う。[R3] は件数と時間から計算でき、−2 / 118.4 h ≈ −0.02 /h と合う。どちらもゼロと矛盾しない。差の理由は調べていない。
+
 ## 5. 発表・モデル設計で参照する数値
 
 数値は別の条件・別の物理量を混ぜないよう分類する。不確かさは論文の報告時の表記を保った。
@@ -183,9 +204,10 @@ $$
 - **R3**: F. Reines, C. L. Cowan, Jr., F. B. Harrison, A. D. McGuire, H. W. Kruse, *Detection of the Free Antineutrino*, Physical Review **117**, 159–173 (1960). [DOI](https://doi.org/10.1103/PhysRev.117.159) / [詳細報告 PDF][R3]（装置、時間差・エネルギースペクトル、対照検証）。
 - **R4**: F. Reines, *The Neutrino: From Poltergeist to Particle*, Nobel Lecture, 8 December 1995. [講演 PDF][R4]（当事者による回顧、Hanford Experiment、Savannah River Experiment、Observation of the Neutrino）。
 - **R5**: P. Vogel, J. F. Beacom, *Angular distribution of neutron inverse beta decay*, Physical Review D **60**, 053003 (1999). [DOI](https://doi.org/10.1103/PhysRevD.60.053003) / [著者プレプリント][R5]（Appendix A, Eq. A2）。
-- **R6**: NIST, CODATA 2022 recommended values, *electron mass energy equivalent in MeV*. [定数表][R6]（電子の静止エネルギーの値）。
+- **R6**: NIST, CODATA 2022 recommended values, *electron mass energy equivalent in MeV*. [定数表][R6]（電子の静止エネルギーの値）。陽子と中性子は同じ表の [proton][R6-p] と [neutron][R6-n] の値（E07 の運動学で使う）。
 - **R7**: W. Pauli, open letter to the group of radioactive people at the Gauverein meeting in Tübingen, Zürich, 4 December 1930 (typed copy dated 15 December 1956). CERN Archives, Archives of Wolfgang Pauli, Letter Collection, [Letter-0259][R7] / [scan on Wikimedia Commons][R7-scan] (CC BY 4.0)（連続ベータスペクトルと、スピン 1/2 の中性粒子の提案）。
 - **R8**: NIST Center for Neutron Research, *Neutron scattering lengths and cross sections*. [表][R8]（熱中性子の吸収断面積。値の出典は Neutron News **3**, No. 3, 29–37 (1992)）。
+- **R9**: P. Huber, *On the determination of anti-neutrino spectra from nuclear reactors*, Physical Review C **84**, 024617 (2011). [DOI](https://doi.org/10.1103/PhysRevC.84.024617) / [arXiv:1106.0687v4][R9]（Eq. (22) と Table III の U-235 の係数。著者は、この式を実際のデータ解析や誤差の伝播に使わず、表を使うよう求めている）。
 
 [R1]: https://journals.aps.org/pr/pdf/10.1103/PhysRev.92.830
 [R2]: https://www.nssp.uni-saarland.de/lehre/Vorlesung/Kernphysik_SS19/History/Papers/Cowan_Reines.pdf
@@ -193,6 +215,9 @@ $$
 [R4]: https://www.nobelprize.org/uploads/2018/06/reines-lecture.pdf
 [R5]: https://arxiv.org/pdf/hep-ph/9903554
 [R6]: https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev
+[R6-p]: https://physics.nist.gov/cgi-bin/cuu/Value?mpc2mev
+[R6-n]: https://physics.nist.gov/cgi-bin/cuu/Value?mnc2mev
 [R7]: https://archives.cern.ch/index.php/letter-0259-2
 [R8]: https://www.ncnr.nist.gov/resources/n-lengths/list.html
+[R9]: https://arxiv.org/pdf/1106.0687v4
 [R7-scan]: https://commons.wikimedia.org/wiki/File:Pauli_letter_collection,_letter_to_Lise_Meitner_4_December_1930.pdf
