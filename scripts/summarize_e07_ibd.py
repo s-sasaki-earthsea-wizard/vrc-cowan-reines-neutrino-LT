@@ -421,6 +421,7 @@ def main() -> None:
     off_ids = [f"{BATCH}-off-s{seed}" for seed in OFF_SEEDS]
     if results.exists() or any((raw_root / r).exists() for r in on_ids + off_ids):
         parser.error("Output already exists; choose a new batch")
+    results.parent.mkdir(parents=True, exist_ok=True)
     source = provenance()
     print("Checking the single-particle references and the pilot", flush=True)
     checks = single_particle_checks(raw_root)
@@ -439,7 +440,7 @@ def main() -> None:
                 seed, python_seed = prefix * 100 + i, 700 + i
                 native = raw_root / f"{BATCH}-{label}-s{seed}"
                 print(f"Stage 1 and 2: {native.name}", flush=True)
-                times, meta = read_times(raw_root / f"{BATCH}-primaries-s{python_seed}")
+                times, meta = primaries[i]
                 run = ibd.read_native(native)
                 transport = check_transport(native, run, seed, cdcl2, meta)
                 stage1 = ibd.stage1(run, seed)
@@ -520,18 +521,21 @@ def main() -> None:
         recorded = {f"{BATCH}-on-{label}-s{r['python_seed']}": r["stage2_on"]["raw_sha256"]
                     for label, rs in records.items() for r in rs}
         recorded |= {f"{BATCH}-off-s{r['seed']}": r["raw_sha256"] for r in off}
-        results_stage = Path(tempfile.mkdtemp(prefix=".e07-", dir=results.parent))
-        write_json(results_stage / "aggregate.json", aggregate)
-        for run_id in on_ids + off_ids:
-            if args.stage_dir is None:
-                (stage / run_id).rename(raw_root / run_id)
-                continue
-            # Copy under a hidden name, check every file, then expose it.
-            hidden = raw_root / f".{run_id}"
-            shutil.copytree(stage / run_id, hidden)
-            ibd.require(raw_manifest(hidden) == recorded[run_id], f"Copy of {run_id} differs")
-            hidden.rename(raw_root / run_id)
-        results_stage.rename(results)
+        # The results appear only when everything was written; a failure leaves no directory.
+        with tempfile.TemporaryDirectory(prefix=".e07-", dir=results.parent) as results_temp:
+            results_stage = Path(results_temp) / results.name
+            results_stage.mkdir()
+            write_json(results_stage / "aggregate.json", aggregate)
+            for run_id in on_ids + off_ids:
+                if args.stage_dir is None:
+                    (stage / run_id).rename(raw_root / run_id)
+                    continue
+                # Copy under a hidden name, check every file, then expose it.
+                hidden = raw_root / f".{run_id}"
+                shutil.copytree(stage / run_id, hidden)
+                ibd.require(raw_manifest(hidden) == recorded[run_id], f"Copy of {run_id} differs")
+                hidden.rename(raw_root / run_id)
+            results_stage.rename(results)
     print(f"Saved {results / 'aggregate.json'}", flush=True)
     for name, item in judgments.items():
         print(f"{name}: {'pass' if item['pass'] else 'FAIL'} {item}")
