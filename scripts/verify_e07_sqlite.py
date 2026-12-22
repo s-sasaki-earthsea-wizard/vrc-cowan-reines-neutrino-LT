@@ -12,11 +12,13 @@ the earliest such delayed. Truth: primary neutron fates and E10's capture condit
 
 Stage 2, from the saved hits: within each bin and tank, hits are taken in hit-ID order and
 the n-th left hit pairs with the n-th right hit. Pairs are read from the saved selection;
-a pair is a signal pair when all its hits come from one signal event.
+a pair is a signal pair when all its hits come from one signal event. The pairs are not
+built again here: a pair the selector missed, or a wrong partner within the window, would
+pass unseen as long as the saved file agrees with the aggregate.
 
-Each batch must hold the stages its plan has: e07-v1 every ON run and the OFF runs
-(Python seeds 751-760), e07-cd113-v1 (docs/e07_cd113_substitution_plan.md) stage 1 only.
-Other batches are refused.
+The aggregate must hold the runs and stages its plan fixes, each run once: e07-v1 three
+levels, each with stage 2 ON, and the OFF runs (Python seeds 751-760); e07-cd113-v1
+(docs/e07_cd113_substitution_plan.md) two cells, stage 1 only. Other batches are refused.
 Usage: python scripts/verify_e07_sqlite.py AGGREGATE RAW_ROOT OUTPUT
 """
 
@@ -26,8 +28,13 @@ import json
 import sqlite3
 from pathlib import Path
 
-# Whether each batch's plan has stage 2, and the Python seeds of its OFF runs.
-STAGE2_OFF_SEEDS = {"e07-v1": list(range(751, 761)), "e07-cd113-v1": None}
+# The runs each plan fixes: level label -> Geant4 seed prefix (seeds prefix01-prefix10,
+# Python seeds 701-710), and the OFF seeds of stage 2 (None: the plan has stage 1 only).
+PLANS = {
+    "e07-v1": {"levels": {"cd0": 1070, "cd005": 1071, "cd010": 1072},
+               "off": list(range(751, 761))},
+    "e07-cd113-v1": {"levels": {"m010c005": 1073, "m005c010": 1074}, "off": None},
+}
 RANGES = {"0-30": (1, 241), "0.75-7": (6, 56), "11-25": (88, 200), "0.75-30": (6, 241)}
 GATES = {
     "main": "CASE WHEN l.e BETWEEN 0.15 AND 0.50 AND r.e BETWEEN 0.15 AND 0.50 THEN 'prompt' "
@@ -180,15 +187,25 @@ def stage2(raw: Path) -> dict:
     return result
 
 
-def check_stages(aggregate):
-    """Refuse an aggregate whose stage 2 records differ from what its plan has."""
+def check_plan(aggregate):
+    """Refuse an aggregate whose runs or stage 2 records differ from what its plan fixes."""
     batch = aggregate["batch_id"]
-    if batch not in STAGE2_OFF_SEEDS:
+    if batch not in PLANS:
         raise SystemExit(f"Unknown E07 batch {batch}")
+    plan = PLANS[batch]
+    planned = sorted((label, 700 + i, prefix * 100 + i, f"{batch}-{label}-s{prefix * 100 + i}")
+                     for label, prefix in plan["levels"].items() for i in range(1, 11))
+    held = sorted((label, run["python_seed"], run["seed"], run["run_id"])
+                  for label, runs in aggregate["runs"].items() for run in runs)
+    if held != planned:
+        missing = sorted(set(planned) - set(held))
+        extra = sorted(set(held) - set(planned))
+        raise SystemExit(f"{batch}: runs differ from the plan ({len(held)} held, "
+                         f"{len(planned)} planned; missing {missing}, unplanned {extra})")
     runs = [run for runs in aggregate["runs"].values() for run in runs]
     on = sum("stage2_on" in run for run in runs)
     off = [off["seed"] for off in aggregate.get("off_runs", [])]
-    expected = STAGE2_OFF_SEEDS[batch]
+    expected = plan["off"]
     if expected is None:
         if on or "off_runs" in aggregate:
             raise SystemExit(f"{batch} has stage 1 only, but the aggregate holds stage 2 records")
@@ -209,7 +226,7 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     aggregate = json.loads(args.aggregate.read_text())
-    check_stages(aggregate)
+    check_plan(aggregate)
     checks = []
     for label, runs in aggregate["runs"].items():
         for run in runs:
