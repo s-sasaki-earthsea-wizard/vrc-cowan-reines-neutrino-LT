@@ -7,6 +7,8 @@ and pairs are written next to them (e07-v1-on-<level>-s7SS, e07-v1-off-s75SS).
 Usage: python scripts/summarize_e07_ibd.py RAW_ROOT RESULTS_DIR [--stage-dir LOCAL_DIR]
 With --stage-dir, stage 2 files are written on local disk first and copied to the raw
 root after their SHA-256 is checked.
+The summary stops before writing anything when a plan check (3-5, 7, 8) fails or a run
+used another Cd-113 abundance than the natural one.
 """
 
 import argparse
@@ -29,10 +31,12 @@ from cowan_reines.correlated_evaluation import PeriodCounts, on_off_difference
 from cowan_reines.geant4_response import wilson
 
 ROOT = Path(__file__).resolve().parents[1]
-ANALYSIS_VERSION = "1.0.0"
+ANALYSIS_VERSION = "1.0.1"
 BATCH = "e07-v1"
 LEVELS = (("cd0", 0.0, 1070), ("cd005", 0.09236, 1071), ("cd010", 0.1691, 1072))
 RUNS = range(1, 11)
+# Plan check 5: the pilot's Geant4 seed, level, Python seed and event count.
+PILOT = {"seed": 9072, "fraction": 0.1691, "python_seed": 799, "count": 1000}
 OFF_SEEDS = tuple(750 + i for i in RUNS)
 TOLERANCE_SIGMA = 3
 POISSON_SIGMA = 4
@@ -82,6 +86,15 @@ def provenance() -> dict:
 
 def raw_manifest(path: Path) -> dict:
     return {str(p.relative_to(path)): sha256(p) for p in sorted(path.rglob("*")) if p.is_file()}
+
+
+def file_names(path: Path) -> set:
+    return {str(p.relative_to(path)) for p in path.rglob("*") if p.is_file()}
+
+
+def require_natural_cd113(conditions: dict, name: str) -> None:
+    """E07 runs use natural Cd; transports made before the Cd-113 option omit the scale."""
+    ibd.require(conditions.get("cd113_scale", 1) == 1, f"{name}: Cd-113 abundance is not natural")
 
 
 def read_times(primaries: Path) -> tuple[list[float], dict]:
@@ -350,6 +363,25 @@ def poisson(observed: int, expected: float) -> dict:
             "pass": abs(observed - expected) <= POISSON_SIGMA * math.sqrt(expected)}
 
 
+def pilot_check(raw_root: Path) -> dict:
+    """Plan check 5: both pilot transports hold a formal run's files and ran as planned."""
+    files = file_names(raw_root / f"{BATCH}-{LEVELS[-1][0]}-s{LEVELS[-1][2] * 100 + RUNS[0]}")
+    _, reference = read_times(raw_root / f"{BATCH}-check-primaries-s{PILOT['python_seed']}")
+    pilots = [raw_root / f"{BATCH}-pilot-{x}-s{PILOT['seed']}" for x in "ab"]
+    manifests = [raw_manifest(pilot) for pilot in pilots]
+    for pilot, manifest in zip(pilots, manifests):
+        ibd.require(set(manifest) == files, f"{pilot.name}: files differ from a formal run")
+        _, meta = read_times(pilot / "inputs")
+        ibd.require(meta["seed"] == PILOT["python_seed"] and meta["count"] == PILOT["count"]
+                    and meta["sha256"] == reference["sha256"], f"{pilot.name}: other primaries")
+        run = ibd.read_native(pilot)
+        check_transport(pilot, run, PILOT["seed"], PILOT["fraction"], meta)
+        require_natural_cd113(run.conditions, pilot.name)
+    differing = sorted(name for name in manifests[0].keys() | manifests[1].keys()
+                       if manifests[0].get(name) != manifests[1].get(name))
+    return {"files_differing": differing, "pass": differing == ["execution.json"]}
+
+
 def single_particle_checks(raw_root: Path) -> dict:
     """Plan checks 3-5: E05 and E10 references and the repeated pilot."""
     def compare(k, n, reference):
@@ -360,22 +392,20 @@ def single_particle_checks(raw_root: Path) -> dict:
                 "pass": abs(p - p0) <= TOLERANCE_SIGMA * se}
 
     positron = ibd.read_native(raw_root / f"{BATCH}-check-positron-s107901")
+    require_natural_cd113(positron.conditions, "Positron check")
     tally = ibd.stage1(positron, 107901)["selections"]["main"]
     neutron = ibd.read_native(raw_root / f"{BATCH}-check-neutron-s107911")
+    require_natural_cd113(neutron.conditions, "Neutron check")
     delayed = 0
     for deposits in neutron.deposits:
         sums = {tank: math.fsum(d.energy_mev for d in deposits
                                 if d.source == "capture" and d.detector_id == tank)
                 for tank in ibd.TANKS}
         delayed += ibd.capture_condition(sums["T0:L"], sums["T0:R"], None)
-    pilot_a, pilot_b = (raw_root / f"{BATCH}-pilot-{x}-s9072" for x in "ab")
-    differing = sorted(name for name, digest in raw_manifest(pilot_a).items()
-                       if raw_manifest(pilot_b).get(name) != digest)
     return {
         "positron_prompt_vs_e05": compare(tally["prompt_events"], positron.count, E05_PROMPT),
         "neutron_delayed_vs_e10": compare(delayed, neutron.count, E10_DELAYED),
-        "pilot_repeat": {"files_differing": differing,
-                         "pass": differing == ["execution.json"]},
+        "pilot_repeat": pilot_check(raw_root),
         "native_checks": {"positron": positron.checks, "neutron": neutron.checks},
     }
 
@@ -394,6 +424,12 @@ def main() -> None:
     source = provenance()
     print("Checking the single-particle references and the pilot", flush=True)
     checks = single_particle_checks(raw_root)
+    for name in ("positron_prompt_vs_e05", "neutron_delayed_vs_e10", "pilot_repeat"):
+        ibd.require(checks[name]["pass"], f"Plan check failed before stage 1: {name}")
+    for label, _, prefix in LEVELS:
+        for i in RUNS:
+            native = raw_root / f"{BATCH}-{label}-s{prefix * 100 + i}"
+            require_natural_cd113(json.loads((native / "conditions.json").read_text()), native.name)
     primaries = {i: read_times(raw_root / f"{BATCH}-primaries-s{700 + i}") for i in RUNS}
     with tempfile.TemporaryDirectory(prefix=".e07-", dir=args.stage_dir or raw_root) as temp:
         stage = Path(temp)
@@ -407,11 +443,13 @@ def main() -> None:
                 run = ibd.read_native(native)
                 transport = check_transport(native, run, seed, cdcl2, meta)
                 stage1 = ibd.stage1(run, seed)
+                thermal = thermal_check(stage1["truth"], cdcl2)
+                ibd.require(thermal["pass"], f"{native.name}: thermal cadmium check failed")
                 on = stage2_run(python_seed, stage / f"{BATCH}-on-{label}-s{python_seed}", run, times)
                 records[label].append({
                     "run_id": native.name, "seed": seed, "python_seed": python_seed,
                     "transport": transport, "native_checks": run.checks,
-                    "thermal_check": thermal_check(stage1["truth"], cdcl2),
+                    "thermal_check": thermal,
                     "stage1": stage1, "stage2_on": on, "raw_sha256": raw_manifest(native),
                 })
         off = []
@@ -450,9 +488,12 @@ def main() -> None:
                 [r["stage2_on"]["background_events"] for r in records[label]] == on_bg
                 for label, _, _ in LEVELS),
         }
-        ibd.require(prerequisite["pilot_repeat"]["pass"], "The pilot does not repeat")
-        results_stage = Path(tempfile.mkdtemp(prefix=".e07-", dir=results.parent))
-        write_json(results_stage / "aggregate.json", {
+        failed = [f"poisson.{name}" for name, item in prerequisite["poisson"].items()
+                  if not item["pass"]]
+        if not prerequisite["on_background_shared"]:
+            failed.append("on_background_shared")
+        ibd.require(not failed, f"Plan checks failed: {', '.join(failed)}")
+        aggregate = {
             "analysis_version": ANALYSIS_VERSION, "experiment_id": "E07", "batch_id": BATCH,
             "plan": "docs/e07_ibd_cadmium_plan.md",
             "levels": [{"label": label, "cdcl2_mass_fraction": cdcl2,
@@ -475,10 +516,12 @@ def main() -> None:
             "runs": {label: records[label] for label, _, _ in LEVELS},
             "off_runs": off,
             "provenance": source,
-        })
+        }
         recorded = {f"{BATCH}-on-{label}-s{r['python_seed']}": r["stage2_on"]["raw_sha256"]
                     for label, rs in records.items() for r in rs}
         recorded |= {f"{BATCH}-off-s{r['seed']}": r["raw_sha256"] for r in off}
+        results_stage = Path(tempfile.mkdtemp(prefix=".e07-", dir=results.parent))
+        write_json(results_stage / "aggregate.json", aggregate)
         for run_id in on_ids + off_ids:
             if args.stage_dir is None:
                 (stage / run_id).rename(raw_root / run_id)
