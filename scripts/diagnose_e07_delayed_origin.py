@@ -7,6 +7,7 @@ For every stage 1 event (its own 64 us interval, main selection), each delayed-t
 candidate is classified by its bin (0, the bin of the positron, or later) and by the
 truth sources of the deposits in its two hits (positron, neutron, capture photons).
 The input files are checked against the SHA-256 values in the aggregate before reading.
+An existing output is never replaced.
 Usage: python scripts/diagnose_e07_delayed_origin.py AGGREGATE RAW_ROOT OUTPUT
 """
 
@@ -81,6 +82,8 @@ def main() -> None:
     parser.add_argument("raw_root", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error(f"{args.output} exists; choose a new output")
     aggregate = json.loads(args.aggregate.read_text())
 
     levels = {}
@@ -120,7 +123,8 @@ def main() -> None:
                                ROOT / "simulation/pylogic/src/cowan_reines/ibd_response.py")}},
         "levels": levels,
     }
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    with args.output.open("x") as output:
+        output.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     for label, level in levels.items():
         print(label, level["delayed_events"], level["delayed_candidates"])
 
