@@ -129,13 +129,16 @@ def test_historical_delayed_floor_is_inclusive():
     assert result["historical"]["pairs"] == 1
 
 
-def test_historical_prompt_gate():
-    run = native_run([prompt_delayed_event(0, [2.0], prompt=(0.55, 0.55)),
-                      prompt_delayed_event(1, [2.0], prompt=(0.17, 0.3))])
+@pytest.mark.parametrize(("prompt", "main", "historical"), [
+    ((0.55, 0.55), 0, 1),
+    ((0.17, 0.30), 1, 0),
+])
+def test_historical_prompt_gate(prompt, main, historical):
+    run = native_run([prompt_delayed_event(0, [2.0], prompt=prompt)])
     result = ibd.stage1(run, 4)["selections"]
-    assert result["main"]["prompt_events"] == 1
-    assert result["historical"]["prompt_events"] == 1
-    assert result["main"]["pairs"] == result["historical"]["pairs"] == 1
+    for name, expected in (("main", main), ("historical", historical)):
+        assert result[name]["prompt_events"] == expected
+        assert result[name]["pairs"] == expected
 
 
 @pytest.mark.parametrize("left, right, floor, expected", [
@@ -204,6 +207,40 @@ def stage2_stub(hit_events, signal_events):
 def test_pair_is_signal(events, expected):
     observation = stage2_stub({k: frozenset(v) for k, v in events.items()}, signal_events=2)
     assert ibd.pair_is_signal(Pair((0, 1), (2, 3), 1.0), observation) is expected
+
+
+def test_stage2_counts_tracks_signal_accidental_sums_and_histogram():
+    # Two signal pairs (events 0 and 1; 2 us and 5 us, bins 16 and 40) and one accidental
+    # pair of two background events (3 us, bin 24), all in [0.75, 7) us. The counts are
+    # uneven so that swapping signal and accidental changes them.
+    hits = (
+        Hit(0, 10.0, "T0:L", 0.3), Hit(1, 10.0, "T0:R", 0.3),
+        Hit(2, 12.0, "T0:L", 4.0), Hit(3, 12.0, "T0:R", 4.0),
+        Hit(4, 50.0, "T0:L", 0.3), Hit(5, 50.0, "T0:R", 0.3),
+        Hit(6, 53.0, "T0:L", 4.0), Hit(7, 53.0, "T0:R", 4.0),
+        Hit(8, 100.0, "T0:L", 0.3), Hit(9, 100.0, "T0:R", 0.3),
+        Hit(10, 105.0, "T0:L", 4.0), Hit(11, 105.0, "T0:R", 4.0),
+    )
+    sources = {0: (0, "positron"), 1: (0, "positron"), 2: (0, "capture"), 3: (0, "capture"),
+               4: (2, "background"), 5: (2, "background"), 6: (3, "background"),
+               7: (3, "background"), 8: (1, "positron"), 9: (1, "positron"),
+               10: (1, "capture"), 11: (1, "capture")}
+    hit_events = {hit_id: frozenset({source}) for hit_id, source in sources.items()}
+    obs = ibd.Stage2Observation(hits, hit_events, (), signal_events=2,
+                                background_counts={"prompt": 1, "delayed": 1})
+    rec, _, _, flags = ibd.stage2_counts(obs, ibd.MAIN)
+    assert (rec["prompt_candidates"], rec["delayed_candidates"], rec["accepted_pairs"]) == (3, 3, 3)
+    assert flags == [True, False, True]
+    assert rec["ranges"]["0.75-7"] == {"accepted": 3, "signal": 2, "accidental": 1}
+    assert rec["ranges"]["11-25"] == {"accepted": 0, "signal": 0, "accidental": 0}
+    assert rec["sum_bins"] == {"all": 16 + 24 + 40, "signal": 16 + 40}
+    assert rec["sum_bins_squared"] == {"all": 16**2 + 24**2 + 40**2, "signal": 16**2 + 40**2}
+    histogram = [0] * (ibd.WINDOW_BINS + 1)
+    histogram[16] = histogram[24] = histogram[40] = 1
+    assert rec["delta_t_histogram"] == histogram
+    assert rec["accidental_estimate"]["0.75-7"]["mean"] == pytest.approx(
+        3 * 3 * 6.25 / ibd.STAGE2_DURATION_US
+    )
 
 
 def test_accidental_range_uses_the_window_ends():

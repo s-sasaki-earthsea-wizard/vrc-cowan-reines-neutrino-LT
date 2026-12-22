@@ -107,6 +107,14 @@ def test_cos_theta_inverse_cdf_reaches_both_ends():
         assert cdf == pytest.approx(uniform, abs=1e-14)
 
 
+def test_neutrino_direction_matches_plan():
+    # Plan, primaries item 4: (cos 33 deg, sin 33 deg, 0), with +x down and -y toward the reactor.
+    direction = ibd.neutrino_direction()
+    tilt = math.radians(33.0)
+    assert direction == pytest.approx([math.cos(tilt), math.sin(tilt), 0.0], abs=1e-12)
+    assert direction[0] > 0 and direction[1] > 0 and direction[2] == 0.0
+
+
 def test_conservation_and_neutron_mass():
     events = sample(20000)
     energy = events.neutrino_energy_mev
@@ -196,3 +204,15 @@ def test_isotropic_directions_have_no_preferred_axis():
     directions = ibd.isotropic(make_rng(7005, 7, StreamId.IBD_POSITRON_DIRECTION), 100000)
     assert np.linalg.norm(directions, axis=1) == pytest.approx(1, abs=1e-12)
     assert np.all(np.abs(directions.mean(axis=0)) < 5 * math.sqrt(1 / 3 / 100000))
+
+
+def test_sample_ibd_angular_distribution():
+    # Plan check 2 on the generated events, not only on the sampler at one speed. The density
+    # 1 + a v cos(theta) is linear in v, so a mixture of speeds follows the mean speed exactly.
+    events = sample(200_000, seed=7001)
+    energy = events.neutrino_energy_mev - (MN - MP)
+    speed = np.sqrt(1 - (ME / energy) ** 2)
+    slope = (1 - 1.26**2) / (1 + 3 * 1.26**2) * speed.mean()
+    observed, edges = np.histogram(events.cos_theta, bins=np.linspace(-1, 1, 21))
+    expected = energy.size * np.diff(edges / 2 + slope * edges**2 / 4)
+    assert stats.chisquare(observed, expected).pvalue >= 1e-3
