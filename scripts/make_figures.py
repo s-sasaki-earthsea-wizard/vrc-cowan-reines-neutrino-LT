@@ -6,6 +6,7 @@ sit inside a slide: they are drawn at their displayed size, so 18 pt is 24 px on
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -163,6 +164,11 @@ def figure_f3(output: Path) -> None:
     ax.set_xticks(range(9))
     ax.set_xlabel("離散ヒットの記録時刻 (µs)   ｜   Δt = 3 µs   ｜   0 < Δt ≤ W")
     save(fig, output, "F3_waveform_and_windows")
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def read_json(path: Path) -> dict:
@@ -941,6 +947,132 @@ def figure_muon_veto(output: Path, data: dict) -> None:
     save(fig, output, "muon_veto", 192)
 
 
+E07_STYLES = {"cd005": ("#e0a47c", "--", "Cd/H = 0.005"), "cd010": ("#9c3d0a", "-", "Cd/H = 0.010")}
+
+
+def e07_levels(data: dict) -> dict:
+    """Return the two cadmium levels compared in E07, checked against the plan."""
+    levels = {level["label"]: level for level in data["levels"]}
+    if list(levels) != ["cd0", "cd005", "cd010"] or data["bin_width_us"] != .125:
+        raise ValueError("Expected the three E07 levels on the 0.125 us lattice")
+    return data["stage1"]
+
+
+def figure_ibd_delay(output: Path, data: dict, group: int = 4) -> None:
+    """Compare the stage 1 delay distributions of the two cadmium levels (E07)."""
+    stage1 = e07_levels(data)
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.125, .155, .84, .745])
+    axis_label(fig, f"対 / 生成した事象（{group * .125:g} µs ごと、各約 10 万事象）")
+    for low, high, name in ((.75, 7, "0.75〜7 µs"), (11, 25, "11〜25 µs")):
+        ax.axvspan(low, high, color="#eef2f6", lw=0, zorder=0)
+        ax.text((low + high) / 2, .0076, name, ha="center", va="top", fontsize=15, color=GRAY)
+    for key, (color, dash, name) in E07_STYLES.items():
+        level = stage1[key]["main"]
+        counts = np.asarray(level["delta_t_histogram"][1:])
+        if len(counts) != 240 or counts.sum() != level["pairs"]:
+            raise ValueError("Expected 240 delay bins holding every pair")
+        share = counts.reshape(-1, group).sum(axis=1) / level["events"]
+        edges = np.arange(len(share) + 1) * group * .125
+        ax.stairs(share, edges, color=color, ls=dash, lw=3)
+        mean = level["m1_us"]["mean"]
+        ax.axvline(mean, ymax=.9, color=color, ls=dash, lw=1.4)
+    ax.text(8.2, .0058, "Cd/H = 0.010\n" f"m₁ = {stage1['cd010']['main']['m1_us']['mean']:.2f} µs",
+            color="#9c3d0a", weight="bold", fontsize=16, va="center")
+    ax.text(12.6, .0030, "Cd/H = 0.005\n" f"m₁ = {stage1['cd005']['main']['m1_us']['mean']:.2f} µs",
+            color="#b8693b", weight="bold", fontsize=16, va="center")
+    ax.set(xlim=(0, 30), xlabel="即発から遅延までの時間差 Δt (µs)")
+    ax.set_ylim(0, .0078)
+    ax.set_xticks([0, 7, 11, 25, 30])
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
+    ax.xaxis.grid(False)
+    save(fig, output, "ibd_delay_cadmium", 192)
+
+
+def figure_ibd_ratios(output: Path, data: dict) -> None:
+    """Split the 0.010 / 0.005 ratio into detection and capture factors (E07 stage 1)."""
+    stage1 = e07_levels(data)
+    low, high = stage1["cd005"], stage1["cd010"]
+
+    def counts(level, key):
+        main, truth = level["main"], level["truth"]
+        return {
+            "prompt": main["prompt_events"], "delayed": main["delayed_events"],
+            "capture": truth["target_cadmium_0.75_7us"],
+            "pairs_short": main["ranges"]["0.75-7"], "pairs_long": main["ranges"]["0-30"],
+        }[key]
+
+    rows = [
+        ("即発の候補", "prompt", INK),
+        ("遅延の候補", "delayed", INK),
+        ("Cd 捕獲\n（0.75〜7 µs）", "capture", TEAL),
+        ("対\n（0.75〜7 µs）", "pairs_short", "#9c3d0a"),
+        ("対\n（0〜30 µs）", "pairs_long", "#9c3d0a"),
+    ]
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.3, .155, .67, .72])
+    axis_label(fig, "Cd/H 0.010 / 0.005 の比（段階 1、誤差棒 ±3σ）")
+    for y, (label, key, color) in enumerate(reversed(rows)):
+        a, b = counts(high, key), counts(low, key)
+        if high["truth"]["events"] != low["truth"]["events"]:
+            raise ValueError("Both levels must use the same primaries")
+        value = a / b
+        sigma = value * np.sqrt(1 / a + 1 / b)
+        ax.errorbar(value, y, xerr=3 * sigma, fmt="o", color=color, ms=10, capsize=5, lw=2.4)
+        ax.text(1.255, y, f"{value:.3f}", va="center", ha="right", fontsize=17, weight="bold",
+                color=color)
+    ax.axvline(1, color=INK, lw=1.4)
+    ax.set_yticks(range(len(rows)), [label for label, _, _ in reversed(rows)], fontsize=16)
+    ax.set_xlim(.84, 1.26)
+    ax.set_xticks([.9, 1, 1.1, 1.2])
+    ax.set_xlabel("比")
+    ax.tick_params(axis="y", length=0)
+    ax.yaxis.grid(False)
+    save(fig, output, "ibd_cadmium_ratios", 192)
+
+
+E07_CD113_ROWS = (
+    ("Cd-113 を 2 倍\n（材料 0.005）", "A5", TEAL),
+    ("Cd-113 を 2 倍\n（材料 0.010）", "A10", TEAL),
+    ("材料を 0.010 に\n（Cd-113 0.005）", "B5", "#9c3d0a"),
+    ("材料を 0.010 に\n（Cd-113 0.010）", "B10", "#9c3d0a"),
+)
+
+
+def figure_ibd_cd113(output: Path, data: dict, natural: dict) -> None:
+    """Split R1 into the Cd-113 and target-material factors (E07 Cd-113 substitution)."""
+    stage1 = e07_levels(natural)
+    if (list(data["cells"]) != ["cd005", "m010c005", "m005c010", "cd010"]
+            or not data["all_judgments_pass"]):
+        raise ValueError("Expected the judged e07-cd113-v1 2x2")
+    factors = data["factors"]["0.75-7"]
+    low, high = (stage1[key]["main"]["ranges"]["0.75-7"] for key in ("cd005", "cd010"))
+    r1 = high / low
+    if not np.isclose(r1, factors["R1_check"]["R1"], rtol=1e-12):
+        raise ValueError("The e07-v1 aggregate does not match the substitution's R1")
+    rows = [(label, factors[key]["value"], factors[key]["sigma"], data["predictions"][key]["predicted"],
+             color) for label, key, color in E07_CD113_ROWS]
+    rows.append(("両方を変える\n（e07-v1 の R₁）", r1, r1 * np.sqrt(1 / high + 1 / low), None, INK))
+    fig = slide_figure(640, 424)
+    ax = fig.add_axes([.335, .155, .515, .72])
+    axis_label(fig, "0.75〜7 µs の対の比（±3σ、帯は事前の予想）")
+    for y, (label, value, sigma, predicted, color) in enumerate(reversed(rows)):
+        if predicted is not None:
+            ax.fill_betweenx([y - .3, y + .3], *predicted, color=color, alpha=.16, lw=0)
+        ax.errorbar(value, y, xerr=3 * sigma, fmt="o", color=color, ms=10, capsize=5, lw=2.4)
+        ax.text(1.03, y, f"{value:.3f}", va="center", ha="left", fontsize=17, weight="bold",
+                color=color, transform=ax.get_yaxis_transform())
+    ax.axvline(1, color=INK, lw=1.4)
+    ax.set_yticks(range(len(rows)), [row[0] for row in reversed(rows)], fontsize=15)
+    ax.set_xlim(.8, 1.25)
+    ax.set_ylim(-.6, len(rows) - .4)
+    ax.set_xticks([.8, .9, 1, 1.1, 1.2])
+    ax.set_xlabel("比")
+    ax.tick_params(axis="y", length=0)
+    ax.yaxis.grid(False)
+    save(fig, output, "ibd_cd113_factors", 192)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "data/results")
@@ -975,6 +1107,17 @@ def main():
         return
     if data.get("experiment_id") == "E12":
         figure_muon_veto(args.output_dir, data)
+        return
+    if data.get("experiment_id") == "E07" and data["batch_id"] == "e07-cd113-v1":
+        reference = data["prerequisite_checks"]["e07_v1_aggregate"]
+        path = args.results_dir / "e07-v1" / "aggregate.json"
+        if not reference["pass"] or sha256(path) != reference["sha256"]:
+            raise ValueError("The e07-v1 aggregate differs from the one the substitution used")
+        figure_ibd_cd113(args.output_dir, data, read_json(path))
+        return
+    if data.get("experiment_id") == "E07":
+        figure_ibd_delay(args.output_dir, data)
+        figure_ibd_ratios(args.output_dir, data)
         return
     if (data["aggregation_version"], data["model"], data["tau_us"],
         data["seeds"], data["windows_us"], data["all_preregistered_checks_pass"]) != (

@@ -21,5 +21,10 @@ target_include_directories(cowan_reines_external PRIVATE include ${Geant4_INCLUD
 target_compile_features(cowan_reines_external PRIVATE cxx_std_17)
 target_link_libraries(cowan_reines_external PRIVATE ${Geant4_LIBRARIES})
 
-install(TARGETS cowan_reines_sim cowan_reines_neutron cowan_reines_external)
+add_executable(cowan_reines_ibd cowan_reines_ibd.cc src/DetectorConstruction.cc)
+target_include_directories(cowan_reines_ibd PRIVATE include ${Geant4_INCLUDE_DIRS})
+target_compile_features(cowan_reines_ibd PRIVATE cxx_std_17)
+target_link_libraries(cowan_reines_ibd PRIVATE ${Geant4_LIBRARIES})
+
+install(TARGETS cowan_reines_sim cowan_reines_neutron cowan_reines_external cowan_reines_ibd)
 install(FILES macros/run.mac DESTINATION ${CMAKE_INSTALL_DATADIR}/e05)

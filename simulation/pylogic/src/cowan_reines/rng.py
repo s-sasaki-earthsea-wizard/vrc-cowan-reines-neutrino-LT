@@ -30,6 +30,11 @@ class StreamId(IntEnum):
     CORRELATED_DELAY = 15
     CORRELATED_PROMPT_ENERGY = 16
     CORRELATED_DELAYED_ENERGY = 17
+    # Inverse beta decay primaries (E07). Event count and times reuse SIGNAL_COUNT
+    # and SIGNAL_TIME.
+    IBD_NEUTRINO_ENERGY = 18
+    IBD_POSITRON_DIRECTION = 19
+    IBD_VERTEX = 20
 
 
 def seed_material(seed: int, experiment_id: int, stream_id: StreamId) -> list[int]:
