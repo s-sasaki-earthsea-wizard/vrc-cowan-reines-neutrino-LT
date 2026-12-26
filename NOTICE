@@ -1,8 +1,11 @@
 vrc-cowan-reines-neutrino-LT
+Copyright 2026 Syota Sasaki
 
-This file lists the parts of this repository that come from other works.
-Each of them keeps its own terms. The license of the repository's own
-content is not stated in this file.
+The code, documents, slides, figures and results made for this repository
+are licensed under the Apache License, Version 2.0, or (at your option)
+any later version. See LICENSE.
+
+The parts described below as coming from other works keep their own terms.
 
 --------------------------------------------------------------------------
 lt-slide-template (slide theme, build scripts, page skeleton)
