@@ -133,6 +133,11 @@ make geant4-build
 
 図の再生成は保存済みの正式集計を読むだけで、生データは不要。詳細は M2-03 / M2-04 の記録を参照。
 
+## ライセンス
+
+このリポジトリで作成したコード・文書・スライド・図・計算結果は、Apache License 2.0 またはそれ以降の版（利用者が選択）で利用できる。全文は [LICENSE](LICENSE) を参照。
+第三者の著作物とテンプレート由来の部分は対象外で、それぞれの条件に従う（[NOTICE](NOTICE)）。
+
 ## その他
 
 スライドは [reveal.js](https://github.com/hakimel/reveal.js)（MIT License）と [lt-slide-template](https://github.com/s-sasaki-earthsea-wizard/lt-slide-template)（Apache License 2.0）を利用している。

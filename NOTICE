@@ -1,8 +1,11 @@
 vrc-cowan-reines-neutrino-LT
+Copyright 2026 Syota Sasaki
 
-This file lists the parts of this repository that come from other works.
-Each of them keeps its own terms. The license of the repository's own
-content is not stated in this file.
+The code, documents, slides, figures and results made for this repository
+are licensed under the Apache License, Version 2.0, or (at your option)
+any later version. See LICENSE.
+
+The parts described below as coming from other works keep their own terms.
 
 --------------------------------------------------------------------------
 lt-slide-template (slide theme, build scripts, page skeleton)
@@ -69,8 +72,11 @@ scripts/subset-fonts.sh from the TTFs in https://github.com/google/fonts.
 --------------------------------------------------------------------------
 Images (slides-jp/assets/images/)
 --------------------------------------------------------------------------
-F3_* to F7b_*, background_pairs.*, cadmium_dependence.*, positron_outcomes.*,
-record_and_pairs.*, signal_pairs.*, stolen_pair.* and tradeoff.* are made by
+F3_* to F7b_*, background_pairs.*, cadmium_dependence.*,
+correlated_delta_t.*, correlated_purity.*, external_neutron_shield.*,
+ibd_cadmium_ratios.*, ibd_cd113_factors.*, ibd_delay_cadmium.*, muon_veto.*,
+on_off_subtraction.*, positron_outcomes.*, record_and_pairs.*,
+signal_pairs.*, stolen_pair.* and tradeoff.* are made by
 scripts/make_figures.py from the results in data/results/. Their text is
 drawn as outlines of the font recorded in
 docs/m2_04_presentation_figures.md.
