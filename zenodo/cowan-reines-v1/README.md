@@ -209,6 +209,8 @@ python3 scripts/verify_e07_sqlite.py data/results/e07-v1/aggregate.json data/raw
 python3 scripts/verify_e07_sqlite.py data/results/e07-cd113-v1/aggregate.json data/raw/e07-cd113-v1 /tmp/e07-cd113.json
 ```
 
+The scripts stop with an error when a number differs. Their reports equal the files `sqlite_check.json` in `data/results/`, except for the version of SQLite.
+
 `simulation/README.md` in the repository has the commands that run the simulations again.
 
 ## How to cite

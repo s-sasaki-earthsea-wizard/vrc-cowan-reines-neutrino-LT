@@ -51,6 +51,7 @@ Wiki に全文を複製せず、レビュー中の内容を紹介する場合は
 ├── scripts/                  # data/ の生成・スライド用図の生成（Python）、スライドのフォントと reveal.js の更新（sh）
 ├── data/                     # シミュレーション結果の要約データ
 ├── docs/                     # 構成メモ、物理メモ
+├── zenodo/                   # Zenodo で公開するデータセットの設定と文書
 └── slides-jp/                # reveal.js スライド（reveal.js とフォントは vendor/ に同梱）
 ```
 
@@ -135,9 +136,15 @@ make geant4-build
 
 図の再生成は保存済みの正式集計を読むだけで、生データは不要。詳細は M2-03 / M2-04 の記録を参照。
 
+### 生データ（Zenodo）
+
+生データ（約 8.2 GB、圧縮して約 2.9 GB）は Git に入れず、Zenodo で公開する準備をしている（未公開）。
+梱包、検査、下書きの手順は [zenodo/README.md](zenodo/README.md) を参照。
+
 ## ライセンス
 
 このリポジトリで作成したコード・文書・スライド・図・計算結果は、Apache License 2.0 またはそれ以降の版（利用者が選択）で利用できる。全文は [LICENSE](LICENSE) を参照。
+Zenodo で公開するデータセット（生データと集計）は CC BY 4.0 とする。`data/results/` の集計は両方に含まれ、どちらの条件でも利用できる（[zenodo/README.md](zenodo/README.md)）。
 第三者の著作物とテンプレート由来の部分は対象外で、それぞれの条件に従う（[NOTICE](NOTICE)）。
 
 ## その他
