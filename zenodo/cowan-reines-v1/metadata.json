@@ -12,6 +12,9 @@
   "license": "cc-by-4.0",
   "version": "1.0.0",
   "language": "eng",
+  "custom": {
+    "code:codeRepository": "https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT"
+  },
   "keywords": [
     "neutrino",
     "Cowan-Reines experiment",
