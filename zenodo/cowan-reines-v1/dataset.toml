@@ -1,0 +1,65 @@
+# The dataset of the Cowan-Reines runs, read by zenodo-dataset-publisher (see `make zenodo-list`).
+# The root holds two links made by `make zenodo-root`: raw (raw simulation output) and results (data/results).
+[dataset]
+name = "cowan-reines-neutrino"
+version = "1.0.0"
+mtime_utc = "2026-12-21T16:13:03Z"  # commit time of the last regenerated result (e07-cd113-v1)
+repository = "https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT"
+
+[documents]
+run_info = "run-info.json"
+
+[scan]
+patterns = ["[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+[.](com|jp|org|net)"]  # mail addresses
+allow = ["license@geant4[.]org"]  # quoted from the Geant4 Software License in README.md
+
+[defaults]
+compression = "gz"  # almost all of the volume is CSV
+exclude = ["**/.claude/**", "**/.DS_Store"]
+
+[[archive]]
+name = "results"
+source = "results"
+require = ["*/aggregate.json", "e06-natural-check/summary.json"]
+
+[[archive]]
+name = "formal-v1"
+source = "raw"
+include = ["formal-v1-E*/**"]
+require = ["formal-v1-E0[1-4]-s42/metadata.json", "formal-v1-E0[1-4]-s43/metadata.json", "formal-v1-E0[1-4]-s44/metadata.json"]
+
+[[archive]]
+name = "e05-v1"
+source = "raw"
+include = ["e05-v1-s*/**"]
+require = ["e05-v1-s10501/metadata.json", "e05-v1-s10502/metadata.json", "e05-v1-s10503/metadata.json"]
+
+[[archive]]
+name = "e06-v1"
+source = "raw"
+include = ["e06-v1-s*/**"]
+require = ["e06-v1-s10601/events.csv", "e06-v1-s10602/events.csv", "e06-v1-s10603/events.csv"]
+
+[[archive]]
+source = "raw/e06-natural-check"
+
+[[archive]]
+source = "raw/e07-v1"
+
+[[archive]]
+source = "raw/e07-cd113-v1"
+
+[[archive]]
+source = "raw/e09-v1"
+
+[[archive]]
+name = "e10-v1"
+source = "raw"
+include = ["e10-v1-s*/**"]
+require = ["e10-v1-s110*/events.csv", "e10-v1-s111*/events.csv", "e10-v1-s112*/events.csv", "e10-v1-s113*/events.csv"]
+
+[[archive]]
+source = "raw/e11-v1"
+
+[[archive]]
+source = "raw/e12-v1"

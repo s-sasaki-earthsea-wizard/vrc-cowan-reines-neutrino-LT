@@ -1,0 +1,63 @@
+{
+  "simulation": {
+    "geant4": "11.4.3 (commit 2ee379e6843e55b9c6bbb835d2a2b03cc998fef0)",
+    "g4ndl": "4.7.1",
+    "compiler": "GCC 13.3.0",
+    "cmake": "3.28.3",
+    "container": "Ubuntu 24.04, Linux arm64, single thread",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "python_host": "macOS arm64"
+  },
+  "run_dates_jst": {
+    "formal-v1": "2026-12-05",
+    "e05-v1": "2026-12-06",
+    "e06-v1": "2026-12-14",
+    "e10-v1": "2026-12-20",
+    "e06-natural-check": "2026-12-21",
+    "e07-v1": "2026-12-21",
+    "e07-cd113-v1": "2026-12-21",
+    "e09-v1": "2026-12-21",
+    "e11-v1": "2026-12-21",
+    "e12-v1": "2026-12-21"
+  },
+  "docker_image_ids": {
+    "e05-v1": [
+      "sha256:802a36dd94788fb9ecc5179bddd72d8707bb1ebc49ad9f12c9eee279a67d23c8"
+    ],
+    "e06-v1": [
+      "sha256:874f37f634620bcd7e0837ae47198a07983e72212b0d44b975d1d23417600491"
+    ],
+    "e06-natural-check": [
+      "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75"
+    ],
+    "e07-v1": [
+      "sha256:148ddbb61c417c5ae06c1c7516d28852b712d04d58d306a0a2564d98c5f5f04d"
+    ],
+    "e07-cd113-v1": [
+      "sha256:d8dfce9b2df54b81e40f0a2effa88d6e64417f73c63f3b39c9af2528d59d75b8"
+    ],
+    "e10-v1": [
+      "sha256:442421255296175cb1909531341abd3e78519653e9d26f2b74e8b60db5e15ac7"
+    ],
+    "e11-v1": [
+      "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75"
+    ],
+    "e12-v1": [
+      "sha256:4cae13c53efd31952804d959442b9829e797776d2297129a134797a3b87f4e75"
+    ]
+  },
+  "documents": {
+    "formal-v1": "docs/m2_03_formal_experiments.md",
+    "e05-v1": "docs/e05_positron_response_results.md",
+    "e06-v1": "docs/e06_neutron_response_results.md",
+    "e06-natural-check": "docs/e06_neutron_response_results.md",
+    "e07-v1": "docs/e07_ibd_cadmium_results.md",
+    "e07-cd113-v1": "docs/e07_cd113_substitution_results.md",
+    "e09-v1": "docs/e09_correlated_background_results.md",
+    "e10-v1": "docs/e10_cadmium_dependence_results.md",
+    "e11-v1": "docs/e11_external_neutron_shield_results.md",
+    "e12-v1": "docs/e12_cosmic_muon_veto_results.md"
+  }
+}

@@ -1,0 +1,16 @@
+<p>Raw output and summaries of simulations that follow the method of the 1956 detection of reactor antineutrinos by Cowan, Reines and their colleagues: a positron gives a prompt signal, and the capture of the neutron on cadmium a delayed one a few microseconds later. The simulations ask how well this delayed coincidence separates the signal from the events that can imitate it.</p>
+<p><strong>Two kinds of simulation.</strong> An idealized model in Python makes synthetic signals and backgrounds and runs the selection (E01&ndash;E04, E09). Geant4 11.4.3 transports positrons, neutrons, whole inverse beta decay events and cosmic-ray muons through slabs of cadmium chloride solution and xylene (E05&ndash;E07, E10&ndash;E12).</p>
+<p><strong>Not a reproduction of the 1956 apparatus.</strong> The geometry, the sources and the background rates are simplified or chosen for illustration, and the detector response has no light transport and no measurement error. The fractions and rates are not the efficiencies or the background rates of the experiment.</p>
+<p><strong>Some results, within the model.</strong></p>
+<ul>
+<li>Widening the coincidence window from 1 to 16 &micro;s raises the accepted signals from 22.5&nbsp;% to 95.0&nbsp;% and lowers the purity from 84.0&nbsp;% to 59.5&nbsp;%.</li>
+<li>Of 30,000 neutrons in the target, 14 make a delayed signal without cadmium and 10,242 at Cd/H = 0.010.</li>
+<li>Raising Cd/H from 0.005 to 0.010 shortens the mean time difference of the pairs from 3.02 to 2.68 &micro;s and hardly changes their number (ratio 1.014 &plusmn; 0.023, 0.75&ndash;7 &micro;s).</li>
+<li>Correlated background that does not depend on the reactor cancels in reactor ON &minus; OFF; the part that follows the reactor stays.</li>
+<li>Of 30,000 neutrons from outside, 895 make a delayed candidate, and none behind 1,016 mm of water at 0.5 g/cm&sup3;.</li>
+</ul>
+<p>The predictions were written down before the runs. The README lists those that failed, the conditions of every run and the known limitations.</p>
+<p><strong>Files.</strong> <code>results.tar.gz</code> has the summaries of all experiments. The other ten archives hold the raw tables (CSV), the logs, the conditions and the source code of the runs, one archive per experiment. Each archive has a <code>SHA256SUMS</code> of its content. Start with <code>README.md</code>.</p>
+<p><strong>Code:</strong> <a href="https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/tree/dataset-v1.0.0">github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT</a>, tag <code>dataset-v1.0.0</code>. The documents there are in Japanese.</p>
+<p><strong>Licence.</strong> CC BY 4.0 for the data and the documents. Source code inside the archives is under the Apache License 2.0 or later, and the files <code>G4DatasetDefinitions.cmake</code> are under the Geant4 Software License; the README has the details. This product includes software developed by Members of the Geant4 Collaboration (http://cern.ch/geant4).</p>
+<p>This description and the packaging were prepared with AI assistance.</p>

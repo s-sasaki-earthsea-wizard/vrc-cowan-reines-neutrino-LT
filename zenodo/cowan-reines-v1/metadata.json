@@ -1,0 +1,67 @@
+{
+  "upload_type": "dataset",
+  "title": "Simulations of the Cowan–Reines neutrino experiment: delayed coincidence, detector response and backgrounds (Python and Geant4)",
+  "creators": [
+    {
+      "name": "Sasaki, Syota",
+      "affiliation": "Earthsea Wizard Tech Lab",
+      "orcid": "0009-0006-4124-2649"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "neutrino",
+    "Cowan-Reines experiment",
+    "inverse beta decay",
+    "delayed coincidence",
+    "neutron capture",
+    "cadmium",
+    "Geant4",
+    "Monte Carlo simulation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/tree/dataset-v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.1126/science.124.3212.103",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRev.117.159",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.60.053003",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevC.84.024617",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/S0168-9002(03)01368-8",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1109/TNS.2006.869826",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.nima.2016.06.125",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}
