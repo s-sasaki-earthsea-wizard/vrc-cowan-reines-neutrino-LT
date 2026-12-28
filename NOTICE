@@ -5,8 +5,9 @@ The code, documents, slides, figures and results made for this repository
 are licensed under the Apache License, Version 2.0, or (at your option)
 any later version. See LICENSE.
 
-The dataset prepared for Zenodo (zenodo/) is released under CC BY 4.0. The
-results in data/results/ are part of both; use them under either licence.
+The dataset published on Zenodo (https://doi.org/10.5281/zenodo.25713612,
+prepared in zenodo/) is released under CC BY 4.0. The results in
+data/results/ are part of both; use them under either licence.
 
 The parts described below as coming from other works keep their own terms.
 

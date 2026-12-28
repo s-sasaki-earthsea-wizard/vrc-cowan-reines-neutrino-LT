@@ -1,9 +1,9 @@
 # Zenodo で公開するデータセット
 
-E01〜E12 の生データと集計を [Zenodo](https://zenodo.org/) で公開するための設定と文書。
+E01〜E12 の生データと集計を [Zenodo](https://zenodo.org/) で公開したときの設定と文書。
 梱包と送信には [zenodo-dataset-publisher](https://github.com/s-sasaki-earthsea-wizard/zenodo-dataset-publisher) を使う（`uvx` が取得するので、導入は要らない）。
 
-**状況: 準備中。DOI はまだ無い。**
+**状況: 版 1.0.0 を公開済み。[doi:10.5281/zenodo.25713612](https://doi.org/10.5281/zenodo.25713612)**
 
 ```mermaid
 flowchart LR
@@ -48,9 +48,9 @@ make zenodo-publish ZENODO_ENV=production CONFIRM=<下書きの ID> SUMS_SHA256=
 | アーカイブに入っているソースコード | Apache License 2.0 またはそれ以降の版 |
 | `G4DatasetDefinitions.cmake`（Geant4 の配布物） | Geant4 Software License。条文と謝辞を、レコードの README に載せた |
 
-## 公開までに残っていること
+## 版 1.0.0 の公開の記録
 
-- [ ] sandbox の下書きを作り、ブラウザで表示を確かめる
-- [ ] タグ `dataset-v1.0.0` を付け、そのコミットで梱包し直す（`--resume`）
-- [ ] 本番の下書きを確認して公開する
-- [ ] DOI を、ルートの README とこのページに書く
+- [x] sandbox の下書きを作り、ブラウザで表示を確かめる
+- [x] タグ `dataset-v1.0.0` を付け、そのコミットで梱包し直す（`--resume`）
+- [x] 本番の下書きを梱包および sandbox の下書きと照合して公開する
+- [x] DOI を、ルートの README とこのページに書く
