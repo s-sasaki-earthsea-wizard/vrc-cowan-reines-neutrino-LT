@@ -138,13 +138,17 @@ make geant4-build
 
 ### 生データ（Zenodo）
 
-生データ（約 8.2 GB、圧縮して約 2.9 GB）は Git に入れず、Zenodo で公開する準備をしている（未公開）。
-梱包、検査、下書きの手順は [zenodo/README.md](zenodo/README.md) を参照。
+生データ（約 8.2 GB、圧縮して約 2.9 GB）は Git に入れず、集計と一緒に Zenodo で公開している: [doi:10.5281/zenodo.25713612](https://doi.org/10.5281/zenodo.25713612)（版 1.0.0、タグ [`dataset-v1.0.0`](https://github.com/s-sasaki-earthsea-wizard/vrc-cowan-reines-neutrino-LT/tree/dataset-v1.0.0)）。
+データを使うときは、次のように引用してほしい。
+
+> Sasaki, S. (2026). Simulations of the Cowan–Reines neutrino experiment: delayed coincidence, detector response and backgrounds (Python and Geant4) (1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25713612
+
+梱包、検査、公開の手順は [zenodo/README.md](zenodo/README.md) を参照。
 
 ## ライセンス
 
 このリポジトリで作成したコード・文書・スライド・図・計算結果は、Apache License 2.0 またはそれ以降の版（利用者が選択）で利用できる。全文は [LICENSE](LICENSE) を参照。
-Zenodo で公開するデータセット（生データと集計）は CC BY 4.0 とする。`data/results/` の集計は両方に含まれ、どちらの条件でも利用できる（[zenodo/README.md](zenodo/README.md)）。
+Zenodo で公開しているデータセット（生データと集計、[doi:10.5281/zenodo.25713612](https://doi.org/10.5281/zenodo.25713612)）は CC BY 4.0 とする。`data/results/` の集計は両方に含まれ、どちらの条件でも利用できる（[zenodo/README.md](zenodo/README.md)）。
 第三者の著作物とテンプレート由来の部分は対象外で、それぞれの条件に従う（[NOTICE](NOTICE)）。
 
 ## その他
